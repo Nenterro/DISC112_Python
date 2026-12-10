@@ -122,3 +122,18 @@
   - middle_age label fixed; the A5 paper line no longer runs off the edge.
   - Options reworded to be neutral; the sheet's 75-year example corrected.
 - Open for the instructor: age bands A/B, xth, Sunday 7/0.
+
+### IDLE hints (aad652c720b9bed5b): 1.4, 1.6, 1.7, 1.9
+- New engine/idle_hints.py: calltip and completion list drawn to match idlelib 3.12.
+- 1.4: hints segment for round (Tab, calltip, list), 13:58.
+- 1.6: new chapter 'print's hints: sep and end' (end='' allowed, print() for a blank line), 11:39.
+- 1.7: new chapter 'IDLE's hint for input()' covering prompt, =, /, newline stripped; 10:53.
+- 1.9: Tab tip in the NameError chapter. **Crashes after the caret change** (badge(4,1) at line 328); the final is an old render with carets.
+- Final passes spawned for all four.
+
+### 1.4 final pass (a2e73d8bece8955eb)
+- Fixed and accepted, 13:43. **1.4 done.**
+  - Completion-list rows corrected to real Tk.
+  - Hints segment cut to 90 s.
+  - 8 Indicate calls removed.
+- Engine note: idle_hints.completion_list's first list should start scrolled to the selected name (worked around in 1.4).

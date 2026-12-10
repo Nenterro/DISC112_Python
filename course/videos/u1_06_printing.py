@@ -61,7 +61,7 @@ N = dict(
     f2="Line one: total gets three hundred.",
     f3="Line two: three hundred divided by two. The answer is one hundred and fifty point zero, "
        "a float, because divide always gives a float.",
-    f4="Line three. s t r writes the number exactly as Python holds it, so the point zero stays: "
+    f4="Line three. s t r writes a float the same way the shell shows it, so the point zero stays: "
        "Each pays Rs. one fifty point zero.",
     f5="The same in the shell. s t r of eight point zero is the string eight point zero. "
        "And s t r of forty nine point nine nine is forty nine point nine nine.",
@@ -95,24 +95,22 @@ N = dict(
     c5="Both work in Python, and both print exactly the same line. They're not wrong. They're just not the class style.",
     c6="So in this course, always use plus and s t r. That's the version that gets full marks.",
     # ---- print's hints: sep and end
-    ph1="You met IDLE's calltips in video one point four. print has one too, and it explains a lot about your output. "
-        "Type print, and an open bracket.",
+    ph1="print has a calltip too, like the ones you met in video one point four. Type print, and an open bracket.",
     ph2="Read it piece by piece. Star args means print takes any number of values, separated by commas.",
-    ph3="sep, a space in quotes, is the separator: what print puts between values separated by commas. "
-        "That's why the comma version you just saw added a space by itself. "
-        "Commas still lose marks in this course, so keep joining with plus.",
-    ph4="end is what print writes at the very end. By default, it's backslash n. Inside quotes, backslash n means "
-        "a new line. You'll use it again in the next video. That's why each print starts on a line of its own.",
-    ph5="Ignore file and flush for now. Underneath is Python's own one-line description of print.",
-    ph6="Finish the line, and add a second print. The calltip pops up again, and closes at the closing bracket. Run it.",
-    ph7="Two prints, two lines. The first print ended with a new line, so the second one started on the next line.",
-    ph8="Now give end an empty string: comma, end equals, and two quotes with nothing between them. "
-        "This print ends with nothing, so the next print carries on, on the same line. Run it again.",
-    ph9="Total: Rs. one fifty, on one line. The space before R s came from the second print's quotes.",
-    ph10="And print with nothing in the brackets prints no values, then its end, a new line. "
-         "So it gives you an empty line. Later labs use it for blank lines between the parts of a report.",
+    ph3="sep, a space in quotes, is what print puts between those values. "
+        "That's where the comma version got its space.",
+    ph4="end is what print writes at the very end. By default it's backslash n, which inside quotes means "
+        "a new line. That's why each print starts on a line of its own. You'll meet backslash n again in the next video.",
+    ph5="Ignore file, flush, and the description underneath, for now.",
+    ph6="Finish the line, and add a second print. The calltip closes at the closing bracket. Run it.",
+    ph7="Two prints, two lines. The first print ended with a new line.",
+    ph8="Now give end an empty string: comma, end equals, and two quotes with nothing between them. Run it again.",
+    ph9="Total: Rs. one fifty, on one line. The first print ended with nothing, so the second carried on. "
+        "The space before R s came from the second print's quotes.",
+    ph10="And print with nothing in the brackets has no values, so it writes just its end, a new line. "
+         "That gives you an empty line.",
     ph11="Lab checks compare your output exactly, so every line ending counts, just like every space. "
-         "end is allowed in your labs. Commas and f strings still lose marks.",
+         "end is allowed in your labs. Commas, sep and f strings still lose marks.",
     # ---- bug hunt
     bh1="Bug hunt. This program should match the sample output on the right. Let's run it.",
     bh2="No error message. But compare the second line with the sample, character by character. "
@@ -148,33 +146,34 @@ N = dict(
     rc3="s t r of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.",
     rc4="Match the lab's sample output character for character. And use plus with s t r: "
         "f strings and commas only get one third of the marks.",
+    rc4b="end equals empty quotes keeps the next print on the same line, and it's allowed. "
+         "print with empty brackets gives an empty line.",
     rc5="So far, every value has been written in the code. In the next video, your program will ask the user, with input.",
 )
 
 CAP = dict(
     w6="print shows the joined string: Total: Rs. 150.",
-    f4="Line three. str writes the number exactly as Python holds it, so the .0 stays: Each pays Rs. 150.0.",
+    f4="Line three. str writes a float the same way the shell shows it, so the .0 stays: Each pays Rs. 150.0.",
     p10="Line eight: Share: Rs. 60.0. str keeps the .0.",
     c2="You'll see two other ways all over the internet, and AI tools love them. "
        "Here they are, just so you recognise them.",
     c3="The first is called an f-string. It has the letter f before the quote, and curly brackets around the variable.",
     rc4="Match the lab's sample output character for character. And use + with str(): "
         "f-strings and commas only get one third of the marks.",
-    ph1="You met IDLE's calltips in video 1.4. print has one too, and it explains a lot about your output. "
-        "Type print, and an open bracket.",
+    rc4b="end='' keeps the next print on the same line, and it's allowed. "
+         "print() with empty brackets gives an empty line.",
+    ph1="print has a calltip too, like the ones you met in video 1.4. Type print, and an open bracket.",
     ph2="Read it piece by piece. *args means print takes any number of values, separated by commas.",
-    ph3="sep=' ' is the separator: what print puts between values separated by commas. "
-        "That's why the comma version you just saw added a space by itself. "
-        "Commas still lose marks in this course, so keep joining with +.",
-    ph4="end is what print writes at the very end. By default, it's \\n. Inside quotes, \\n means "
-        "a new line. You'll use it again in the next video. That's why each print starts on a line of its own.",
-    ph8="Now give end an empty string: comma, end=, and two quotes with nothing between them. "
-        "This print ends with nothing, so the next print carries on, on the same line. Run it again.",
-    ph9="Total: Rs. 150, on one line. The space before Rs came from the second print's quotes.",
-    ph10="And print() with nothing in the brackets prints no values, then its end, a new line. "
-         "So it gives you an empty line. Later labs use it for blank lines between the parts of a report.",
+    ph3="sep=' ' is what print puts between those values. That's where the comma version got its space.",
+    ph4="end is what print writes at the very end. By default it's \\n, which inside quotes means "
+        "a new line. That's why each print starts on a line of its own. You'll meet \\n again in the next video.",
+    ph8="Now give end an empty string: comma, end=, and two quotes with nothing between them. Run it again.",
+    ph9="Total: Rs. 150, on one line. The first print ended with nothing, so the second carried on. "
+        "The space before Rs came from the second print's quotes.",
+    ph10="And print() with nothing in the brackets has no values, so it writes just its end, a new line. "
+         "That gives you an empty line.",
     ph11="Lab checks compare your output exactly, so every line ending counts, just like every space. "
-         "end is allowed in your labs. Commas and f-strings still lose marks.",
+         "end is allowed in your labs. Commas, sep and f-strings still lose marks.",
 )
 
 BILL = """price = 50
@@ -328,7 +327,8 @@ class PrintingClassWay(CourseScene):
             dots = VGroup(*[col_box(line, c, c + 1, WHITE).set_stroke(width=0).set_fill(TYPE_COL["str"], 0.45)
                             for c in (4, 11, 13, 21)])
             self.play(FadeIn(dots), run_time=0.8)
-            self.play(Indicate(boxes[1], color=TYPE_COL["str"]), Indicate(boxes[3], color=TYPE_COL["str"]))
+            self.play(Circumscribe(boxes[1], color=TYPE_COL["str"], buff=0.06),
+                      Circumscribe(boxes[3], color=TYPE_COL["str"], buff=0.06), run_time=1.2)
         # code pieces, one under each output piece
         chips = VGroup()
         for a, b, kind, code in pieces:
@@ -464,7 +464,7 @@ class PrintingClassWay(CourseScene):
         with self.voice(N["c1"]):
             self.play(FadeIn(sheet), FadeIn(lines[0]))
             self.play(FadeIn(lines[1]))
-            self.play(Indicate(lines[1][-23:], color=RED, scale_factor=1.05))
+            self.play(Circumscribe(lines[1][-32:], color=RED, buff=0.08), run_time=1.2)
         self.play(FadeOut(VGroup(sheet, lines)))
         sh = IdleShell(width=10.5, rows=6, font_size=28, menu=True).move_to(UP * 0.9)
         with self.voice(N["c2"]):
@@ -519,7 +519,7 @@ class PrintingClassWay(CourseScene):
             self.play(Transform(r, tip.part(0, "end='\\n'")))
         with self.voice(N["ph5"]):
             self.play(Transform(r, tip.part(0, "file=None, flush=False")))
-            self.wait(1.2)
+            self.wait(0.7)
             self.play(Transform(r, tip.cols(1, 0, len(tip.src[1]))))
         self.play(FadeOut(r))
         with self.voice(N["ph6"]):
@@ -537,11 +537,11 @@ class PrintingClassWay(CourseScene):
             self.play(FadeIn(f5), run_time=0.4)
             press(self, f5)
         wt = Walkthrough(self, ed, None, sh)
+        sh.restart(self, "receipt.py")          # run before ph7 speaks about the output
+        for st in trace(TWO_LINES):
+            wt.step(st, pause=0.3)
+        self.play(ed.clear_pointer())
         with self.voice(N["ph7"]):
-            sh.restart(self, "receipt.py")
-            for st in trace(TWO_LINES):
-                wt.step(st, pause=0.3)
-            self.play(ed.clear_pointer())
             self.play(Circumscribe(VGroup(*sh.content[-2:]), color=ACCENT, buff=0.06))
         with self.voice(N["ph8"], caption=CAP["ph8"]):
             backspace_line(self, ed, 1, 1)
@@ -551,11 +551,11 @@ class PrintingClassWay(CourseScene):
             self.wait(0.6)
             press(self, f5)
             self.play(FadeOut(sp), run_time=0.3)
+        sh.restart(self, "receipt.py")          # run before ph9 reads the output
+        for st in trace(ONE_LINE):
+            wt.step(st, pause=0.3)
+        self.play(ed.clear_pointer())
         with self.voice(N["ph9"], caption=CAP["ph9"]):
-            sh.restart(self, "receipt.py")
-            for st in trace(ONE_LINE):
-                wt.step(st, pause=0.3)
-            self.play(ed.clear_pointer())
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.06))
         with self.voice(N["ph10"], caption=CAP["ph10"]):
             sh.ask(self, "print()", "")
@@ -681,6 +681,8 @@ class PrintingClassWay(CourseScene):
             VGroup(caption("Match the sample output character for character", 28)),
             VGroup(code_chip("print('Total: Rs. ' + str(total))", 26), caption("class style", 28, TYPE_COL["str"]),
                    caption("(f-strings, commas: 1/3)", 26, MUTED)),
+            VGroup(code_chip("end=''", 26), caption("same line (allowed)", 28), code_chip("print()", 26),
+                   caption("an empty line", 28)),
         ]
         for r in rows:
             r.arrange(RIGHT, buff=0.3)
@@ -689,7 +691,7 @@ class PrintingClassWay(CourseScene):
             rows.scale_to_fit_width(12.6)
         rows.next_to(head, DOWN, buff=0.45)
         self.play(FadeIn(head))
-        for key, idx in (("rc1", [0]), ("rc2", [1, 2]), ("rc3", [3]), ("rc4", [4, 5])):
+        for key, idx in (("rc1", [0]), ("rc2", [1, 2]), ("rc3", [3]), ("rc4", [4, 5]), ("rc4b", [6])):
             with self.voice(N[key]):
                 for i in idx:
                     self.play(FadeIn(rows[i], shift=RIGHT * 0.3), run_time=0.7)

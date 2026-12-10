@@ -50,6 +50,10 @@ Each [tag] is one narration beat in the video.
 
 [n4] Remember, Did you mean is only a guess based on spelling. Here the guess is right. A NameError usually means a spelling or capital letter mismatch, or a variable used before it was stored.
 
+[n5] Here's a habit that prevents slips like this one: let IDLE spell long names for you. Delete the wrong name. Type the first few letters, t o t, and press Tab. Only one name fits, so IDLE writes total in full, spelled exactly the way it was stored.
+
+[n6] One catch: IDLE only knows your own names once the program has been run, or once you've typed them into the shell. We just ran this program, so total is there. If more than one name fits, Tab opens a list to choose from instead.
+
 [t1] TypeError means: this operation doesn't work with these types of values. You've seen one already: joining a number onto text without str. Here's the other common one.
 
 [t2] Line one: price gets twelve hundred.

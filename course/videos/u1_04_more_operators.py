@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from engine.idle import *            # noqa: E402,F403
 from engine.tracer import trace      # noqa: E402
 from engine.u1_03_helpers import *   # noqa: E402,F403
-from engine.idle_hints import calltip, completion_list, key_cap, press   # noqa: E402
+from engine.idle_hints import calltip, completion_list, idle_names, key_cap, press   # noqa: E402
 
 N = dict(
     # ---- intro
@@ -113,25 +113,24 @@ N = dict(
     rd5="round gives you a new value. It doesn't change the box. The rupees box still holds the long number. "
         "To keep the rounded value, store it in a box: rounded gets round of rupees.",
     # ---- IDLE's hints (calltip and Tab completion)
-    ih1="How do you remember what goes inside round's brackets? You don't have to memorise it. "
-        "IDLE gives you two hints while you type. They're real IDLE features, so you'll see them on your own screen too. "
+    ih1="You don't have to memorise what goes inside round's brackets. "
+        "IDLE gives you two hints while you type, and you'll see them on your own screen too. "
         "Here's a new shell, with rupees stored again.",
     ih2="The first hint is the Tab key. Type the start of a name, r o u, and press Tab. "
         "Only one name starts with r o u, so IDLE fills in the rest: round.",
-    ih3="The second hint appears when you type the open bracket. IDLE pops up a small yellow box under the line. "
-        "It's called a calltip. It reminds you what goes in the brackets.",
-    ih4="Read it like a reminder card. The first word, number, is the value you want to round.",
+    ih3="The second hint appears when you type the open bracket: a small yellow box under the line, "
+        "called a calltip. It shows what goes in the brackets.",
+    ih4="The first word, number, is the value you want to round.",
     ih5="Then, after a comma, n digits: how many decimal places to keep. "
         "Equals None means you're allowed to leave it out. That's why round of rupees, on its own, worked.",
     ih6="Under that is the first line of Python's own description of round.",
-    ih7="Now the value to round. Type r, and press Tab. More than one name starts with r, so IDLE opens a list "
-        "of every name it knows, in alphabetical order, and jumps to the first one that starts with r.",
-    ih8="Type u, and the list jumps to rupees. Your own names are in the list too, once they've been stored, "
-        "like rupees here. Press Enter, and IDLE writes rupees in full. You can also pick with the arrow keys.",
+    ih7="Now the value to round. Type r, and press Tab. Many names start with r, so IDLE opens a list "
+        "of every name it knows, in alphabetical order, at the first one that starts with r.",
+    ih8="Type u, and the list jumps to rupees. Your own names are in the list too, once they're stored. "
+        "Press Enter, and IDLE writes rupees in full.",
     ih9="Now a comma, and one decimal place. When you type the closing bracket, the calltip closes. "
         "Press Enter: three thousand three hundred and twenty six point three.",
-    ih10="So you never need to memorise how round is written. The calltip reminds you what goes in the brackets, "
-         "and Tab spells names exactly.",
+    ih10="So: the calltip shows what goes in the brackets, and Tab spells names exactly.",
     rd6="One more thing to know. When a number is exactly halfway, like two point five, Python rounds to the even neighbour. "
         "round of two point five gives two, and round of three point five gives four. "
         "It only happens at exactly point five, and it rarely matters in a lab. But now it won't surprise you.",
@@ -282,10 +281,10 @@ class MoreOperators(NarratedScene):
             sh.ask(self, "9 / 4", "2.25")
         with self.voice(N["sw6"]):
             sh.ask(self, "9 // 4", "2")
-            self.play(Indicate(l1, color=ACCENT), Circumscribe(sh.content[-1], color=ACCENT, buff=0.06))
+            self.play(Circumscribe(l1, color=ACCENT, buff=0.08), Circumscribe(sh.content[-1], color=ACCENT, buff=0.06))
         with self.voice(N["sw7"]):
             sh.ask(self, "9 % 4", "1")
-            self.play(Indicate(l2, color=ACCENT), Circumscribe(sh.content[-1], color=ACCENT, buff=0.06))
+            self.play(Circumscribe(l2, color=ACCENT, buff=0.08), Circumscribe(sh.content[-1], color=ACCENT, buff=0.06))
         names = VGroup(
             VGroup(code_chip("//", 34), caption("floor division: how many whole times", 26)).arrange(RIGHT, buff=0.3),
             VGroup(code_chip("%", 34), caption("mod: the remainder, what's left over", 26)).arrange(RIGHT, buff=0.3),
@@ -395,7 +394,7 @@ class MoreOperators(NarratedScene):
             self.play(FadeIn(extra[:2]))
             for k in range(4, 9):
                 self.play(Rotate(ptr, -TAU / 7, about_point=centre), run_time=0.5)
-                self.play(Indicate(labels[k % 7][1], color=ACCENT, scale_factor=1.15), run_time=0.45)
+                self.play(Circumscribe(labels[k % 7][0], shape=Circle, color=ACCENT, buff=0.04), run_time=0.45)
             self.play(FadeIn(extra[2]), labels[1][0].animate.set_stroke(ACCENT, width=5))
         self.play(FadeOut(VGroup(laps, lap_lab)))
         code = code_chip("day = (today + days) % 7", 30).next_to(extra, DOWN, buff=0.55, aligned_edge=LEFT)
@@ -404,10 +403,10 @@ class MoreOperators(NarratedScene):
             self.play(FadeIn(code))
             play_working(self, w, marks={0: "(3 + 54)", 1: "57 % 7"}, gap=0.4)
             tue = caption("Tuesday", 28, ACCENT).next_to(w.rows[-1], RIGHT, buff=0.3)
-            self.play(FadeIn(tue), Indicate(labels[1][1], color=ACCENT))   # the text, not the filled disc
+            self.play(FadeIn(tue), Circumscribe(labels[1][0], shape=Circle, color=ACCENT, buff=0.04))
         with self.voice(N["ck7"]):
             rng = caption("always 0 to 6", 26, ACCENT).next_to(labels, DOWN, buff=0.15)
-            self.play(FadeIn(rng), *[Indicate(l[1][0], color=ACCENT, scale_factor=1.2) for l in labels])
+            self.play(FadeIn(rng), *[Circumscribe(l[0], shape=Circle, color=ACCENT, buff=0.04) for l in labels])
         self.play(FadeOut(VGroup(q, weeks, extra, w, tue)))
         sh = IdleShell(width=6.2, rows=5, font_size=26, menu=True).move_to([x0, 2.4, 0], aligned_edge=UL)
         code.generate_target()
@@ -416,7 +415,7 @@ class MoreOperators(NarratedScene):
             self.play(FadeIn(sh), MoveToTarget(code))
             sh.ask(self, "3 + 54 % 7", "8")
             sh.ask(self, "(3 + 54) % 7", "1")
-            self.play(Indicate(chip_part(code, "day = (today + days) % 7", "(today + days)"), color=ACCENT))
+            self.play(Circumscribe(chip_part(code, "day = (today + days) % 7", "(today + days)"), color=ACCENT, buff=0.05))
         with self.voice(N["ck9"]):
             lab = caption("Lab: days numbered 1 to 7  →  lab guide", 26, MUTED).next_to(code, DOWN, buff=0.4,
                                                                                          aligned_edge=LEFT)
@@ -540,7 +539,7 @@ class MoreOperators(NarratedScene):
         w = Working(["2 * 3 ** 2", "2 * 9", "18"], fs=30).next_to(lad, DOWN, buff=0.5, aligned_edge=LEFT)
         with self.voice(N["pw4"]):
             self.play(LaggedStart(*[FadeIn(row, shift=LEFT * 0.2) for row in lad], lag_ratio=0.3), run_time=1.6)
-            self.play(Indicate(lad[1], color=ACCENT, scale_factor=1.1))
+            self.play(Circumscribe(lad[1], color=ACCENT, buff=0.08))
             play_working(self, w, marks={0: "3 ** 2", 1: "2 * 9"}, gap=0.3)
             sh.ask(self, "2 * 3 ** 2", "18")
         self.clear(head, sh, shown(sh), lad, w)
@@ -628,7 +627,10 @@ class MoreOperators(NarratedScene):
             sh.write(self, "r", "in", type_speed=0.3)
             self.play(FadeIn(tab, shift=LEFT * 0.2), run_time=0.4)
             press(self, tab)
-            lst = completion_list(sh, row, word_col, "r", own=own)
+            # Real IDLE/Tk opens the list scrolled so the selected name is the TOP row: Listbox.see() runs while
+            # the popup is still withdrawn (checked with idlelib.autocomplete_w on 3.12, Windows). The engine
+            # default (prev_top=0) assumes a laid-out list, so start the scroll at the selection itself.
+            lst = completion_list(sh, row, word_col, "r", own=own, prev_top=idle_names(own).index("raise"))
             self.add(lst)
             self.wait(0.8)
             self.play(Circumscribe(lst.items["raise"], color=ACCENT, buff=0.04))
@@ -677,7 +679,7 @@ class MoreOperators(NarratedScene):
                   say=N["bh4"], looks=[("pens", "250", 0), ("per_box", "12", 0)])
         with self.voice(N["bh5"]):
             self.play(Circumscribe(mem.row("boxes"), color=RED, buff=0.06), run_time=1.5)
-            self.play(Indicate(mem.tag("boxes"), color=RED, scale_factor=1.4))
+            self.play(Circumscribe(mem.tag("boxes"), color=RED, buff=0.05))
         wt.step(steps[3], say=N["bh6"])
         wt.step(steps[4], say=N["bh7"], lookup="boxes")
         wt.step(steps[5], say=N["bh8"], lookup="left_over")

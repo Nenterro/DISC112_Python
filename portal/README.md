@@ -279,7 +279,7 @@ keeps no state on disk. NPM must not buffer the stream: the service sends
 ## Production layout (decided 2026-12-10)
 
 - **Vercel** hosts the site. Project root: `portal`. Keep "Include files outside the root directory" on, because the build reads `../course`. The build command is in `vercel.json`: it reads `course/released.json` to decide which videos are listed.
-  - Env vars: `VITE_MEDIA_BASE=https://<server-host>/media` and `VITE_TUTOR_URL=https://<server-host>`.
+  - Env vars: `VITE_MEDIA_BASE=https://huz-python.duckdns.org/media` and `VITE_TUTOR_URL=https://huz-python.duckdns.org` (DuckDNS, second account, through Nginx Proxy Manager on 443; videos deliberately not through Cloudflare).
 - **The home server** serves the videos and the tutor: the `disc112-site` nginx on port 8775 (`/media/`, `/api/tutor`) and the `disc112-tutor` container. Set `TUTOR_ALLOWED_ORIGINS` to the Vercel URL in `~/disc112-secrets/tutor.env`.
 - **Releasing a video:**
   1. Copy `course/final/<stem>.mp4` to the drive folder.

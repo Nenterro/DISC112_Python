@@ -174,383 +174,368 @@ Line two: three hundred divided by two.
 00:03:20.722 --> 00:03:27.292
 The answer is one hundred and fifty point zero, a float, because divide always gives a float.
 
-00:03:27.550 --> 00:03:28.625
+00:03:27.550 --> 00:03:28.551
 Line three.
 
-00:03:28.625 --> 00:03:37.125
-str writes the number exactly as Python holds it, so the .0 stays: Each pays Rs. 150.0.
+00:03:28.551 --> 00:03:36.650
+str writes a float the same way the shell shows it, so the .0 stays: Each pays Rs. 150.0.
 
-00:03:38.383 --> 00:03:39.980
+00:03:37.900 --> 00:03:39.497
 The same in the shell.
 
-00:03:39.980 --> 00:03:43.972
+00:03:39.497 --> 00:03:43.489
 str of eight point zero is the string eight point zero.
 
-00:03:43.972 --> 00:03:48.908
+00:03:43.489 --> 00:03:48.425
 And str of forty nine point nine nine is forty nine point nine nine.
 
-00:03:49.167 --> 00:03:53.634
+00:03:48.683 --> 00:03:53.150
 So when your output shows point zero, it's because the value is a float.
 
-00:03:53.634 --> 00:03:56.798
+00:03:53.150 --> 00:03:56.315
 Check whether the lab's sample output shows it too.
 
-00:03:56.798 --> 00:03:59.342
+00:03:56.315 --> 00:03:58.858
 We'll handle each case in the lab guides.
 
-00:04:00.600 --> 00:04:03.363
+00:04:00.117 --> 00:04:02.880
 Your labs often give you a sample output.
 
-00:04:03.363 --> 00:04:07.003
+00:04:02.880 --> 00:04:06.519
 And some labs are checked automatically, by a program.
 
-00:04:07.003 --> 00:04:15.225
+00:04:06.519 --> 00:04:14.742
 Your output has to match the sample character for character: every space, every capital letter, every colon and full stop.
 
-00:04:15.483 --> 00:04:19.854
+00:04:15.000 --> 00:04:19.371
 Here's a line from the calculator task in the Section 2 lab.
 
-00:04:19.854 --> 00:04:25.608
+00:04:19.371 --> 00:04:25.125
 The user typed nine and four, and the program prints: The sum of 9 and 4 is 13.
 
-00:04:25.867 --> 00:04:27.080
+00:04:25.383 --> 00:04:26.596
 Now four attempts.
 
-00:04:27.080 --> 00:04:30.517
+00:04:26.596 --> 00:04:30.033
 The first one is missing the space before thirteen.
 
-00:04:30.783 --> 00:04:33.108
+00:04:30.300 --> 00:04:32.625
 The second starts with a small t.
 
-00:04:33.367 --> 00:04:37.617
+00:04:32.883 --> 00:04:37.133
 The third has a full stop at the end that the sample doesn't have.
 
-00:04:37.883 --> 00:04:40.958
+00:04:37.400 --> 00:04:40.475
 And the fourth is missing the space after the nine.
 
-00:04:41.217 --> 00:04:43.400
+00:04:40.733 --> 00:04:42.917
 To a person, these all look fine.
 
-00:04:43.400 --> 00:04:46.842
+00:04:42.917 --> 00:04:46.358
 To an automatic checker, every one of them is wrong.
 
-00:04:48.100 --> 00:04:51.814
+00:04:47.617 --> 00:04:51.331
 So build the line from pieces, the same way as before.
 
-00:04:51.814 --> 00:04:57.042
+00:04:51.331 --> 00:04:56.559
 Each text piece carries its own spaces: The sum of, with a space at the end.
 
-00:04:57.042 --> 00:04:58.280
+00:04:56.559 --> 00:04:57.797
 Space, and, space.
 
-00:04:58.280 --> 00:04:59.725
+00:04:57.797 --> 00:04:59.242
 And space, is, space.
 
-00:04:59.983 --> 00:05:03.983
+00:04:59.500 --> 00:05:03.500
 Run it, and compare with the sample, one character at a time.
 
-00:05:08.383 --> 00:05:10.358
+00:05:07.900 --> 00:05:09.875
 It matches exactly.
 
-00:05:12.133 --> 00:05:19.583
+00:05:11.650 --> 00:05:19.100
 A good habit: copy the exact wording from the lab sheet, then check every space against the sample, one at a time.
 
-00:05:20.850 --> 00:05:23.450
+00:05:20.367 --> 00:05:22.967
 One more rule, and this one is about marks.
 
-00:05:23.450 --> 00:05:27.682
+00:05:22.967 --> 00:05:27.199
 Your lab sheets say: write your output the way it was taught in class.
 
-00:05:27.682 --> 00:05:31.975
+00:05:27.199 --> 00:05:31.492
 If you use other ways of printing, you get only one third of the marks.
 
-00:05:33.233 --> 00:05:37.733
+00:05:32.750 --> 00:05:37.250
 You'll see two other ways all over the internet, and AI tools love them.
 
-00:05:37.733 --> 00:05:40.358
+00:05:37.250 --> 00:05:39.875
 Here they are, just so you recognise them.
 
-00:05:40.617 --> 00:05:42.701
+00:05:40.133 --> 00:05:42.218
 The first is called an f-string.
 
-00:05:42.701 --> 00:05:47.717
+00:05:42.218 --> 00:05:47.233
 It has the letter f before the quote, and curly brackets around the variable.
 
-00:05:47.983 --> 00:05:51.640
+00:05:47.500 --> 00:05:51.157
 The second gives print two things, separated by a comma.
 
-00:05:51.640 --> 00:05:54.383
+00:05:51.157 --> 00:05:53.900
 print puts a space between them by itself.
 
-00:05:54.650 --> 00:05:58.322
+00:05:54.167 --> 00:05:57.838
 Both work in Python, and both print exactly the same line.
 
-00:05:58.322 --> 00:05:59.461
+00:05:57.838 --> 00:05:58.978
 They're not wrong.
 
-00:05:59.461 --> 00:06:01.550
+00:05:58.978 --> 00:06:01.067
 They're just not the class style.
 
-00:06:02.817 --> 00:06:05.692
+00:06:02.333 --> 00:06:05.209
 So in this course, always use plus and str.
 
-00:06:05.692 --> 00:06:08.367
+00:06:05.209 --> 00:06:07.883
 That's the version that gets full marks.
 
-00:06:09.633 --> 00:06:12.343
-You met IDLE's calltips in video 1.4.
+00:06:09.150 --> 00:06:13.634
+print has a calltip too, like the ones you met in video 1.4.
 
-00:06:12.343 --> 00:06:16.665
-print has one too, and it explains a lot about your output.
-
-00:06:16.665 --> 00:06:19.008
+00:06:13.634 --> 00:06:16.025
 Type print, and an open bracket.
 
-00:06:19.267 --> 00:06:20.959
+00:06:16.283 --> 00:06:17.976
 Read it piece by piece.
 
-00:06:20.959 --> 00:06:25.817
+00:06:17.976 --> 00:06:22.833
 *args means print takes any number of values, separated by commas.
 
-00:06:26.083 --> 00:06:31.475
-sep=' ' is the separator: what print puts between values separated by commas.
+00:06:23.100 --> 00:06:26.790
+sep=' ' is what print puts between those values.
 
-00:06:31.475 --> 00:06:36.097
-That's why the comma version you just saw added a space by itself.
+00:06:26.790 --> 00:06:30.250
+That's where the comma version got its space.
 
-00:06:36.097 --> 00:06:40.508
-Commas still lose marks in this course, so keep joining with +.
-
-00:06:40.767 --> 00:06:43.691
+00:06:30.517 --> 00:06:33.361
 end is what print writes at the very end.
 
-00:06:43.691 --> 00:06:45.118
-By default, it's \n.
+00:06:33.361 --> 00:06:37.316
+By default it's \n, which inside quotes means a new line.
 
-00:06:45.118 --> 00:06:47.614
-Inside quotes, \n means a new line.
-
-00:06:47.614 --> 00:06:50.325
-You'll use it again in the next video.
-
-00:06:50.325 --> 00:06:53.892
+00:06:37.316 --> 00:06:40.786
 That's why each print starts on a line of its own.
 
-00:06:54.150 --> 00:06:56.253
-Ignore file and flush for now.
+00:06:40.786 --> 00:06:43.492
+You'll meet \n again in the next video.
 
-00:06:56.253 --> 00:07:00.250
-Underneath is Python's own one-line description of print.
+00:06:43.750 --> 00:06:47.525
+Ignore file, flush, and the description underneath, for now.
 
-00:07:01.517 --> 00:07:04.109
+00:06:48.783 --> 00:06:51.446
 Finish the line, and add a second print.
 
-00:07:04.109 --> 00:07:08.063
-The calltip pops up again, and closes at the closing bracket.
+00:06:51.446 --> 00:06:54.242
+The calltip closes at the closing bracket.
 
-00:07:08.063 --> 00:07:08.517
+00:06:54.242 --> 00:06:54.708
 Run it.
 
-00:07:08.783 --> 00:07:10.185
+00:06:54.967 --> 00:06:56.442
 Two prints, two lines.
 
-00:07:10.185 --> 00:07:15.408
-The first print ended with a new line, so the second one started on the next line.
+00:06:56.442 --> 00:06:58.992
+The first print ended with a new line.
 
-00:07:15.667 --> 00:07:21.230
+00:07:01.567 --> 00:07:07.434
 Now give end an empty string: comma, end=, and two quotes with nothing between them.
 
-00:07:21.230 --> 00:07:26.331
-This print ends with nothing, so the next print carries on, on the same line.
-
-00:07:26.331 --> 00:07:27.192
+00:07:07.434 --> 00:07:08.342
 Run it again.
 
-00:07:27.450 --> 00:07:29.858
+00:07:08.600 --> 00:07:10.734
 Total: Rs. 150, on one line.
 
-00:07:29.858 --> 00:07:34.675
+00:07:10.734 --> 00:07:15.382
+The first print ended with nothing, so the second carried on.
+
+00:07:15.382 --> 00:07:19.650
 The space before Rs came from the second print's quotes.
 
-00:07:34.933 --> 00:07:40.431
-And print() with nothing in the brackets prints no values, then its end, a new line.
+00:07:19.917 --> 00:07:25.973
+And print() with nothing in the brackets has no values, so it writes just its end, a new line.
 
-00:07:40.431 --> 00:07:42.395
-So it gives you an empty line.
+00:07:25.973 --> 00:07:27.842
+That gives you an empty line.
 
-00:07:42.395 --> 00:07:46.583
-Later labs use it for blank lines between the parts of a report.
-
-00:07:46.850 --> 00:07:53.081
+00:07:28.100 --> 00:07:34.321
 Lab checks compare your output exactly, so every line ending counts, just like every space.
 
-00:07:53.081 --> 00:07:54.998
+00:07:34.321 --> 00:07:36.235
 end is allowed in your labs.
 
-00:07:54.998 --> 00:07:57.600
-Commas and f-strings still lose marks.
+00:07:36.235 --> 00:07:39.175
+Commas, sep and f-strings still lose marks.
 
-00:07:58.867 --> 00:07:59.456
+00:07:40.433 --> 00:07:41.023
 Bug hunt.
 
-00:07:59.456 --> 00:08:03.190
+00:07:41.023 --> 00:07:44.757
 This program should match the sample output on the right.
 
-00:08:03.190 --> 00:08:04.042
+00:07:44.757 --> 00:07:45.608
 Let's run it.
 
-00:08:10.867 --> 00:08:12.076
+00:07:52.433 --> 00:07:53.643
 No error message.
 
-00:08:12.076 --> 00:08:16.913
+00:07:53.643 --> 00:07:58.480
 But compare the second line with the sample, character by character.
 
-00:08:16.913 --> 00:08:19.474
+00:07:58.480 --> 00:08:01.040
 Price, colon, space, R s, full stop.
 
-00:08:19.474 --> 00:08:22.817
+00:08:01.040 --> 00:08:04.384
 Then the sample has a space, before one twenty.
 
-00:08:22.817 --> 00:08:23.742
+00:08:04.384 --> 00:08:05.308
 Ours doesn't.
 
-00:08:24.000 --> 00:08:26.992
+00:08:05.567 --> 00:08:08.558
 The bug is inside the quotes on line four.
 
-00:08:26.992 --> 00:08:32.049
+00:08:08.558 --> 00:08:13.615
 The text ends straight after the full stop, and str never adds a space.
 
-00:08:32.049 --> 00:08:35.325
+00:08:13.615 --> 00:08:16.892
 The fix: put a space before the closing quote.
 
-00:08:35.583 --> 00:08:36.515
+00:08:17.150 --> 00:08:18.082
 Run it again.
 
-00:08:36.515 --> 00:08:39.383
+00:08:18.082 --> 00:08:20.950
 Now it matches, character for character.
 
-00:08:49.383 --> 00:08:50.124
+00:08:30.950 --> 00:08:31.691
 Second bug.
 
-00:08:50.124 --> 00:08:53.628
+00:08:31.691 --> 00:08:35.194
 Same program, but something is missing on line four.
 
-00:08:53.628 --> 00:08:55.783
+00:08:35.194 --> 00:08:37.350
 Try to spot it before we run it.
 
-00:08:56.050 --> 00:08:59.207
+00:08:37.617 --> 00:08:40.774
 Line three works, because item is a string.
 
-00:08:59.207 --> 00:09:06.475
+00:08:40.774 --> 00:08:48.042
 Line four stops, with the TypeError from the last video: can only concatenate str, not int, to str.
 
-00:09:09.600 --> 00:09:13.362
+00:08:50.517 --> 00:08:54.279
 price holds an int, and plus can't join it to text.
 
-00:09:13.362 --> 00:09:15.575
+00:08:54.279 --> 00:08:56.492
 Wrap it in str, and run again.
 
-00:09:25.650 --> 00:09:28.845
+00:09:06.567 --> 00:09:09.762
 Notice that line three never needed str.
 
-00:09:28.845 --> 00:09:30.843
+00:09:09.762 --> 00:09:11.759
 item is already a string.
 
-00:09:30.843 --> 00:09:32.600
+00:09:11.759 --> 00:09:13.517
 Only numbers need str.
 
-00:09:33.867 --> 00:09:34.551
+00:09:14.783 --> 00:09:15.468
 Your turn.
 
-00:09:34.551 --> 00:09:39.071
+00:09:15.468 --> 00:09:19.988
 Dry run this program, and write down exactly what the shell shows.
 
-00:09:39.071 --> 00:09:41.742
+00:09:19.988 --> 00:09:22.658
 Every space and every full stop counts.
 
-00:09:42.000 --> 00:09:43.900
+00:09:22.917 --> 00:09:24.817
 Pause the video now.
 
-00:09:50.317 --> 00:09:51.386
+00:09:31.233 --> 00:09:32.303
 Let's check.
 
-00:09:51.386 --> 00:09:53.792
+00:09:32.303 --> 00:09:34.708
 Line one: item gets Samosa.
 
-00:09:54.050 --> 00:09:56.500
+00:09:34.967 --> 00:09:37.417
 Line two: price gets thirty.
 
-00:09:57.400 --> 00:09:59.900
+00:09:38.317 --> 00:09:40.817
 Line three: quantity gets four.
 
-00:10:00.750 --> 00:10:02.844
+00:09:41.667 --> 00:09:43.761
 Line four: thirty times four.
 
-00:10:02.844 --> 00:10:05.300
+00:09:43.761 --> 00:09:46.217
 total gets one hundred and twenty.
 
-00:10:05.567 --> 00:10:09.407
+00:09:46.483 --> 00:09:50.324
 Line five: Samosa, plus space x, plus the string four.
 
-00:10:09.407 --> 00:10:10.118
+00:09:50.324 --> 00:09:51.035
 Samosa x4.
 
-00:10:10.118 --> 00:10:16.092
+00:09:51.035 --> 00:09:57.008
 There's no space between the x and the four, because there's no space in the quotes.
 
-00:10:16.350 --> 00:10:21.628
+00:09:57.267 --> 00:10:02.545
 Line six: Total colon, plus space R s dot space, plus one two zero.
 
-00:10:21.628 --> 00:10:28.325
+00:10:02.545 --> 00:10:09.242
 Two text pieces, joined: Total: Rs. 120, with the space coming from the second piece.
 
-00:10:28.583 --> 00:10:32.307
+00:10:09.500 --> 00:10:13.224
 Line seven: one hundred and twenty divided by two.
 
-00:10:32.307 --> 00:10:35.733
+00:10:13.224 --> 00:10:16.650
 Divide always gives a float: sixty point zero.
 
-00:10:36.000 --> 00:10:39.547
+00:10:16.917 --> 00:10:20.463
 Line eight: Share: Rs. 60.0.
 
-00:10:39.547 --> 00:10:41.700
+00:10:20.463 --> 00:10:22.617
 str keeps the .0.
 
-00:10:41.967 --> 00:10:42.979
+00:10:22.883 --> 00:10:23.896
 Samosa x4.
 
-00:10:42.979 --> 00:10:44.499
+00:10:23.896 --> 00:10:25.415
 Total: Rs. 120.
 
-00:10:44.499 --> 00:10:46.119
+00:10:25.415 --> 00:10:27.036
 Share: Rs. 60.0.
 
-00:10:46.119 --> 00:10:49.867
+00:10:27.036 --> 00:10:30.783
 If you got the point zero, well done.
 
-00:10:52.733 --> 00:10:53.607
+00:10:33.650 --> 00:10:34.523
 Let's recap.
 
-00:10:53.607 --> 00:10:58.991
+00:10:34.523 --> 00:10:39.908
 str turns a number into a string, so it can be joined onto text with plus.
 
-00:10:58.991 --> 00:11:00.883
+00:10:39.908 --> 00:10:41.800
 It doesn't change the box.
 
-00:11:01.150 --> 00:11:11.275
+00:10:42.067 --> 00:10:52.192
 To build a message: split it into pieces, put the fixed text in quotes, with its spaces inside the quotes, wrap numbers in str, and join it all with plus.
 
-00:11:11.533 --> 00:11:19.508
+00:10:52.450 --> 00:11:00.425
 str of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.
 
-00:11:19.767 --> 00:11:23.566
+00:11:00.683 --> 00:11:04.482
 Match the lab's sample output character for character.
 
-00:11:23.566 --> 00:11:28.842
+00:11:04.482 --> 00:11:09.758
 And use + with str(): f-strings and commas only get one third of the marks.
 
-00:11:29.100 --> 00:11:32.422
+00:11:10.017 --> 00:11:13.339
 So far, every value has been written in the code.
 
-00:11:32.422 --> 00:11:36.625
+00:11:13.339 --> 00:11:17.542
 In the next video, your program will ask the user, with input.

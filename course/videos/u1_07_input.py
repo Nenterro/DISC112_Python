@@ -38,14 +38,14 @@ N = dict(
         "after a function's name and an open bracket. In the shell, type input, and an open bracket.",
     ih2="Read it piece by piece. The first word is prompt. That's the text input shows before it waits, "
         "like Customer name, in our program.",
-    ih3="Equals, and two quotes with nothing between them, is an empty string. "
-        "It means the prompt can be left out. Then there's no message at all.",
+    ih3="Equals, and two quotes with nothing between them, is an empty string: text with nothing in it. "
+        "It means the prompt can be left out. Then the prompt is empty, so no message is shown at all.",
     ih4="The slash after it means: write the prompt straight into the brackets, the way we did. "
         "Don't write prompt equals in front of it. Python won't accept that.",
     ih5="The second line: read a string from standard input. Standard input is what the user types, "
         "and it comes back as a string.",
-    ih6="The trailing newline is stripped. The newline is the Enter key the user presses at the end. "
-        "Stripped means removed. That's what you saw a moment ago: the Enter key isn't kept.",
+    ih6="The trailing newline is stripped. When the user presses Enter, a newline goes on the end of what they typed. "
+        "Stripped means removed. So input gives back only the characters typed before Enter. That's what you saw a moment ago.",
     ih7="Let's leave the prompt out. Close the bracket, and the calltip closes. Press Enter. "
         "There's no message, just a waiting cursor.",
     ih8="Type Sara, and press Enter. input gives back exactly what was typed, and the shell shows it, "
@@ -277,7 +277,7 @@ class Input(CourseScene):
             self.play(ghost.animate.move_to(mem.box("customer").get_center()).set_opacity(0), anim, run_time=1.5)
             self.remove(ghost)
         with self.voice(N["i5"]):
-            self.play(Indicate(enter, color=ACCENT))
+            self.play(Circumscribe(enter, color=ACCENT, buff=0.06))
             self.play(Circumscribe(mem.value_mob("customer"), color=ACCENT, buff=0.06))
         self.play(FadeOut(enter))
         wt.step(steps[1], say=N["i6"])
@@ -307,7 +307,7 @@ class Input(CourseScene):
         notes = VGroup()
 
         def note(text, color=INK):
-            t = caption(text, 28, color)
+            t = caption(text, 28, color) if isinstance(text, str) else text
             t.next_to(notes[-1] if len(notes) else sh, DOWN, buff=0.3 if len(notes) else 0.5)
             t.align_to(sh, LEFT).shift(RIGHT * 0.3)
             notes.add(t)
@@ -317,10 +317,10 @@ class Input(CourseScene):
             r = tip.part(0, "prompt")
             self.play(Create(r))
             self.play(FadeIn(note("prompt:  the text shown before input waits")))
-        with self.voice(N["ih3"], caption="Equals, and two quotes with nothing between them, is an empty string. "
-                                          "It means the prompt can be left out. Then there's no message at all."):
+        with self.voice(N["ih3"]):
             self.play(Transform(r, tip.part(0, "=''")))
-            self.play(FadeIn(note("=''  :  the prompt can be left out")))
+            empty = VGroup(code_chip("=''", 24), caption(":  the prompt can be left out", 28)).arrange(RIGHT, buff=0.2)
+            self.play(FadeIn(note(empty)))
         with self.voice(N["ih4"]):
             self.play(Transform(r, tip.part(0, "/")))
             ok = VGroup(Text("✓", font=UI, font_size=30, color=TYPE_COL["str"]), code_chip("input('Customer name: ')", 22))
@@ -336,7 +336,8 @@ class Input(CourseScene):
         with self.voice(N["ih5"]):
             self.play(Transform(r, tip.cols(1, 0, len("Read a string from standard input."))))
         with self.voice(N["ih6"]):
-            self.play(Transform(r, tip.part(1, "The trailing newline is stripped.")))
+            c0 = INPUT_TIP.split("\n")[1].index("The trailing")
+            self.play(Transform(r, tip.cols(1, c0, c0 + len("The trailing newline is stripped.") + 0.3)))
             self.play(FadeIn(note("the Enter key isn't kept", TYPE_COL["str"])))
         self.play(FadeOut(r), FadeOut(notes))
         enter = key_cap("Enter", 30).next_to(sh, DOWN, buff=0.4).align_to(sh, RIGHT)
@@ -368,7 +369,7 @@ class Input(CourseScene):
             wt.step(steps[0], pause=0.3)
         with self.voice(N["a2"]):
             self.play(Circumscribe(mem.value_mob("quantity"), color=TYPE_COL["str"], buff=0.06))
-            self.play(Indicate(mem.tag("quantity"), scale_factor=1.5))
+            self.play(Circumscribe(mem.tag("quantity"), color=TYPE_COL["str"], buff=0.06))
         self.play(ed.clear_pointer())
         keys = VGroup(*[Text(c, font=MONO, font_size=40, color=INK) for c in ("3", "→", "'3'")]).arrange(RIGHT, buff=0.5)
         keys.next_to(ed, DOWN, buff=0.9)
@@ -414,7 +415,7 @@ class Input(CourseScene):
             lad.play_all(self, gap=0.5)
             wt.step(steps[3], pause=0.3)
         with self.voice(N["b7"]):
-            self.play(Indicate(mem.tag("total_items"), scale_factor=1.5))
+            self.play(Circumscribe(mem.tag("total_items"), color=TYPE_COL["str"], buff=0.06), run_time=1.2)
         self.play(FadeOut(panel))
         with self.voice(N["b8"]):
             wt.step(steps[4], pause=0.3)
@@ -505,7 +506,7 @@ class Input(CourseScene):
             self.play(sh.reset())
             sh.restart(self, "price.py")
             wt.step(trace(PRICE_FLOAT, ["49.99"])[0], pause=0.3)
-            self.play(Indicate(mem.tag("price"), scale_factor=1.5))
+            self.play(Circumscribe(mem.tag("price"), color=TYPE_COL["float"], buff=0.06))
         with self.voice(N["d5"]):
             sh.ask(self, "float('50')", "50.0")
         self.play(ed.clear_pointer())
@@ -556,7 +557,7 @@ class Input(CourseScene):
 
     # ------------------------------------------------------------------ good prompts
     def prompts(self):
-        sh = IdleShell(width=9, rows=4, font_size=30, menu=True).move_to(UP * 1.6)
+        sh = IdleShell(width=9, rows=4, font_size=30, menu=True).move_to(UP * 2.0)
         no = caption("no prompt: is it waiting? for what?", 28, RED).next_to(sh, DOWN, buff=0.3)
         with self.voice(N["g1"]):
             self.play(FadeIn(sh))
@@ -570,7 +571,7 @@ class Input(CourseScene):
         )
         for r in rows:
             r.arrange(RIGHT, buff=0.35)
-        rows.arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(no, DOWN, buff=0.6)
+        rows.arrange(DOWN, buff=0.4, aligned_edge=LEFT).next_to(no, DOWN, buff=0.45)
         with self.voice(N["g2"]):
             self.play(FadeIn(rows[0]))
             self.wait(1)
@@ -593,7 +594,7 @@ class Input(CourseScene):
             self.play(FadeOut(ed))
             self.play(FadeIn(card, shift=UP * 0.3))
             for line in card.code:
-                self.play(Indicate(line, color=ACCENT, scale_factor=1.05), run_time=0.9)
+                self.play(Circumscribe(line, color=ACCENT, buff=0.06), run_time=0.9)
                 self.wait(0.4)
         self.play(card.animate.scale(0.72).to_corner(DR, buff=0.3))
         ed.to_edge(LEFT, buff=0.4).to_edge(UP, buff=0.6)
@@ -636,7 +637,7 @@ class Input(CourseScene):
         with self.voice(N["pr9"]):
             self.play(ed2.clear_pointer())
             self.play(Circumscribe(VGroup(*sh.content[-2:]), color=ACCENT, buff=0.08))
-            self.play(Indicate(mem.tag("quantity"), scale_factor=1.5))
+            self.play(Circumscribe(mem.tag("quantity"), color=TYPE_COL["str"], buff=0.06))
         self.wait(0.6)
         self.clear(ed2, mem, sh, sh.content, mem.contents(), typed2)
 

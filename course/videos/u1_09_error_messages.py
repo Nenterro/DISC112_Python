@@ -21,7 +21,7 @@ N = dict(
     intro="So far, when Python stopped with red text, we fixed the problem and moved on. "
           "In this video, you'll learn to read those messages properly.",
     intro2="An error message isn't Python telling you off. It tells you three useful things: what went wrong, "
-           "on which line, and where on that line. Once you can read it, most errors take seconds to fix.",
+           "on which line, and the code on that line. Once you can read it, most errors take seconds to fix.",
     # ---- when python stops
     s1="Here's a small order program. It asks for the price and the quantity, works out the total, and prints it. "
        "Let's run it, with a price of two hundred and fifty, and a quantity of four.",
@@ -37,13 +37,14 @@ N = dict(
     r2="Start with the last line. Before the colon is the type of error: TypeError. After the colon is the message: "
        "can only concatenate str, not int, to str.",
     r3="Concatenate means join. So the message says: you can only join text onto text. And here, Python was given an int.",
-    r4="The line above shows the code that failed, copied from your file. The marks underneath point at the exact spot. "
-       "The little arrow, called a caret, sits under the plus sign: the join that failed. "
-       "The wavy lines sit under the two things being joined.",
+    r4="The line above shows the code that failed, copied from your file. IDLE doesn't mark the exact spot, "
+       "so find it yourself. The message is about joining, so look for the plus: that's the join that failed. "
+       "On its left is the text, Total, Rs. On its right is total, which holds the int one thousand.",
+    r4b="If you run Python outside IDLE, you may see little marks under this line. IDLE leaves them out.",
     r5="Above that, the File line says which file, and which line number: line four. "
        "The words 'in module' just mean the main part of your file. You can ignore them for now.",
     r6="And the first line, Traceback, most recent call last, is just a heading. It says: here's the trail to the error.",
-    r7="So read it from the bottom: what went wrong, then the code and the exact spot, then the line number.",
+    r7="So read it from the bottom: what went wrong, then the code that failed, then the line number.",
     r8="IDLE can take you straight to the line. Right-click on the File line in the shell, and choose Go to file slash line.",
     r9="IDLE opens the file, and selects that line.",
     r10="By the way, IDLE doesn't show line numbers in the editor unless you ask. To get them, like in our pictures, "
@@ -52,7 +53,7 @@ N = dict(
     # ---- NameError
     n1="You met NameError in video one point two. Here it is again. Let's run this.",
     n2="Bottom line first. NameError: name t o t l is not defined. Did you mean total?",
-    n3="Python looked for a box labelled t o t l, and there isn't one. The carets sit right under it. "
+    n3="Python looked for a box labelled t o t l, and there isn't one. In the code line above, there it is, inside str. "
        "It's a typing slip. The box is called total.",
     n4="Remember, Did you mean is only a guess based on spelling. Here the guess is right. "
        "A NameError usually means a spelling or capital letter mismatch, or a variable used before it was stored.",
@@ -82,7 +83,8 @@ N = dict(
     v2="This line asks for a quantity, and the user types the word five, in letters.",
     v3="Bottom line first. ValueError: invalid literal for int, with base ten: five. A literal is the text it was given, "
        "and base ten just means ordinary digits. So: int was given text that isn't a whole number.",
-    v4="The carets are under the whole int and input part. The code is fine. The problem is what was typed. "
+    v4="The code line shows int and input, and the code is fine. The problem is what was typed. "
+       "The message ends with it: five, in quotes. "
        "Typed as the digit five, it works.",
     v5="Here's a trickier one. A price, typed as forty nine point nine nine.",
     v6="ValueError again. int only accepts whole numbers. Text with a decimal point in it isn't a whole number, "
@@ -91,8 +93,9 @@ N = dict(
     # ---- ZeroDivisionError
     z1="One more error that happens while a program runs. This program splits a bill equally. "
        "Let's say the user types zero people.",
-    z2="Bottom up again. ZeroDivisionError: division by zero. Then the code: the caret points at the slash. Look at the value on its right: "
-       "people is zero, and nothing can be divided by zero.",
+    z2="Bottom up again. ZeroDivisionError: division by zero. Then the code: share gets bill divided by people. "
+       "Look at what is on the right of the slash: people. The Memory panel shows people holds zero, "
+       "and you can't divide by zero.",
     z3="Later in the course, you'll learn to check a value with if, before you use it.",
     # ---- SyntaxError
     x1="Every error so far happened while the program was running. Lines before the error ran, "
@@ -121,7 +124,7 @@ N = dict(
     ch1="Here's a summary to keep. For each error: what it usually means, and where to look.",
     ch2="NameError: a spelling or capital letter mismatch, or a variable used before it was stored. "
         "Check the name in the message, and the line that stores it.",
-    ch3="TypeError: two types that don't mix, usually text and a number. Check the type of each side of the caret. "
+    ch3="TypeError: two types that don't mix, usually text and a number. Check the type on each side of the plus. "
         "The cause is often an earlier line, like an input without int.",
     ch4="ValueError: int or float was given text it can't convert. Check what was typed, and whether you need float.",
     ch5="ZeroDivisionError: dividing by zero. Check the value on the right of the slash.",
@@ -132,13 +135,14 @@ N = dict(
         "Before we run it: which line will fail, with which error? And how would you fix it? Pause the video.",
     bh2="Let's run it, with a quantity of three. Lines one to four run without a problem.",
     bh3="Line five stops. Bottom up: TypeError, can only concatenate str, not int, to str. "
-        "Then the code: the caret is under the second plus, where quantity is joined on. Then the File line: line five.",
+        "Then the code. Look for a plus that joins something that isn't text: the second plus, "
+        "where quantity is joined on. Then the File line: line five.",
     bh4="quantity holds the int three. To join it onto text, it needs str. So the fix is str of quantity. Run it again.",
     bh5="Notebook x 3 = Rs. 360. If you found it before we ran it, well done.",
     # ---- recap
     rc1="Let's recap. When Python stops, it prints a traceback. Lines before the error have already run, "
         "and their output stays in the shell.",
-    rc2="Read it from the bottom up: the error type and message, then the code with carets at the exact spot, "
+    rc2="Read it from the bottom up: the error type and message, then the code that failed, "
         "then the file and line number.",
     rc3="NameError: a name Python doesn't know. TypeError: types that don't mix. ValueError: text that int or float "
         "can't convert. ZeroDivisionError: dividing by zero.",
@@ -148,7 +152,7 @@ N = dict(
 )
 CAP = dict(
     n2="Bottom line first. NameError: name 'totl' is not defined. Did you mean: 'total'?",
-    n3="Python looked for a box labelled totl, and there isn't one. The carets sit right under it. "
+    n3="Python looked for a box labelled totl, and there isn't one. In the code line above, there it is, inside str. "
        "It's a typing slip. The box is called total.",
     n5="Here's a habit that prevents slips like this one: let IDLE spell long names for you. "
        "Delete the wrong name. Type the first few letters, tot, and press Tab. "
@@ -232,6 +236,20 @@ def traceback_panel(lines, fs=28):
     return panel
 
 
+def glyphs_of(piece, line, sub, occurrence=0):
+    """The glyphs of `sub` inside a shell piece that shows `line` (spaces have no glyphs, so count only non-spaces)."""
+    i = -1
+    for _ in range(occurrence + 1):
+        i = line.index(sub, i + 1)
+    a = len(line[:i].replace(" ", "").replace("\n", ""))
+    return piece[a:a + len(sub.replace(" ", ""))]
+
+
+def at_frac(scene, t0, d, frac):
+    """Wait until `frac` of a narration clip of length d (started at t0) has played, to sync a picture to a word."""
+    scene.wait(max(0.1, t0 + frac * d - scene.renderer.time))
+
+
 class ErrorMessages(NarratedScene):
 
     def construct(self):
@@ -269,8 +287,14 @@ class ErrorMessages(NarratedScene):
         card = title_card("UNIT 1 · VIDEO 9", "Reading error messages", "what went wrong, and where")
         with self.voice(N["intro"]):
             self.play(FadeIn(card, shift=UP * 0.3), run_time=1.2)
-        self.say(N["intro2"])
-        self.play(FadeOut(card))
+        three = VGroup(*[caption(t, 28, INK) for t in ("what went wrong", "which line", "the code on that line")])
+        three.arrange(RIGHT, buff=0.9).next_to(card, DOWN, buff=0.8)
+        with self.voice(N["intro2"]) as d:
+            t0 = self.renderer.time
+            for frac, item in zip((0.3, 0.4, 0.5), three):
+                at_frac(self, t0, d, frac)
+                self.play(FadeIn(item, shift=UP * 0.15), run_time=0.6)
+        self.play(FadeOut(card), FadeOut(three))
 
     # ------------------------------------------------------------------ when python stops
     def stops(self):
@@ -320,53 +344,61 @@ class ErrorMessages(NarratedScene):
             return row
 
         notes = [note(1, "error type : message   (what went wrong)"),
-                 note(2, "the code that failed, carets ^ at the exact spot"),
+                 note(2, "the code that failed: find the exact spot in it"),
                  note(3, "file name and line number"),
                  note(4, "just a heading")]
         legend = VGroup(*notes).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(panel, DOWN, buff=0.45)
         legend.set_x(0)
-        b1 = badge(4, 1)
+        # IDLE 3.12 traceback: 0 heading, 1 File line, 2 the code, 3 error type : message (no caret line)
+        # the panel was moved after it was built, so measure the text's left edge now (panel.x0 is stale)
+        col_x = lambda c: panel.bg.get_left()[0] + 0.35 + (c + 1) * panel.cw
+
+        def col_box(row, c0, c1, color, sw=3):
+            """An outline around columns c0..c1-1 of traceback row `row`."""
+            return Rectangle(width=(c1 - c0) * panel.cw + 0.1, height=panel.lh * 0.95, stroke_color=color,
+                             stroke_width=sw).move_to([col_x((c0 + c1 - 1) / 2), rows[row].get_y(), 0])
+
+        b1 = badge(3, 1)
         with self.voice(N["r2"]):
             self.play(FadeIn(b1), FadeIn(notes[0]))
-            colon = rows[4][:9]                               # TypeError
+            colon = rows[3][:9]                               # TypeError
             self.play(Circumscribe(colon, color=ACCENT, buff=0.05))
-            self.play(Circumscribe(rows[4][10:], color=ACCENT, buff=0.05))
+            self.play(Circumscribe(rows[3][10:], color=ACCENT, buff=0.05))
         with self.voice(N["r3"]):
             gloss = caption("concatenate = join  →  you can only join text onto text", 26, ACCENT)
             gloss.next_to(legend, DOWN, buff=0.3)
             self.play(FadeIn(gloss))
-            self.play(Circumscribe(rows[4][-15:], color=ACCENT, buff=0.05))
-        b2 = VGroup(badge(2, 2), badge(3, 2))
-        with self.voice(N["r4"]):
+            self.play(Circumscribe(rows[3][-15:], color=ACCENT, buff=0.05))
+        b2 = badge(2, 2)
+        src = self.order_err[2].rstrip("\n")                 # "    print('Total: Rs. ' + total)"
+        pi = src.index("+")
+        lq = src.index("'")
+        plus_box = col_box(2, pi, pi + 1, ACCENT)
+        left_box = col_box(2, lq, pi - 1, TYPE_COL["str"])
+        right_box = col_box(2, pi + 2, pi + 7, TYPE_COL["int"])
+        with self.voice(N["r4"]) as d:
+            t0 = self.renderer.time
+            at = lambda frac: self.wait(max(0.1, t0 + frac * d - self.renderer.time))   # sync to the words
             self.play(FadeOut(gloss), FadeIn(b2), FadeIn(notes[1]))
-            self.play(Circumscribe(rows[2], color=ACCENT, buff=0.05))
-            src = self.order_err[2].rstrip("\n")
-            car = self.order_err[3].rstrip("\n")
-            ci = car.index("^")
-            # the panel was moved after it was built, so measure the text's left edge now (panel.x0 is stale)
-            col_x = lambda c: panel.bg.get_left()[0] + 0.35 + (c + 1) * panel.cw
-            hl = Rectangle(width=panel.cw * 1.2, height=panel.lh * 2.0, stroke_color=ACCENT, stroke_width=3)
-            hl.move_to([col_x(ci), (rows[2].get_y() + rows[3].get_y()) / 2, 0])
-            self.play(Create(hl))
-            self.wait(1.2)
-            t0 = car.index("~")
-            t1 = car.rindex("~")
-            under = Rectangle(width=(t1 - t0 + 1) * panel.cw + 0.1, height=panel.lh * 0.9, stroke_color=TYPE_COL["str"],
-                              stroke_width=3).move_to([col_x((t0 + t1) / 2), rows[3].get_y(), 0])
-            self.play(FadeOut(hl), Create(under))
-            self.wait(0.8)
-            self.play(FadeOut(under))
+            self.play(Circumscribe(rows[2], color=ACCENT, buff=0.05), run_time=1.5)
+            at(0.57)
+            self.play(Create(plus_box))                       # "look for the plus"
+            at(0.73)
+            self.play(Create(left_box))                       # "On its left is the text"
+            at(0.86)
+            self.play(Create(right_box))                      # "On its right is total ... int"
+        with self.voice(N["r4b"]):
+            self.play(Circumscribe(rows[2], color=MUTED, buff=0.08, stroke_width=2), run_time=1.5)
+        self.play(FadeOut(VGroup(plus_box, left_box, right_box)), run_time=0.5)
         b3 = badge(1, 3)
         with self.voice(N["r5"]):
             self.play(FadeIn(b3), FadeIn(notes[2]))
             line_txt = self.order_err[1].rstrip("\n")
             k = line_txt.index("line 4")
-            ln = Rectangle(width=6 * panel.cw + 0.1, height=panel.lh * 0.9, stroke_color=ACCENT, stroke_width=3)
-            ln.move_to([col_x(k + 2.5), rows[1].get_y(), 0])
+            ln = col_box(1, k, k + 6, ACCENT)
             self.play(Create(ln))
             m = line_txt.index("in <module>")
-            mod = Rectangle(width=11 * panel.cw + 0.1, height=panel.lh * 0.9, stroke_color=MUTED, stroke_width=3)
-            mod.move_to([col_x(m + 5), rows[1].get_y(), 0])
+            mod = col_box(1, m, m + 11, MUTED)
             self.play(Create(mod))
             self.wait(1)
             self.play(FadeOut(mod))
@@ -374,8 +406,9 @@ class ErrorMessages(NarratedScene):
         with self.voice(N["r6"]):
             self.play(FadeIn(b4), FadeIn(notes[3]))
         with self.voice(N["r7"]):
-            for part in (rows[4], VGroup(rows[2], rows[3]), rows[1]):     # bottom up: 1, 2, 3
+            for part in (rows[3], rows[2], rows[1]):          # bottom up: 1, 2, 3
                 self.play(Circumscribe(part, color=ACCENT, buff=0.05), run_time=0.9)
+                self.wait(0.6)
         self.play(FadeOut(VGroup(panel, arrow, up, legend, b1, b2, b3, b4, ln)))
 
         # going to the line: right-click the File line in the shell
@@ -387,7 +420,7 @@ class ErrorMessages(NarratedScene):
             sh.write(self, text, kind, run_time=0.15)
         for l in self.order_err:
             sh.write(self, l, "err", run_time=0.15)
-        file_line = sh.content[-4]
+        file_line = sh.content[-3]                     # File "C:/DISC112 Labs/order.py", line 4
         ptr = mouse_pointer().move_to(UP * 2 + RIGHT * 3)
         menu = dropdown(file_line, [("Cut", ""), ("Copy", ""), ("Copy with prompts", ""), ("Paste", ""), "-",
                                     ("Go to file/line", ""), ("Squeeze", "")], hover="Go to file/line")[0]
@@ -436,40 +469,62 @@ class ErrorMessages(NarratedScene):
         err = sh.content[-1]
         with self.voice(N["n2"], caption=CAP["n2"]):
             self.play(Circumscribe(err, color=ACCENT, buff=0.05), run_time=1.5)
-        with self.voice(N["n3"], caption=CAP["n3"]):
-            self.play(Circumscribe(VGroup(sh.content[-3], sh.content[-2]), color=ACCENT, buff=0.05), run_time=1.5)
+        code_ln = sh.content[-2]                               # "    print('Total: Rs. ' + str(totl))"
+        totl_box = SurroundingRectangle(glyphs_of(code_ln, steps[-1].error_lines[2], "totl"), color=ACCENT,
+                                        buff=0.05, stroke_width=3)
+        with self.voice(N["n3"], caption=CAP["n3"]) as d:
+            t0 = self.renderer.time
+            at_frac(self, t0, d, 0.33)
+            self.play(Circumscribe(code_ln, color=ACCENT, buff=0.05), run_time=1.2)
+            self.play(Create(totl_box))
+            at_frac(self, t0, d, 0.8)
             self.play(Circumscribe(mem.row("total"), color=ACCENT, buff=0.06))
-        with self.voice(N["n4"]):
+        self.play(FadeOut(totl_box), run_time=0.4)
+        with self.voice(N["n4"]) as d:
+            t0 = self.renderer.time
             self.play(Circumscribe(err[-19:], color=ACCENT, buff=0.05))     # Did you mean: 'total'?
+            at_frac(self, t0, d, 0.45)                         # "Here the guess is right"
+            self.play(Circumscribe(mem.row("total"), color=ACCENT, buff=0.06))
+            at_frac(self, t0, d, 0.62)                         # "a spelling or capital letter mismatch"
+            self.play(Circumscribe(ed.code[3], color=ACCENT, buff=0.05))
         self.play(ed.clear_pointer())
         # Tab completion in the editor: the list comes from the shell's running program (price, quantity, total
         # exist after this run), and 'tot' matches only total, so IDLE completes it without opening a list.
-        tab = key_cap("Tab", 24).next_to(ed, DOWN, buff=0.1).align_to(ed, RIGHT)   # in the gap above the shell
-        with self.voice(N["n5"], caption=CAP["n5"]):
-            src = ed.lines_src[3]                              # print('Total: Rs. ' + str(totl))
-            c = src.index("totl")
+        src = ed.lines_src[3]                                  # print('Total: Rs. ' + str(totl))
+        c = src.index("totl")
+        # in the gap above the shell, under the word being typed (well away from the Memory panel's tags)
+        tab = key_cap("Tab", 24).next_to(ed, DOWN, buff=0.1).set_x(ed.col_x(4, c + 1))
+        with self.voice(N["n5"], caption=CAP["n5"]) as d:
+            t0 = self.renderer.time
             cur = text_cursor(ed, 4, c + 4)
+            at_frac(self, t0, d, 0.15)
             self.add(cur)
-            self.wait(0.6)
+            self.play(Circumscribe(ed.code[3], color=ACCENT, buff=0.05), run_time=1.0)
+            at_frac(self, t0, d, 0.39)                         # "Delete the wrong name"
             tail = src[c + 4:]                                 # "))"
             for i in range(1, 5):
                 edit_line(self, ed, 4, src[:c + 4 - i] + tail)
                 cur.move_to([ed.col_x(4, c + 4 - i) - ed.cw * ed.k / 2, ed.line_y(4), 0])
                 self.wait(0.12)
-            self.wait(0.5)
+            at_frac(self, t0, d, 0.5)                          # "Type the first few letters, t o t"
             for i, ch in enumerate("tot", start=1):
                 edit_line(self, ed, 4, src[:c] + "tot"[:i] + tail)
                 cur.move_to([ed.col_x(4, c + i) - ed.cw * ed.k / 2, ed.line_y(4), 0])
                 self.wait(0.3)
             self.play(FadeIn(tab, shift=UP * 0.2), run_time=0.4)
+            at_frac(self, t0, d, 0.63)                         # "and press Tab"
             press(self, tab)
             edit_line(self, ed, 4, src[:c] + "total" + tail)
             cur.move_to([ed.col_x(4, c + 5) - ed.cw * ed.k / 2, ed.line_y(4), 0])
             sp = ed.span(4, c, c + 5, color=TYPE_COL["str"])
             self.play(Create(sp))
-        with self.voice(N["n6"]):
+        with self.voice(N["n6"]) as d:
+            t0 = self.renderer.time
+            self.play(Circumscribe(sh.content[0], color=ACCENT, buff=0.05), run_time=1.5)   # the RESTART: it was run
+            at_frac(self, t0, d, 0.5)                          # "so total is there"
             self.play(Circumscribe(mem.row("total"), color=ACCENT, buff=0.06), run_time=1.5)
-            self.wait(1)
+            at_frac(self, t0, d, 0.75)                         # "If more than one name fits, Tab opens a list"
+            self.play(Circumscribe(tab, color=ACCENT, buff=0.06))
         self.remove(cur)
         self.clear_all()
 
@@ -483,8 +538,14 @@ class ErrorMessages(NarratedScene):
         wt.step(steps[0], say=N["t2"], pause=0.4)
         wt.step(steps[1], say=N["t3"], pause=0.4)
         wt.step(steps[2], say=N["t4"])
-        with self.voice(N["t5"]):
+        tline = steps[-1].error_lines[-1]
+        with self.voice(N["t5"]) as d:
+            t0 = self.renderer.time
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.05), run_time=1.5)
+            at_frac(self, t0, d, 0.42)                         # "An operand is a value on either side of the plus"
+            self.play(Circumscribe(sh.content[-2], color=ACCENT, buff=0.05))
+            at_frac(self, t0, d, 0.72)                         # "between an int and a str"
+            self.play(Circumscribe(glyphs_of(sh.content[-1], tline, "'int' and 'str'"), color=ACCENT, buff=0.05))
         with self.voice(N["t6"]):
             self.play(Circumscribe(mem.row("delivery"), color=ACCENT, buff=0.06), run_time=1.5)
             self.play(Circumscribe(mem.tag("delivery"), color=ACCENT, buff=0.05))
@@ -514,11 +575,23 @@ class ErrorMessages(NarratedScene):
         with self.voice(N["v2"]):
             sh.restart(self, "order.py")
             wt.step(steps[0])
-        with self.voice(N["v3"]):
+        vline = steps[-1].error_lines[-1]
+        with self.voice(N["v3"]) as d:
+            t0 = self.renderer.time
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.05), run_time=1.5)
-        with self.voice(N["v4"]):
-            self.play(Circumscribe(VGroup(sh.content[-3], sh.content[-2]), color=ACCENT, buff=0.05), run_time=1.5)
-            self.play(sh.reset())
+            at_frac(self, t0, d, 0.42)                         # "A literal is the text it was given"
+            self.play(Circumscribe(glyphs_of(sh.content[-1], vline, "'five'"), color=ACCENT, buff=0.05))
+            at_frac(self, t0, d, 0.6)                          # "base ten just means ordinary digits"
+            self.play(Circumscribe(glyphs_of(sh.content[-1], vline, "base 10"), color=ACCENT, buff=0.05))
+        five = SurroundingRectangle(glyphs_of(sh.content[-1], steps[-1].error_lines[-1], "'five'"), color=ACCENT,
+                                    buff=0.05, stroke_width=3)
+        with self.voice(N["v4"]) as d:
+            t0 = self.renderer.time
+            self.play(Circumscribe(sh.content[-2], color=ACCENT, buff=0.05), run_time=1.5)
+            at_frac(self, t0, d, 0.5)                          # "The message ends with it: five"
+            self.play(Create(five))
+            self.wait(1.0)
+            self.play(FadeOut(five), sh.reset())
             sh.restart(self, "order.py")
             self.run_fast(wt, trace(QTY, inputs=["5"]))
             self.play(ed.clear_pointer())
@@ -530,8 +603,14 @@ class ErrorMessages(NarratedScene):
             self.play(FadeIn(ed), FadeIn(mem), FadeIn(sh))
             sh.restart(self, "price.py")
             wt.step(steps[0])
-        with self.voice(N["v6"]):
+        pline = steps[-1].error_lines[-1]
+        with self.voice(N["v6"]) as d:
+            t0 = self.renderer.time
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.05), run_time=1.5)
+            at_frac(self, t0, d, 0.25)                         # "int only accepts whole numbers"
+            self.play(Circumscribe(ed.span_of(1, "int"), color=ACCENT, buff=0.03))
+            at_frac(self, t0, d, 0.5)                          # "Text with a decimal point in it"
+            self.play(Circumscribe(glyphs_of(sh.content[-1], pline, "'49.99'"), color=ACCENT, buff=0.05))
         with self.voice(N["v7"]):
             self.play(ed.clear_pointer())
             ed.replace_line(self, 1, "price = float(input('Item price:\\n'))")
@@ -549,12 +628,19 @@ class ErrorMessages(NarratedScene):
             self.play(FadeIn(ed), FadeIn(mem), FadeIn(sh))
             sh.restart(self, "split.py")
             self.run_fast(wt, steps)
-        with self.voice(N["z2"]):
+        ppl = SurroundingRectangle(glyphs_of(sh.content[-2], steps[-1].error_lines[2], "people"), color=ACCENT,
+                                   buff=0.05, stroke_width=3)
+        with self.voice(N["z2"]) as d:
+            t0 = self.renderer.time
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.05))
-            self.play(Circumscribe(VGroup(sh.content[-3], sh.content[-2]), color=ACCENT, buff=0.05))
+            at_frac(self, t0, d, 0.3)                          # "Then the code"
+            self.play(Circumscribe(sh.content[-2], color=ACCENT, buff=0.05))
+            at_frac(self, t0, d, 0.52)                         # "on the right of the slash: people"
+            self.play(Create(ppl))
+            at_frac(self, t0, d, 0.7)                          # "The Memory panel shows people holds zero"
             self.play(Circumscribe(mem.row("people"), color=ACCENT, buff=0.06))
         with self.voice(N["z3"]):
-            self.play(ed.clear_pointer())
+            self.play(ed.clear_pointer(), FadeOut(ppl))
         self.clear_all()
 
     # ------------------------------------------------------------------ SyntaxError
@@ -565,10 +651,16 @@ class ErrorMessages(NarratedScene):
         b = VGroup(caption("SyntaxError", 30, RED),
                    caption("Python checks the whole file first; nothing runs", 24, MUTED)).arrange(DOWN, buff=0.15)
         VGroup(a, b).arrange(DOWN, buff=0.8).shift(UP * 0.2)
-        with self.voice(N["x1"]):
+        with self.voice(N["x1"]) as d:
+            t0 = self.renderer.time
             self.play(FadeIn(head), FadeIn(a))
-        with self.voice(N["x2"]):
+            at_frac(self, t0, d, 0.3)                          # "Lines before the error ran"
+            self.play(Circumscribe(a[1], color=ACCENT, buff=0.06))
+        with self.voice(N["x2"]) as d:
+            t0 = self.renderer.time
             self.play(FadeIn(b))
+            at_frac(self, t0, d, 0.78)                         # "Python won't run any of it"
+            self.play(Circumscribe(b[1], color=RED, buff=0.06))
         self.play(FadeOut(VGroup(head, a, b)))
 
         ed = IdleEditor(SYN1, "total.py", width=7.0, font_size=26, menu=True).to_corner(UL, buff=0.4).shift(DOWN * 0.3)
@@ -583,15 +675,25 @@ class ErrorMessages(NarratedScene):
         mark = error_mark(ed, 3, 5)
         cur = text_cursor(ed, 3, 6)
         dlg = error_dialog("SyntaxError", "'(' was never closed").move_to(DOWN * 1.9 + RIGHT * 1.0)
-        with self.voice(N["x4"], caption=CAP["x4"]):
+        with self.voice(N["x4"], caption=CAP["x4"]) as d:
+            t0 = self.renderer.time
             self.play(FadeOut(f5), FadeIn(mark), FadeIn(cur))
             self.play(FadeIn(dlg, scale=0.9))
-            self.wait(0.8)
-            self.play(Circumscribe(sh.body, color=ACCENT, buff=0.04), run_time=1.5)
+            self.wait(0.4)
+            self.play(Circumscribe(sh.body, color=ACCENT, buff=0.04), run_time=1.5)   # "no traceback in the shell"
+            at_frac(self, t0, d, 0.52)                         # "IDLE pops up a box titled SyntaxError"
+            self.play(Circumscribe(dlg, color=ACCENT, buff=0.04))
+            at_frac(self, t0, d, 0.8)                          # "with the message"
             self.play(Circumscribe(dlg.msg, color=ACCENT, buff=0.06))
-        with self.voice(N["x5"]):
+        with self.voice(N["x5"]) as d:
+            t0 = self.renderer.time
             self.play(Circumscribe(mark, color=ACCENT, buff=0.08))
+            at_frac(self, t0, d, 0.3)                          # "and puts the cursor there"
+            self.play(Circumscribe(cur, color=ACCENT, buff=0.06))
+            at_frac(self, t0, d, 0.5)                          # "the opening bracket after print"
             self.play(Circumscribe(ed.code[2][5], color=RED, buff=0.06))
+            at_frac(self, t0, d, 0.8)                          # "opened, but never closed"
+            self.play(Circumscribe(ed.code[2][5:], color=RED, buff=0.06))
         ptr = mouse_pointer().move_to(RIGHT * 4 + DOWN * 3)
         with self.voice(N["x6"]):
             self.play(FadeIn(ptr))
@@ -633,8 +735,14 @@ class ErrorMessages(NarratedScene):
             self.play(Create(gap))
             plus = caption("missing:  +", 28, ACCENT).next_to(ed, DOWN, buff=0.4).align_to(ed, LEFT)
             self.play(FadeIn(plus))
-        with self.voice(N["x10"]):
-            self.wait(1)
+        with self.voice(N["x10"]) as d:
+            t0 = self.renderer.time
+            at_frac(self, t0, d, 0.1)                          # "The red mark shows where Python noticed"
+            self.play(Circumscribe(mark, color=ACCENT, buff=0.08))
+            at_frac(self, t0, d, 0.55)                         # "look just before it"
+            self.play(Circumscribe(ed.code[2][:6], color=ACCENT, buff=0.06))
+            at_frac(self, t0, d, 0.78)                         # "including the end of the line above"
+            self.play(Circumscribe(ed.code[1], color=ACCENT, buff=0.06))
         self.play(*[FadeOut(m) for m in self.mobjects])
         sh2 = IdleShell(width=9, rows=4, font_size=28, menu=True)
         with self.voice(N["x11"]):
@@ -646,7 +754,7 @@ class ErrorMessages(NarratedScene):
     def cheat_sheet(self):
         head = caption("Error cheat sheet", 40, ACCENT).to_edge(UP, buff=0.4)
         data = [("NameError", "spelling or capitals don't match;\nused before it was stored", "the name, and where it's stored"),
-                ("TypeError", "text and a number mixed\n(no str(), or input without int())", "each side of the caret;\nearlier lines"),
+                ("TypeError", "text and a number mixed\n(no str(), or input without int())", "the type on each side of +;\nearlier lines"),
                 ("ValueError", "int() / float() given text\nit can't convert ('five', '49.99')", "what was typed;\nint or float?"),
                 ("ZeroDivisionError", "dividing by 0", "the value right of the /"),
                 ("SyntaxError", "missing bracket, quote or +\n(nothing runs)", "the red mark in the editor,\nand just before it")]
@@ -672,8 +780,11 @@ class ErrorMessages(NarratedScene):
         with self.voice(N["ch1"]):
             self.play(FadeIn(head), FadeIn(hdr_g))
         for key, r in zip(("ch2", "ch3", "ch4", "ch5", "ch6"), rows):
-            with self.voice(N[key]):
+            with self.voice(N[key]) as d:
+                t0 = self.renderer.time
                 self.play(FadeIn(r, shift=RIGHT * 0.2))
+                at_frac(self, t0, d, 0.5)                      # "Check ..." (where to look)
+                self.play(Circumscribe(r[3], color=ACCENT, buff=0.08))
         self.wait(1)
         self.play(FadeOut(VGroup(head, hdr_g, rows)))
 
@@ -694,13 +805,25 @@ class ErrorMessages(NarratedScene):
         with self.voice(N["bh2"]):
             sh.restart(self, "notebook.py")
             self.run_fast(wt, steps[:4], pause=0.3)
-        with self.voice(N["bh3"]):
+        with self.voice(N["bh3"]) as d:
+            t0 = self.renderer.time
             wt.step(steps[4])
+            at_frac(self, t0, d, 0.12)                         # "TypeError, can only concatenate ..."
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.05))
-            self.play(Circumscribe(VGroup(sh.content[-3], sh.content[-2]), color=ACCENT, buff=0.05))
-            self.play(Circumscribe(sh.content[-4], color=ACCENT, buff=0.05))
+            at_frac(self, t0, d, 0.45)                         # "Then the code"
+            self.play(Circumscribe(sh.content[-2], color=ACCENT, buff=0.05))
+            line = steps[-1].error_lines[2]
+            plus2 = SurroundingRectangle(glyphs_of(sh.content[-2], line, "+", occurrence=1), color=ACCENT, buff=0.05,
+                                         stroke_width=3)
+            qty = SurroundingRectangle(glyphs_of(sh.content[-2], line, "quantity"), color=TYPE_COL["int"], buff=0.05,
+                                       stroke_width=3)
+            at_frac(self, t0, d, 0.66)                         # "the second plus, where quantity is joined on"
+            self.play(Create(plus2))
+            self.play(Create(qty))
+            at_frac(self, t0, d, 0.86)                         # "Then the File line: line five"
+            self.play(Circumscribe(sh.content[-3], color=ACCENT, buff=0.05))
         with self.voice(N["bh4"]):
-            self.play(Circumscribe(mem.row("quantity"), color=ACCENT, buff=0.06))
+            self.play(FadeOut(plus2), FadeOut(qty), Circumscribe(mem.row("quantity"), color=ACCENT, buff=0.06))
             self.play(ed.clear_pointer())
             ed.replace_line(self, 5, "print(item + ' x ' + str(quantity) + ' = Rs. ' + str(total))")
             self.play(sh.reset(), mem.reset())
@@ -717,7 +840,7 @@ class ErrorMessages(NarratedScene):
         head = caption("Recap", 40, ACCENT).to_edge(UP, buff=0.5)
         rows = [
             caption("Python stops at the first line it can't run; output before it stays", 28),
-            caption("Read the traceback bottom up:  error : message  →  code + carets  →  line number", 28),
+            caption("Read the traceback bottom up:  error : message  →  the code  →  line number", 28),
             VGroup(*[Text(t, font=MONO, font_size=24, color=RED) for t in
                      ("NameError", "TypeError", "ValueError", "ZeroDivisionError")]).arrange(RIGHT, buff=0.45),
             caption("SyntaxError: nothing runs; a message box, and a red mark in the editor", 28),
@@ -730,8 +853,13 @@ class ErrorMessages(NarratedScene):
         rows.arrange(DOWN, buff=0.45, aligned_edge=LEFT).next_to(head, DOWN, buff=0.5).set_x(0)
         self.play(FadeIn(head))
         for key, i in (("rc1", 0), ("rc2", 1), ("rc3", 2), ("rc4", 3), ("rc5", 4)):
-            with self.voice(N[key]):
+            with self.voice(N[key]) as d:
+                t0 = self.renderer.time
                 self.play(FadeIn(rows[i], shift=RIGHT * 0.3), run_time=0.7)
+                if key == "rc3":                               # each error as it is named
+                    for frac, err_name in zip((0.02, 0.27, 0.5, 0.78), rows[i]):
+                        at_frac(self, t0, d, frac)
+                        self.play(Circumscribe(err_name, color=ACCENT, buff=0.06), run_time=0.9)
         nxt = caption("Next:  Debugging wrong answers with print", 30, MUTED).to_edge(DOWN, buff=0.5)
         with self.voice(N["rc6"]):
             self.play(FadeIn(nxt))

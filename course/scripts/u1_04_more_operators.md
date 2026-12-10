@@ -98,25 +98,25 @@ Each [tag] is one narration beat in the video.
 
 [rd5] round gives you a new value. It doesn't change the box. The rupees box still holds the long number. To keep the rounded value, store it in a box: rounded gets round of rupees.
 
-[ih1] How do you remember what goes inside round's brackets? You don't have to memorise it. IDLE gives you two hints while you type. They're real IDLE features, so you'll see them on your own screen too. Here's a new shell, with rupees stored again.
+[ih1] You don't have to memorise what goes inside round's brackets. IDLE gives you two hints while you type, and you'll see them on your own screen too. Here's a new shell, with rupees stored again.
 
 [ih2] The first hint is the Tab key. Type the start of a name, r o u, and press Tab. Only one name starts with r o u, so IDLE fills in the rest: round.
 
-[ih3] The second hint appears when you type the open bracket. IDLE pops up a small yellow box under the line. It's called a calltip. It reminds you what goes in the brackets.
+[ih3] The second hint appears when you type the open bracket: a small yellow box under the line, called a calltip. It shows what goes in the brackets.
 
-[ih4] Read it like a reminder card. The first word, number, is the value you want to round.
+[ih4] The first word, number, is the value you want to round.
 
 [ih5] Then, after a comma, n digits: how many decimal places to keep. Equals None means you're allowed to leave it out. That's why round of rupees, on its own, worked.
 
 [ih6] Under that is the first line of Python's own description of round.
 
-[ih7] Now the value to round. Type r, and press Tab. More than one name starts with r, so IDLE opens a list of every name it knows, in alphabetical order, and jumps to the first one that starts with r.
+[ih7] Now the value to round. Type r, and press Tab. Many names start with r, so IDLE opens a list of every name it knows, in alphabetical order, at the first one that starts with r.
 
-[ih8] Type u, and the list jumps to rupees. Your own names are in the list too, once they've been stored, like rupees here. Press Enter, and IDLE writes rupees in full. You can also pick with the arrow keys.
+[ih8] Type u, and the list jumps to rupees. Your own names are in the list too, once they're stored. Press Enter, and IDLE writes rupees in full.
 
 [ih9] Now a comma, and one decimal place. When you type the closing bracket, the calltip closes. Press Enter: three thousand three hundred and twenty six point three.
 
-[ih10] So you never need to memorise how round is written. The calltip reminds you what goes in the brackets, and Tab spells names exactly.
+[ih10] So: the calltip shows what goes in the brackets, and Tab spells names exactly.
 
 [rd6] One more thing to know. When a number is exactly halfway, like two point five, Python rounds to the even neighbour. round of two point five gives two, and round of three point five gives four. It only happens at exactly point five, and it rarely matters in a lab. But now it won't surprise you.
 

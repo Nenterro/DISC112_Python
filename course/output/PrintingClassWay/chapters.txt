@@ -6,6 +6,6 @@
 4:00 Matching the lab's output exactly
 5:20 The class rule: + and str()
 6:09 print's hints: sep and end
-7:58 Bug hunt
-9:33 Predict the output
-10:51 Recap
+7:40 Bug hunt
+9:14 Predict the output
+10:32 Recap
