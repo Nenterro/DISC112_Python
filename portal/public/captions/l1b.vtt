@@ -6,1205 +6,1205 @@ This is the lab guide for Section 2, Lab 9.
 00:00:03.084 --> 00:00:10.400
 It has three tasks: joining five words into a sentence, a simple calculator, and an invoice generator.
 
-00:00:10.733 --> 00:00:12.952
+00:00:10.650 --> 00:00:12.869
 Have a go at the lab yourself first.
 
-00:00:12.952 --> 00:00:16.526
+00:00:12.869 --> 00:00:16.443
 Then use this video to check your work, or to get unstuck.
 
-00:00:16.526 --> 00:00:21.333
+00:00:16.443 --> 00:00:21.250
 Each task has its own chapters, so you can jump straight to the part you need.
 
-00:00:22.667 --> 00:00:28.113
+00:00:22.500 --> 00:00:27.946
 For every task, we'll follow the six steps from the video on how to tackle a lab task.
 
-00:00:28.113 --> 00:00:32.482
+00:00:27.946 --> 00:00:32.316
 Understand, break it down, spot the patterns, plan, build, and check.
 
-00:00:32.482 --> 00:00:34.825
+00:00:32.316 --> 00:00:34.659
 This strip shows which step we're on.
 
-00:00:34.825 --> 00:00:37.042
+00:00:34.659 --> 00:00:36.875
 And each task ends with a bug hunt.
 
-00:00:38.333 --> 00:00:41.565
+00:00:38.133 --> 00:00:41.365
 Before task one, some rules from the lab sheet.
 
-00:00:41.565 --> 00:00:44.383
+00:00:41.365 --> 00:00:44.183
 This lab is marked by automated checking.
 
-00:00:44.383 --> 00:00:49.883
+00:00:44.183 --> 00:00:49.683
 A program compares your output with the expected output, character by character.
 
-00:00:50.200 --> 00:00:56.866
+00:00:49.950 --> 00:00:56.616
 So one extra space, or one missing space, makes a line count as wrong, even when the maths is perfect.
 
-00:00:56.866 --> 00:01:00.525
+00:00:56.616 --> 00:01:00.275
 That's why the sheet keeps saying: watch out for spaces.
 
-00:01:01.800 --> 00:01:07.804
+00:01:01.533 --> 00:01:07.537
 Rule two: a separate file for each task, uploaded separately.
 
-00:01:07.804 --> 00:01:14.299
+00:01:07.537 --> 00:01:14.033
 Each file name is the task number, then L9, then your roll number.
 
-00:01:14.299 --> 00:01:18.925
+00:01:14.033 --> 00:01:18.658
 For Ali Khan, task one is T1-L9-2029-11-001.py.
 
-00:01:20.200 --> 00:01:24.908
+00:01:19.917 --> 00:01:24.625
 Rule three: at the very top of each file, comments with your name and ID.
 
-00:01:24.908 --> 00:01:27.875
+00:01:24.625 --> 00:01:27.592
 Then a comment with the task, before its code.
 
-00:01:28.200 --> 00:01:30.767
+00:01:27.850 --> 00:01:30.417
 The sheet also mentions a group partner.
 
-00:01:30.767 --> 00:01:34.489
+00:01:30.417 --> 00:01:34.139
 If you work with a partner, add their name and ID as well.
 
-00:01:34.489 --> 00:01:38.725
+00:01:34.139 --> 00:01:38.375
 If you're not sure whether this lab is done in pairs, ask your TA.
 
-00:01:40.000 --> 00:01:41.843
+00:01:39.633 --> 00:01:41.476
 Rule four is about prompts.
 
-00:01:41.843 --> 00:01:48.124
+00:01:41.476 --> 00:01:47.757
 The sheet shows each prompt on its own line, and the user types the answer on the next line.
 
-00:01:48.124 --> 00:01:53.039
+00:01:47.757 --> 00:01:52.672
 To do that, end the prompt with backslash n, from video one point seven.
 
-00:01:53.039 --> 00:01:54.950
+00:01:52.672 --> 00:01:54.583
 Backslash n means: new line.
 
-00:01:55.267 --> 00:01:59.944
+00:01:54.850 --> 00:01:59.527
 Without backslash n, the answer is typed on the same line as the prompt.
 
-00:01:59.944 --> 00:02:03.842
+00:01:59.527 --> 00:02:03.425
 With it, the answer goes underneath, exactly like the sheet.
 
-00:02:06.733 --> 00:02:08.965
+00:02:06.283 --> 00:02:08.515
 Task one: string concatenation.
 
-00:02:08.965 --> 00:02:10.476
+00:02:08.515 --> 00:02:10.026
 Step one: understand.
 
-00:02:10.476 --> 00:02:13.859
+00:02:10.026 --> 00:02:13.409
 The program asks for five words, one at a time.
 
-00:02:13.859 --> 00:02:19.833
+00:02:13.409 --> 00:02:19.383
 Each time, the prompt is Enter Word, colon, and the word is typed on the next line.
 
-00:02:20.133 --> 00:02:28.283
+00:02:19.633 --> 00:02:27.783
 Then it joins all five words into one string, with spaces in the right places, stores that in its own variable, and prints it.
 
-00:02:28.600 --> 00:02:31.008
+00:02:28.033 --> 00:02:30.441
 The sheet gives two sets of test data.
 
-00:02:31.008 --> 00:02:34.239
+00:02:30.441 --> 00:02:33.673
 For this task, it doesn't show the expected output.
 
-00:02:34.239 --> 00:02:36.330
+00:02:33.673 --> 00:02:35.764
 It only says: appropriate spaces.
 
-00:02:36.330 --> 00:02:44.821
+00:02:35.764 --> 00:02:44.254
 Reading that as one space between each pair of words, the first set should give this: five prompts, five words, and then the sentence.
 
-00:02:44.821 --> 00:02:46.975
+00:02:44.254 --> 00:02:46.408
 Suleman Dawood School of Business.
 
-00:02:47.267 --> 00:02:49.014
+00:02:46.667 --> 00:02:48.414
 Look closely at the spaces.
 
-00:02:49.014 --> 00:02:52.443
+00:02:48.414 --> 00:02:51.843
 There's exactly one space between each pair of words.
 
-00:02:52.443 --> 00:02:54.967
+00:02:51.843 --> 00:02:54.367
 None at the start, and none at the end.
 
-00:02:56.267 --> 00:02:57.270
+00:02:55.617 --> 00:02:56.620
 Let's draw it.
 
-00:02:57.270 --> 00:03:00.067
+00:02:56.620 --> 00:02:59.417
 Five words, each one a separate string.
 
-00:03:00.400 --> 00:03:05.597
+00:02:59.667 --> 00:03:04.863
 To make the sentence, we join them, left to right, and put a space in each gap.
 
-00:03:05.597 --> 00:03:08.425
+00:03:04.863 --> 00:03:07.692
 Five words means four gaps, so four spaces.
 
-00:03:08.733 --> 00:03:11.883
+00:03:07.950 --> 00:03:11.100
 And the result is one string: the sentence.
 
-00:03:13.800 --> 00:03:15.449
+00:03:12.950 --> 00:03:14.599
 Step two: break it down.
 
-00:03:15.449 --> 00:03:16.617
+00:03:14.599 --> 00:03:15.767
 Three small jobs.
 
-00:03:16.617 --> 00:03:17.922
+00:03:15.767 --> 00:03:17.072
 Get the five words.
 
-00:03:17.922 --> 00:03:18.609
+00:03:17.072 --> 00:03:17.759
 Join them.
 
-00:03:18.609 --> 00:03:19.777
+00:03:17.759 --> 00:03:18.927
 Print the result.
 
-00:03:19.777 --> 00:03:22.800
+00:03:18.927 --> 00:03:21.950
 Each one can be built and tested on its own.
 
-00:03:24.133 --> 00:03:26.104
+00:03:23.200 --> 00:03:25.171
 Step three: spot the patterns.
 
-00:03:26.104 --> 00:03:29.585
+00:03:25.171 --> 00:03:28.652
 Get some values, work something out, show the result.
 
-00:03:29.585 --> 00:03:34.183
+00:03:28.652 --> 00:03:33.250
 That's the Input, process, output pattern, from video one point seven.
 
-00:03:35.467 --> 00:03:40.700
+00:03:34.500 --> 00:03:39.733
 Here, the process is joining strings with plus, from video 1.5.
 
-00:03:40.700 --> 00:03:44.106
+00:03:39.733 --> 00:03:43.139
 Remember: plus adds no spaces of its own.
 
-00:03:44.106 --> 00:03:48.592
+00:03:43.139 --> 00:03:47.625
 'Suleman' + 'Dawood' gives SulemanDawood, with no gap.
 
-00:03:48.867 --> 00:03:53.030
+00:03:47.883 --> 00:03:52.047
 Each space is a string you add yourself: quote, space, quote.
 
-00:03:53.030 --> 00:03:57.467
+00:03:52.047 --> 00:03:56.483
 Suleman, plus a space, plus Dawood, gives Suleman, space, Dawood.
 
-00:03:59.400 --> 00:04:00.449
+00:03:58.333 --> 00:03:59.383
 Step four: plan.
 
-00:04:00.449 --> 00:04:03.466
+00:03:59.383 --> 00:04:02.399
 Under the header, write the steps as comments.
 
-00:04:03.466 --> 00:04:04.450
+00:04:02.399 --> 00:04:03.383
 Get five words.
 
-00:04:04.450 --> 00:04:07.204
+00:04:03.383 --> 00:04:06.137
 Join them, with a space between each pair.
 
-00:04:07.204 --> 00:04:08.450
+00:04:06.137 --> 00:04:07.383
 Print the sentence.
 
-00:04:11.267 --> 00:04:13.530
+00:04:10.133 --> 00:04:12.396
 Step five: build, a bit at a time.
 
-00:04:13.530 --> 00:04:16.592
+00:04:12.396 --> 00:04:15.458
 We leave room under each comment for its code.
 
-00:04:16.867 --> 00:04:18.598
+00:04:15.717 --> 00:04:17.448
 First, the five inputs.
 
-00:04:18.598 --> 00:04:23.492
+00:04:17.448 --> 00:04:22.342
 word1 gets input, with the prompt Enter Word, colon, backslash n.
 
-00:04:23.800 --> 00:04:26.059
+00:04:22.600 --> 00:04:24.859
 The other four lines are the same.
 
-00:04:26.059 --> 00:04:31.375
+00:04:24.859 --> 00:04:30.175
 Copy the line, paste it four times, and change the number in each variable name.
 
-00:04:31.667 --> 00:04:34.216
+00:04:30.433 --> 00:04:32.982
 Before writing anything else, run it.
 
-00:04:34.216 --> 00:04:37.867
+00:04:32.982 --> 00:04:36.633
 Save, press F5, and type the first set of test words.
 
-00:04:47.333 --> 00:04:51.620
+00:04:45.000 --> 00:04:49.286
 Each prompt is on its own line, with the word typed underneath.
 
-00:04:51.620 --> 00:04:55.974
+00:04:49.286 --> 00:04:53.641
 And memory shows five boxes, each holding one word, as a string.
 
-00:04:55.974 --> 00:04:58.083
+00:04:53.641 --> 00:04:55.750
 This part works, so we move on.
 
-00:04:58.400 --> 00:05:01.018
+00:04:56.017 --> 00:04:58.634
 Under the second comment, the join.
 
-00:05:01.018 --> 00:05:07.300
+00:04:58.634 --> 00:05:04.917
 sentence gets word1, plus a space, plus word2, plus a space, and so on, up to word5.
 
-00:05:07.600 --> 00:05:11.015
+00:05:05.183 --> 00:05:08.599
 Count the spaces in the code: four, one in each gap.
 
-00:05:11.015 --> 00:05:14.825
+00:05:08.599 --> 00:05:12.408
 Nothing before the first word, and nothing after the last.
 
-00:05:15.133 --> 00:05:17.615
+00:05:12.667 --> 00:05:15.148
 Under the last comment: print sentence.
 
-00:05:17.615 --> 00:05:20.733
+00:05:15.148 --> 00:05:18.267
 No quotes, because we want what's inside the box.
 
-00:05:21.667 --> 00:05:22.681
+00:05:19.133 --> 00:05:20.148
 Step six: check.
 
-00:05:22.681 --> 00:05:27.692
+00:05:20.148 --> 00:05:25.158
 We run the whole program with the first test words, and follow it line by line.
 
-00:05:28.200 --> 00:05:28.903
+00:05:25.567 --> 00:05:26.270
 Line five.
 
-00:05:28.903 --> 00:05:31.858
+00:05:26.270 --> 00:05:29.225
 input shows the prompt, Enter Word, colon.
 
-00:05:31.858 --> 00:05:35.938
+00:05:29.225 --> 00:05:33.305
 Because of backslash n, the cursor moves to the next line.
 
-00:05:35.938 --> 00:05:40.300
+00:05:33.305 --> 00:05:37.667
 The user types Suleman, and it's stored in word1, as a string.
 
-00:05:40.600 --> 00:05:41.354
+00:05:37.933 --> 00:05:38.688
 Line six.
 
-00:05:41.354 --> 00:05:43.198
+00:05:38.688 --> 00:05:40.531
 The same prompt again.
 
-00:05:43.198 --> 00:05:45.125
+00:05:40.531 --> 00:05:42.458
 Dawood goes into word2.
 
-00:05:46.000 --> 00:05:47.011
+00:05:43.233 --> 00:05:44.244
 Line seven.
 
-00:05:47.011 --> 00:05:49.125
+00:05:44.244 --> 00:05:46.358
 School goes into word3.
 
-00:05:51.400 --> 00:05:52.238
+00:05:48.533 --> 00:05:49.372
 Line eight.
 
-00:05:52.238 --> 00:05:54.525
+00:05:49.372 --> 00:05:51.658
 The word 'of' goes into word4.
 
-00:05:56.200 --> 00:05:57.114
+00:05:53.167 --> 00:05:54.081
 Line nine.
 
-00:05:57.114 --> 00:05:59.400
+00:05:54.081 --> 00:05:56.367
 Business goes into word5.
 
-00:06:01.867 --> 00:06:02.680
+00:05:58.750 --> 00:05:59.564
 Line eleven.
 
-00:06:02.680 --> 00:06:03.833
+00:05:59.564 --> 00:06:00.716
 Right side first.
 
-00:06:03.833 --> 00:06:08.783
+00:06:00.716 --> 00:06:05.666
 Python looks up all five words, and joins them, with a space in each gap.
 
-00:06:08.783 --> 00:06:11.767
+00:06:05.666 --> 00:06:08.650
 Then it stores the whole string in sentence.
 
-00:06:12.067 --> 00:06:14.792
+00:06:08.917 --> 00:06:11.642
 Line thirteen prints what's in sentence.
 
-00:06:17.600 --> 00:06:21.473
+00:06:14.417 --> 00:06:18.290
 Now compare with what we expect, character by character.
 
-00:06:21.473 --> 00:06:25.139
+00:06:18.290 --> 00:06:21.956
 Same words, same capitals, and one space in each gap.
 
-00:06:25.139 --> 00:06:25.900
+00:06:21.956 --> 00:06:22.717
 It matches.
 
-00:06:27.200 --> 00:06:31.957
+00:06:23.983 --> 00:06:28.741
 And the second set of test words: Salman bin Abdulaziz Al Saud.
 
-00:06:31.957 --> 00:06:33.241
+00:06:28.741 --> 00:06:30.025
 That matches too.
 
-00:06:33.241 --> 00:06:34.525
+00:06:30.025 --> 00:06:31.308
 Task one is done.
 
-00:06:48.267 --> 00:06:48.862
+00:06:43.650 --> 00:06:44.246
 Bug hunt.
 
-00:06:48.862 --> 00:06:51.708
+00:06:44.246 --> 00:06:47.092
 Here's a version many students write first.
 
-00:06:51.708 --> 00:06:53.959
+00:06:47.092 --> 00:06:49.342
 It runs without any error message.
 
-00:06:53.959 --> 00:06:55.613
+00:06:49.342 --> 00:06:50.997
 Can you spot the problem?
 
-00:06:55.613 --> 00:06:57.467
+00:06:50.997 --> 00:06:52.850
 Pause the video if you like.
 
-00:07:01.333 --> 00:07:03.933
+00:06:56.617 --> 00:06:59.217
 Let's run it with the first test words.
 
-00:07:19.267 --> 00:07:22.674
+00:07:13.233 --> 00:07:16.640
 SulemanDawoodSchoolofBusiness, all squashed together.
 
-00:07:22.674 --> 00:07:28.138
+00:07:16.640 --> 00:07:22.105
 Plus joined the five strings exactly as they were, and none of them contains a space.
 
-00:07:28.138 --> 00:07:30.967
+00:07:22.105 --> 00:07:24.933
 The automated checker would mark this wrong.
 
-00:07:31.267 --> 00:07:34.152
+00:07:25.200 --> 00:07:28.086
 The fix: a quote, space, quote, in each gap.
 
-00:07:34.152 --> 00:07:36.317
+00:07:28.086 --> 00:07:30.250
 Run it again, and now it matches.
 
-00:07:54.067 --> 00:07:55.099
+00:07:46.817 --> 00:07:47.849
 A tip for later.
 
-00:07:55.099 --> 00:08:04.192
+00:07:47.849 --> 00:07:56.942
 Spaces are invisible, so when your output looks right but is marked wrong, look for a missing space, or an extra one at the start or the end.
 
-00:08:06.467 --> 00:08:08.665
+00:07:59.200 --> 00:08:01.398
 Task two: a simple calculator.
 
-00:08:08.665 --> 00:08:10.203
+00:08:01.398 --> 00:08:02.936
 Step one: understand.
 
-00:08:10.203 --> 00:08:12.621
+00:08:02.936 --> 00:08:05.354
 The program asks for two numbers.
 
-00:08:12.621 --> 00:08:17.163
+00:08:05.354 --> 00:08:09.896
 The prompts are First Number, colon, and Second Number, colon.
 
-00:08:17.163 --> 00:08:20.167
+00:08:09.896 --> 00:08:12.900
 Again, each answer goes on the next line.
 
-00:08:20.467 --> 00:08:29.022
+00:08:13.167 --> 00:08:21.722
 Then it works out the sum, the difference, the product, the first number to the power of the second, the division, and the quotient and the remainder.
 
-00:08:29.022 --> 00:08:32.217
+00:08:21.722 --> 00:08:24.917
 Each one is stored in a variable with a meaningful name.
 
-00:08:32.533 --> 00:08:36.883
+00:08:25.183 --> 00:08:29.533
 With nine and four, the output must be exactly these six lines.
 
-00:08:37.200 --> 00:08:40.026
+00:08:29.800 --> 00:08:32.626
 Each line mixes fixed words with numbers.
 
-00:08:40.026 --> 00:08:41.611
+00:08:32.626 --> 00:08:34.211
 The words never change.
 
-00:08:41.611 --> 00:08:45.333
+00:08:34.211 --> 00:08:37.933
 The numbers come from the user, or from a calculation.
 
-00:08:45.333 --> 00:08:49.400
+00:08:37.933 --> 00:08:42.000
 And there's exactly one space on each side of every number.
 
-00:08:49.667 --> 00:08:51.481
+00:08:42.267 --> 00:08:44.081
 Look at the last two lines.
 
-00:08:51.481 --> 00:08:54.372
+00:08:44.081 --> 00:08:46.972
 Nine divided by four is two point two five.
 
-00:08:54.372 --> 00:09:00.892
+00:08:46.972 --> 00:08:53.492
 And the same division, split into a whole part and a left-over part: quotient two, remainder one.
 
-00:09:02.200 --> 00:09:07.383
+00:08:54.750 --> 00:08:59.933
 Here's a picture of that last line, like the sweets from video one point four.
 
-00:09:07.383 --> 00:09:09.975
+00:08:59.933 --> 00:09:02.525
 Nine sweets, packed into boxes of four.
 
-00:09:10.267 --> 00:09:11.371
+00:09:02.783 --> 00:09:03.888
 Two full boxes.
 
-00:09:11.371 --> 00:09:15.495
+00:09:03.888 --> 00:09:08.012
 That's the quotient: how many whole fours fit into nine.
 
-00:09:15.495 --> 00:09:18.367
+00:09:08.012 --> 00:09:10.883
 In Python, nine, floor divided by four.
 
-00:09:18.667 --> 00:09:20.443
+00:09:11.150 --> 00:09:12.926
 And one sweet left over.
 
-00:09:20.443 --> 00:09:21.997
+00:09:12.926 --> 00:09:14.481
 That's the remainder.
 
-00:09:21.997 --> 00:09:24.292
+00:09:14.481 --> 00:09:16.775
 In Python, nine, percent, four.
 
-00:09:24.600 --> 00:09:30.227
+00:09:17.033 --> 00:09:22.660
 Ordinary division, nine slash four, gives the exact answer: two point two five.
 
-00:09:30.227 --> 00:09:32.150
+00:09:22.660 --> 00:09:24.583
 Slash always gives a float.
 
-00:09:34.600 --> 00:09:36.357
+00:09:26.950 --> 00:09:28.707
 Step two: break it down.
 
-00:09:36.357 --> 00:09:37.529
+00:09:28.707 --> 00:09:29.879
 Get two numbers.
 
-00:09:37.529 --> 00:09:40.238
+00:09:29.879 --> 00:09:32.587
 Do seven calculations, one line each.
 
-00:09:40.238 --> 00:09:41.775
+00:09:32.587 --> 00:09:34.125
 Then print six lines.
 
-00:09:43.067 --> 00:09:44.847
+00:09:35.383 --> 00:09:37.164
 Step three: the patterns.
 
-00:09:44.847 --> 00:09:48.267
+00:09:37.164 --> 00:09:40.583
 The whole task is Input, process, output, again.
 
-00:09:48.533 --> 00:09:58.858
+00:09:40.850 --> 00:09:51.175
 And the quotient and remainder are the Remainder tricks pattern, from video one point four: floor division counts the full groups, and percent gives what's left over.
 
-00:10:00.133 --> 00:10:04.567
+00:09:52.433 --> 00:09:56.867
 Here's every operator this task needs, with its answer for nine and four.
 
-00:10:04.567 --> 00:10:08.758
+00:09:56.867 --> 00:10:01.058
 Work them out by hand first, so you know what the program should say.
 
-00:10:11.200 --> 00:10:12.237
+00:10:03.417 --> 00:10:04.453
 Step four: plan.
 
-00:10:12.237 --> 00:10:17.550
+00:10:04.453 --> 00:10:09.767
 Three comments under the header: get two numbers, calculate, and show the results.
 
-00:10:20.400 --> 00:10:21.604
+00:10:12.533 --> 00:10:13.737
 Step five: build.
 
-00:10:21.604 --> 00:10:23.161
+00:10:13.737 --> 00:10:15.295
 First, the two inputs.
 
-00:10:23.161 --> 00:10:28.968
+00:10:15.295 --> 00:10:21.101
 input always gives a string, so we wrap it in int, to turn it into a whole number.
 
-00:10:28.968 --> 00:10:31.375
+00:10:21.101 --> 00:10:23.508
 That's from video one point seven.
 
-00:10:31.667 --> 00:10:34.497
+00:10:23.767 --> 00:10:26.597
 Next, the seven calculations, one per line.
 
-00:10:34.497 --> 00:10:41.342
+00:10:26.597 --> 00:10:33.442
 Each name says what the box holds: total, difference, product, power, division, quotient, and remainder.
 
-00:10:41.667 --> 00:10:46.967
+00:10:33.700 --> 00:10:39.000
 Run it now, with nine and four, before writing any print lines, and look at memory.
 
-00:10:55.333 --> 00:10:57.338
+00:10:46.400 --> 00:10:48.405
 Every value matches our table.
 
-00:10:57.338 --> 00:10:59.076
+00:10:48.405 --> 00:10:50.143
 And look at the type tags.
 
-00:10:59.076 --> 00:11:04.155
+00:10:50.143 --> 00:10:55.222
 division is a float, two point two five, because slash always gives a float.
 
-00:11:04.155 --> 00:11:05.358
+00:10:55.222 --> 00:10:56.425
 The rest are ints.
 
-00:11:05.667 --> 00:11:06.678
+00:10:56.683 --> 00:10:57.695
 Now the output.
 
-00:11:06.678 --> 00:11:11.060
+00:10:57.695 --> 00:11:02.077
 The file is getting long, so from here we look at its lower part.
 
-00:11:11.060 --> 00:11:13.892
+00:11:02.077 --> 00:11:04.908
 Line sixteen prints the first result line.
 
-00:11:14.200 --> 00:11:15.856
+00:11:05.167 --> 00:11:06.823
 Read it piece by piece.
 
-00:11:15.856 --> 00:11:19.169
+00:11:06.823 --> 00:11:10.136
 The words The sum of, with a space at the end.
 
-00:11:19.169 --> 00:11:24.931
+00:11:10.136 --> 00:11:15.897
 Then str of num1, because a number must become a string before plus can join it.
 
-00:11:24.931 --> 00:11:26.587
+00:11:15.897 --> 00:11:17.554
 Then space, and, space.
 
-00:11:26.587 --> 00:11:27.307
+00:11:17.554 --> 00:11:18.274
 Then num2.
 
-00:11:27.307 --> 00:11:28.892
+00:11:18.274 --> 00:11:19.858
 Then space, is, space.
 
-00:11:28.892 --> 00:11:29.900
+00:11:19.858 --> 00:11:20.867
 And the total.
 
-00:11:31.000 --> 00:11:33.579
+00:11:21.633 --> 00:11:24.212
 The other five lines have the same shape.
 
-00:11:33.579 --> 00:11:36.095
+00:11:24.212 --> 00:11:26.728
 Only the words and the variables change.
 
-00:11:36.095 --> 00:11:42.700
+00:11:26.728 --> 00:11:33.333
 The power and division lines start with the number itself, and the last line uses quotient and remainder.
 
-00:11:45.333 --> 00:11:46.466
+00:11:35.700 --> 00:11:36.832
 Step six: check.
 
-00:11:46.466 --> 00:11:49.933
+00:11:36.832 --> 00:11:40.300
 Run it with nine and four, and follow every line.
 
-00:11:50.400 --> 00:11:51.069
+00:11:40.717 --> 00:11:41.386
 Line five.
 
-00:11:51.069 --> 00:11:53.746
+00:11:41.386 --> 00:11:44.063
 The prompt First Number, colon, appears.
 
-00:11:53.746 --> 00:11:55.084
+00:11:44.063 --> 00:11:45.401
 The user types nine.
 
-00:11:55.084 --> 00:12:01.375
+00:11:45.401 --> 00:11:51.692
 input gives the string nine, int turns it into the whole number nine, and it's stored in num1.
 
-00:12:01.667 --> 00:12:02.422
+00:11:51.950 --> 00:11:52.705
 Line six.
 
-00:12:02.422 --> 00:12:03.596
+00:11:52.705 --> 00:11:53.880
 Second Number.
 
-00:12:03.596 --> 00:12:06.617
+00:11:53.880 --> 00:11:56.900
 Four goes into num2, also as an int.
 
-00:12:06.933 --> 00:12:07.729
+00:11:57.167 --> 00:11:57.962
 Line eight.
 
-00:12:07.729 --> 00:12:10.333
+00:11:57.962 --> 00:12:00.567
 total gets nine plus four: thirteen.
 
-00:12:12.467 --> 00:12:13.211
+00:12:02.617 --> 00:12:03.361
 Line nine.
 
-00:12:13.211 --> 00:12:16.042
+00:12:03.361 --> 00:12:06.192
 difference gets nine minus four: five.
 
-00:12:18.000 --> 00:12:18.698
+00:12:08.067 --> 00:12:08.764
 Line ten.
 
-00:12:18.698 --> 00:12:21.875
+00:12:08.764 --> 00:12:11.942
 product gets nine times four: thirty six.
 
-00:12:23.533 --> 00:12:24.415
+00:12:13.517 --> 00:12:14.398
 Line eleven.
 
-00:12:24.415 --> 00:12:27.132
+00:12:14.398 --> 00:12:17.115
 power gets nine to the power of four.
 
-00:12:27.132 --> 00:12:32.933
+00:12:17.115 --> 00:12:22.917
 Nine times nine times nine times nine: six thousand five hundred and sixty one.
 
-00:12:33.200 --> 00:12:34.140
+00:12:23.183 --> 00:12:24.123
 Line twelve.
 
-00:12:34.140 --> 00:12:38.448
+00:12:24.123 --> 00:12:28.432
 division gets nine divided by four: two point two five.
 
-00:12:38.448 --> 00:12:39.075
+00:12:28.432 --> 00:12:29.058
 A float.
 
-00:12:39.400 --> 00:12:40.473
+00:12:29.317 --> 00:12:30.390
 Line thirteen.
 
-00:12:40.473 --> 00:12:44.000
+00:12:30.390 --> 00:12:33.917
 quotient gets nine floor divided by four: two.
 
-00:12:44.933 --> 00:12:46.051
+00:12:34.767 --> 00:12:35.884
 Line fourteen.
 
-00:12:46.051 --> 00:12:49.083
+00:12:35.884 --> 00:12:38.917
 remainder gets nine percent four: one.
 
-00:12:51.467 --> 00:12:54.886
+00:12:41.217 --> 00:12:44.636
 Now the lower part of the file, with the print lines.
 
-00:12:54.886 --> 00:12:59.467
+00:12:44.636 --> 00:12:49.217
 Printing doesn't change any box, so memory stays as it is from here on.
 
-00:12:59.733 --> 00:13:00.666
+00:12:49.483 --> 00:12:50.416
 Line sixteen.
 
-00:13:00.666 --> 00:13:10.633
+00:12:50.416 --> 00:13:00.383
 Python looks up num1, num2 and total, turns each one into a string, joins all the pieces, and prints: The sum of nine and four is thirteen.
 
-00:13:10.933 --> 00:13:11.997
+00:13:00.650 --> 00:13:01.714
 Line seventeen.
 
-00:13:11.997 --> 00:13:14.833
+00:13:01.714 --> 00:13:04.550
 The difference of nine and four is five.
 
-00:13:15.533 --> 00:13:16.528
+00:13:05.200 --> 00:13:06.195
 Line eighteen.
 
-00:13:16.528 --> 00:13:19.583
+00:13:06.195 --> 00:13:09.250
 The product of nine and four is thirty six.
 
-00:13:20.133 --> 00:13:21.074
+00:13:09.750 --> 00:13:10.691
 Line nineteen.
 
-00:13:21.074 --> 00:13:26.183
+00:13:10.691 --> 00:13:15.800
 Nine raised to the power of four is six thousand five hundred and sixty one.
 
-00:13:26.467 --> 00:13:27.319
+00:13:16.067 --> 00:13:16.919
 Line twenty.
 
-00:13:27.319 --> 00:13:32.218
+00:13:16.919 --> 00:13:21.818
 str of the float two point two five is the string two point two five.
 
-00:13:32.218 --> 00:13:37.117
+00:13:21.818 --> 00:13:26.717
 So the line ends with two point two five, exactly as the sheet shows.
 
-00:13:37.400 --> 00:13:38.537
+00:13:26.983 --> 00:13:28.120
 Line twenty one.
 
-00:13:38.537 --> 00:13:41.875
+00:13:28.120 --> 00:13:31.458
 Where quotient is two, with a remainder of one.
 
-00:13:42.267 --> 00:13:44.810
+00:13:31.783 --> 00:13:34.327
 Compare with the sheet, line by line.
 
-00:13:44.810 --> 00:13:48.248
+00:13:34.327 --> 00:13:37.765
 Every word, every space, and every number matches.
 
-00:13:48.248 --> 00:13:49.417
+00:13:37.765 --> 00:13:38.933
 Task two is done.
 
-00:13:51.867 --> 00:13:52.463
+00:13:41.300 --> 00:13:41.896
 Bug hunt.
 
-00:13:52.463 --> 00:13:56.172
+00:13:41.896 --> 00:13:45.605
 In this version, the two inputs have no int around them.
 
-00:13:56.172 --> 00:13:58.292
+00:13:45.605 --> 00:13:47.725
 Let's run it with nine and four.
 
-00:14:01.000 --> 00:14:03.144
+00:13:49.950 --> 00:13:52.094
 Python stops, with an error.
 
-00:14:03.144 --> 00:14:05.058
+00:13:52.094 --> 00:13:54.008
 Read the last line first.
 
-00:14:05.058 --> 00:14:09.653
+00:13:54.008 --> 00:13:58.603
 TypeError: unsupported operand types for minus: str and str.
 
-00:14:09.653 --> 00:14:13.175
+00:13:58.603 --> 00:14:02.125
 Python can't subtract one string from another.
 
-00:14:13.467 --> 00:14:18.242
+00:14:02.383 --> 00:14:07.158
 The lines above the message show where it stopped: line nine, the difference.
 
-00:14:18.533 --> 00:14:21.309
+00:14:07.417 --> 00:14:10.192
 But line nine isn't where the mistake is.
 
-00:14:21.309 --> 00:14:22.324
+00:14:10.192 --> 00:14:11.208
 Look at memory.
 
-00:14:22.324 --> 00:14:25.032
+00:14:11.208 --> 00:14:13.916
 num1 and num2 hold strings, with quotes.
 
-00:14:25.032 --> 00:14:32.208
+00:14:13.916 --> 00:14:21.092
 And line eight ran without any error: plus glued the two strings together, so total holds the string '94'.
 
-00:14:32.533 --> 00:14:36.327
+00:14:21.350 --> 00:14:25.144
 So the cause is on lines five and six, where int is missing.
 
-00:14:36.327 --> 00:14:41.323
+00:14:25.144 --> 00:14:30.140
 The error only showed up later, at the first line that can't work with strings.
 
-00:14:41.323 --> 00:14:45.433
+00:14:30.140 --> 00:14:34.250
 When you read an error, also ask: where did this value come from?
 
-00:14:45.733 --> 00:14:47.977
+00:14:34.517 --> 00:14:36.761
 The fix: wrap each input in int.
 
-00:14:47.977 --> 00:14:51.133
+00:14:36.761 --> 00:14:39.917
 Run it again, and memory holds whole numbers.
 
-00:15:03.133 --> 00:15:05.544
+00:14:51.250 --> 00:14:53.661
 Task three: an invoice generator.
 
-00:15:05.544 --> 00:15:07.079
+00:14:53.661 --> 00:14:55.195
 Step one: understand.
 
-00:15:07.079 --> 00:15:11.608
+00:14:55.195 --> 00:14:59.725
 First, store the sales tax rate, eight percent, in a variable.
 
-00:15:11.933 --> 00:15:18.658
+00:14:59.983 --> 00:15:06.708
 Then ask for the item cost, and the profit margin, each with its prompt, and the answer on the next line.
 
-00:15:18.933 --> 00:15:22.423
+00:15:06.967 --> 00:15:10.456
 The item price is the cost plus the profit margin.
 
-00:15:22.423 --> 00:15:25.633
+00:15:10.456 --> 00:15:13.667
 The sales tax is the price times the tax rate.
 
-00:15:25.633 --> 00:15:28.983
+00:15:13.667 --> 00:15:17.017
 And the total invoice is the price plus the tax.
 
-00:15:29.267 --> 00:15:34.267
+00:15:17.283 --> 00:15:22.283
 With a cost of eighty and a margin of twenty, the sheet expects these five lines.
 
-00:15:34.533 --> 00:15:41.025
+00:15:22.550 --> 00:15:29.041
 Notice that the profit margin here is an amount in rupees, twenty rupees, not a percentage.
 
-00:15:41.025 --> 00:15:47.658
+00:15:29.041 --> 00:15:35.675
 And every line has the same shape: a label, space, equals, space, Rs., space, and the amount.
 
-00:15:48.933 --> 00:15:52.433
+00:15:36.933 --> 00:15:40.433
 Let's draw the invoice, and work it out by hand first.
 
-00:15:52.733 --> 00:15:54.530
+00:15:40.700 --> 00:15:42.497
 The cost is eighty rupees.
 
-00:15:54.530 --> 00:15:58.883
+00:15:42.497 --> 00:15:46.850
 Add the twenty rupee margin, and the item price is one hundred.
 
-00:15:59.200 --> 00:16:02.932
+00:15:47.117 --> 00:15:50.849
 Eight percent of one hundred: eight out of every hundred.
 
-00:16:02.932 --> 00:16:04.700
+00:15:50.849 --> 00:15:52.617
 So the tax is eight rupees.
 
-00:16:05.000 --> 00:16:09.875
+00:15:52.883 --> 00:15:57.758
 And the customer pays the price plus the tax: one hundred and eight rupees.
 
-00:16:11.800 --> 00:16:13.545
+00:15:59.617 --> 00:16:01.362
 Step two: break it down.
 
-00:16:13.545 --> 00:16:14.927
+00:16:01.362 --> 00:16:02.744
 Store the tax rate.
 
-00:16:14.927 --> 00:16:16.964
+00:16:02.744 --> 00:16:04.780
 Get the cost and the margin.
 
-00:16:16.964 --> 00:16:18.564
+00:16:04.780 --> 00:16:06.380
 Do three calculations.
 
-00:16:18.564 --> 00:16:19.800
+00:16:06.380 --> 00:16:07.617
 Print five lines.
 
-00:16:21.067 --> 00:16:23.005
+00:16:08.883 --> 00:16:10.822
 Step three: the patterns.
 
-00:16:23.005 --> 00:16:25.642
+00:16:10.822 --> 00:16:13.458
 Input, process, output, once more.
 
-00:16:25.933 --> 00:16:30.110
+00:16:13.717 --> 00:16:17.893
 And the calculations are sentences on the sheet, turned into code.
 
-00:16:30.110 --> 00:16:34.287
+00:16:17.893 --> 00:16:22.070
 That's the Formula from words pattern, from video one point eight.
 
-00:16:34.287 --> 00:16:40.299
+00:16:22.070 --> 00:16:28.082
 Work one example out by hand, write the formula, and check that the code gives the same answer.
 
-00:16:40.299 --> 00:16:43.083
+00:16:28.082 --> 00:16:30.867
 Eight percent becomes zero point zero eight.
 
-00:16:45.533 --> 00:16:46.545
+00:16:33.233 --> 00:16:34.245
 Step four: plan.
 
-00:16:46.545 --> 00:16:51.349
+00:16:34.245 --> 00:16:39.049
 The sheet asks for the tax rate first, so it goes straight under the header.
 
-00:16:51.349 --> 00:16:56.533
+00:16:39.049 --> 00:16:44.233
 Then three comments: get the cost and the margin, calculate, and show the invoice.
 
-00:16:59.333 --> 00:17:00.489
+00:16:47.000 --> 00:16:48.155
 Step five: build.
 
-00:17:00.489 --> 00:17:02.936
+00:16:48.155 --> 00:16:50.602
 tax rate gets zero point zero eight.
 
-00:17:02.936 --> 00:17:10.208
+00:16:50.602 --> 00:16:57.875
 Then the two inputs, each wrapped in int, because the sheet's sample uses whole rupees: eighty, and twenty.
 
-00:17:10.533 --> 00:17:14.462
+00:16:58.133 --> 00:17:02.062
 Then the three formulas, straight from the hand working.
 
-00:17:14.462 --> 00:17:16.286
+00:17:02.062 --> 00:17:03.886
 price is cost plus margin.
 
-00:17:16.286 --> 00:17:18.250
+00:17:03.886 --> 00:17:05.850
 tax is price times tax rate.
 
-00:17:18.250 --> 00:17:19.933
+00:17:05.850 --> 00:17:07.533
 total is price plus tax.
 
-00:17:20.267 --> 00:17:23.842
+00:17:07.800 --> 00:17:11.375
 Run it with eighty and twenty, before writing the prints.
 
-00:17:30.267 --> 00:17:35.789
+00:17:17.100 --> 00:17:22.622
 Price one hundred, tax eight, total one hundred and eight: the same as our hand working.
 
-00:17:35.789 --> 00:17:37.106
+00:17:22.622 --> 00:17:23.940
 But look at the tags.
 
-00:17:37.106 --> 00:17:42.189
+00:17:23.940 --> 00:17:29.022
 tax and total are floats: eight point zero, and one hundred and eight point zero.
 
-00:17:42.189 --> 00:17:46.017
+00:17:29.022 --> 00:17:32.850
 Multiplying by a float, zero point zero eight, gives a float.
 
-00:17:46.333 --> 00:17:48.052
+00:17:33.117 --> 00:17:34.835
 Now the five print lines.
 
-00:17:48.052 --> 00:17:51.558
+00:17:34.835 --> 00:17:38.342
 Each one is a label, joined to the number with str.
 
-00:17:54.067 --> 00:17:55.417
+00:17:40.533 --> 00:17:41.883
 Run it.
 
-00:18:10.600 --> 00:18:13.349
+00:17:55.700 --> 00:17:58.449
 Three lines match the sheet.
 
-00:18:13.349 --> 00:18:17.766
+00:17:58.449 --> 00:18:02.866
 But the sheet says Rs. 8, and we printed 8.0.
 
-00:18:17.766 --> 00:18:21.300
+00:18:02.866 --> 00:18:06.400
 And 108.0, where the sheet says 108.
 
-00:18:22.600 --> 00:18:24.083
+00:18:07.667 --> 00:18:09.150
 So which is right?
 
-00:18:24.083 --> 00:18:26.802
+00:18:09.150 --> 00:18:11.869
 The maths is the same either way.
 
-00:18:26.802 --> 00:18:29.026
+00:18:11.869 --> 00:18:14.093
 The difference is the type.
 
-00:18:29.026 --> 00:18:35.700
+00:18:14.093 --> 00:18:20.767
 tax holds the float 8.0, and str(8.0) is the string '8.0', decimal point and all.
 
-00:18:36.000 --> 00:18:39.711
+00:18:21.033 --> 00:18:24.745
 The sheet doesn't say how it wants the amounts shown.
 
-00:18:39.711 --> 00:18:41.322
+00:18:24.745 --> 00:18:26.355
 It only shows a sample.
 
-00:18:41.322 --> 00:18:46.293
+00:18:26.355 --> 00:18:31.327
 So let's look at the options you have, and what each one really prints.
 
-00:18:46.293 --> 00:18:48.954
+00:18:31.327 --> 00:18:33.988
 Option a: leave it as Python gives it.
 
-00:18:48.954 --> 00:18:50.775
+00:18:33.988 --> 00:18:35.808
 The tax line says Rs. 8.0.
 
-00:18:51.067 --> 00:18:52.601
+00:18:36.067 --> 00:18:37.601
 Option b uses int.
 
-00:18:52.601 --> 00:18:57.884
+00:18:37.601 --> 00:18:42.884
 So far, you've used int on a string from input, like int('9').
 
-00:18:57.884 --> 00:19:00.099
+00:18:42.884 --> 00:18:45.099
 int also works on a float.
 
-00:19:00.099 --> 00:19:04.190
+00:18:45.099 --> 00:18:49.190
 It keeps the whole part, and drops the decimals.
 
-00:19:04.190 --> 00:19:05.383
+00:18:49.190 --> 00:18:50.383
 int(8.0) is 8.
 
-00:19:05.383 --> 00:19:06.917
+00:18:50.383 --> 00:18:51.917
 And int(9.6) is 9.
 
-00:19:07.200 --> 00:19:09.309
+00:18:52.183 --> 00:18:54.293
 Careful: int doesn't round.
 
-00:19:09.309 --> 00:19:13.372
+00:18:54.293 --> 00:18:58.355
 It just cuts off everything after the decimal point.
 
-00:19:13.372 --> 00:19:16.575
+00:18:58.355 --> 00:19:01.558
 Even 9.99, which is nearly 10, becomes 9.
 
-00:19:16.867 --> 00:19:19.174
+00:19:01.817 --> 00:19:04.124
 So option b is str(int(tax)).
 
-00:19:19.174 --> 00:19:24.267
+00:19:04.124 --> 00:19:09.217
 For the sheet's sample, it prints just 8, with no decimal point.
 
-00:19:24.600 --> 00:19:27.847
+00:19:09.483 --> 00:19:12.730
 Option c uses round, from video 1.4.
 
-00:19:27.847 --> 00:19:31.094
+00:19:12.730 --> 00:19:15.977
 It goes to the nearest whole number.
 
-00:19:31.094 --> 00:19:32.537
+00:19:15.977 --> 00:19:17.420
 round(8.0) is 8.
 
-00:19:32.537 --> 00:19:34.431
+00:19:17.420 --> 00:19:19.314
 And round(9.6) is 10.
 
-00:19:34.431 --> 00:19:37.227
+00:19:19.314 --> 00:19:22.110
 So option c is str(round(tax)).
 
-00:19:37.227 --> 00:19:40.925
+00:19:22.110 --> 00:19:25.808
 For the sheet's sample, it also prints 8.
 
-00:19:41.200 --> 00:19:45.369
+00:19:26.067 --> 00:19:30.235
 For the sheet's sample, b and c look the same.
 
-00:19:45.369 --> 00:19:47.634
+00:19:30.235 --> 00:19:32.501
 But they aren't the same.
 
-00:19:47.634 --> 00:19:50.081
+00:19:32.501 --> 00:19:34.948
 Try a tax that isn't whole.
 
-00:19:50.081 --> 00:19:55.066
+00:19:34.948 --> 00:19:39.932
 A cost of 100, and a margin of 20, make a price of 120.
 
-00:19:55.066 --> 00:19:58.600
+00:19:39.932 --> 00:19:43.467
 The tax is 9.6, and the total is 129.6.
 
-00:19:58.933 --> 00:20:01.527
+00:19:43.733 --> 00:19:46.327
 Now the options differ.
 
-00:20:01.527 --> 00:20:07.054
+00:19:46.327 --> 00:19:51.854
 Option a prints the real amounts: 9.6, and 129.6.
 
-00:20:07.054 --> 00:20:10.438
+00:19:51.854 --> 00:19:55.238
 Option b cuts off: 9, and 129.
 
-00:20:10.438 --> 00:20:13.708
+00:19:55.238 --> 00:19:58.508
 Option c rounds: 10, and 130.
 
-00:20:14.000 --> 00:20:16.298
+00:19:58.767 --> 00:20:01.065
 So each option has a trade-off.
 
-00:20:16.298 --> 00:20:24.155
+00:20:01.065 --> 00:20:08.922
 Option a always shows the real amounts, but for the sheet's sample it prints 8.0, where the sheet shows 8.
 
-00:20:24.155 --> 00:20:33.643
+00:20:08.922 --> 00:20:18.410
 Options b and c match the sample, but with a tax like 9.6, the invoice no longer shows what the customer really owes, Rs. 129.6.
 
-00:20:33.643 --> 00:20:37.275
+00:20:18.410 --> 00:20:22.042
 b shows 60 paisa less, and c shows 40 paisa more.
 
-00:20:37.600 --> 00:20:39.603
+00:20:22.300 --> 00:20:24.303
 So which one does the sheet want?
 
-00:20:39.603 --> 00:20:40.513
+00:20:24.303 --> 00:20:25.213
 It doesn't say.
 
-00:20:40.513 --> 00:20:46.945
+00:20:25.213 --> 00:20:31.645
 And some lab sheets were written by a different instructor, so nobody can promise which reading was meant.
 
-00:20:46.945 --> 00:20:51.800
+00:20:31.645 --> 00:20:36.500
 Ask your TA or instructor in the lab which output they expect, and use that one.
 
-00:20:52.133 --> 00:20:59.745
+00:20:36.767 --> 00:20:44.379
 For the rest of this video, the program keeps Python's own output, option a, just so you can see the real values.
 
-00:20:59.745 --> 00:21:03.518
+00:20:44.379 --> 00:20:48.151
 That isn't a ruling: use whichever one your TA asks for.
 
-00:21:03.518 --> 00:21:10.658
+00:20:48.151 --> 00:20:55.292
 If it's b or c, change only the last two print lines: put int, or round, around tax and total, inside str.
 
-00:21:12.533 --> 00:21:13.589
+00:20:57.150 --> 00:20:58.206
 Step six: check.
 
-00:21:13.589 --> 00:21:15.436
+00:20:58.206 --> 00:21:00.053
 Here's the finished program.
 
-00:21:15.436 --> 00:21:18.933
+00:21:00.053 --> 00:21:03.550
 Run it with eighty and twenty, and follow every line.
 
-00:21:19.467 --> 00:21:20.226
+00:21:03.967 --> 00:21:04.726
 Line four.
 
-00:21:20.226 --> 00:21:22.959
+00:21:04.726 --> 00:21:07.459
 tax rate gets zero point zero eight.
 
-00:21:22.959 --> 00:21:23.567
+00:21:07.459 --> 00:21:08.067
 A float.
 
-00:21:23.867 --> 00:21:24.487
+00:21:08.333 --> 00:21:08.954
 Line six.
 
-00:21:24.487 --> 00:21:26.417
+00:21:08.954 --> 00:21:10.884
 The prompt Item Cost, colon.
 
-00:21:26.417 --> 00:21:31.242
+00:21:10.884 --> 00:21:15.708
 The user types eighty, and int stores the whole number eighty in cost.
 
-00:21:31.533 --> 00:21:32.412
+00:21:15.967 --> 00:21:16.846
 Line seven.
 
-00:21:32.412 --> 00:21:34.090
+00:21:16.846 --> 00:21:18.524
 Profit Margin, colon.
 
-00:21:34.090 --> 00:21:36.008
+00:21:18.524 --> 00:21:20.442
 Twenty goes into margin.
 
-00:21:36.333 --> 00:21:37.074
+00:21:20.700 --> 00:21:21.441
 Line nine.
 
-00:21:37.074 --> 00:21:40.258
+00:21:21.441 --> 00:21:24.625
 price gets eighty plus twenty: one hundred.
 
-00:21:41.867 --> 00:21:42.526
+00:21:26.150 --> 00:21:26.809
 Line ten.
 
-00:21:42.526 --> 00:21:47.431
+00:21:26.809 --> 00:21:31.714
 tax gets one hundred times zero point zero eight: eight point zero.
 
-00:21:47.431 --> 00:21:48.017
+00:21:31.714 --> 00:21:32.300
 A float.
 
-00:21:48.333 --> 00:21:49.152
+00:21:32.567 --> 00:21:33.385
 Line eleven.
 
-00:21:49.152 --> 00:21:54.540
+00:21:33.385 --> 00:21:38.773
 total gets one hundred plus eight point zero: one hundred and eight point zero.
 
-00:21:54.540 --> 00:21:56.858
+00:21:38.773 --> 00:21:41.092
 An int plus a float gives a float.
 
-00:21:57.133 --> 00:21:58.894
+00:21:41.350 --> 00:21:43.111
 Line thirteen.
 
-00:21:58.894 --> 00:22:01.283
+00:21:43.111 --> 00:21:45.500
 Item Cost = Rs. 80.
 
-00:22:01.600 --> 00:22:03.199
+00:21:45.767 --> 00:21:47.365
 Line fourteen.
 
-00:22:03.199 --> 00:22:05.825
+00:21:47.365 --> 00:21:49.992
 Profit Margin = Rs. 20.
 
-00:22:06.133 --> 00:22:07.797
+00:21:50.250 --> 00:21:51.913
 Line fifteen.
 
-00:22:07.797 --> 00:22:10.483
+00:21:51.913 --> 00:21:54.600
 Item Price = Rs. 100.
 
-00:22:10.800 --> 00:22:12.195
+00:21:54.867 --> 00:21:56.262
 Line sixteen.
 
-00:22:12.195 --> 00:22:16.596
+00:21:56.262 --> 00:22:00.663
 str of the float 8.0 is the string '8.0'.
 
-00:22:16.596 --> 00:22:18.850
+00:22:00.663 --> 00:22:02.917
 So it prints Rs. 8.0.
 
-00:22:19.133 --> 00:22:21.255
+00:22:03.183 --> 00:22:05.305
 Line seventeen.
 
-00:22:21.255 --> 00:22:24.933
+00:22:05.305 --> 00:22:08.983
 Total Invoice = Rs. 108.0.
 
-00:22:25.267 --> 00:22:27.246
+00:22:09.250 --> 00:22:11.230
 Now compare with the sheet.
 
-00:22:27.246 --> 00:22:29.886
+00:22:11.230 --> 00:22:13.869
 The first three lines match exactly.
 
-00:22:29.886 --> 00:22:37.731
+00:22:13.869 --> 00:22:21.715
 The last two match too, except for the decimals: 8.0 where the sheet shows 8, and 108.0 where it shows 108.
 
-00:22:37.731 --> 00:22:40.811
+00:22:21.715 --> 00:22:24.794
 That's the one thing to ask your TA about.
 
-00:22:40.811 --> 00:22:45.724
+00:22:24.794 --> 00:22:29.707
 If they want whole rupees, use option b or c in the last two lines.
 
-00:22:45.724 --> 00:22:47.117
+00:22:29.707 --> 00:22:31.100
 Task three is done.
 
-00:22:49.533 --> 00:22:50.462
+00:22:33.467 --> 00:22:34.395
 Last bug hunt.
 
-00:22:50.462 --> 00:22:55.171
+00:22:34.395 --> 00:22:39.104
 This version runs without an error, and every line has the right shape.
 
-00:22:55.171 --> 00:22:57.558
+00:22:39.104 --> 00:22:41.492
 Let's run it with eighty and twenty.
 
-00:23:05.667 --> 00:23:10.314
+00:22:48.267 --> 00:22:52.914
 The tax line says Rs. 6.4, and the total says 106.4.
 
-00:23:10.314 --> 00:23:13.264
+00:22:52.914 --> 00:22:55.864
 Our hand working said 8, and 108.
 
-00:23:13.264 --> 00:23:19.342
+00:22:55.864 --> 00:23:01.942
 Something is wrong, but there's no error message to point at a line.
 
-00:23:19.667 --> 00:23:22.538
+00:23:02.200 --> 00:23:05.072
 Is the tax line wrong, or a line before it?
 
-00:23:22.538 --> 00:23:26.612
+00:23:05.072 --> 00:23:09.146
 This is the time for a debug print, from video one point ten.
 
-00:23:26.612 --> 00:23:33.892
+00:23:09.146 --> 00:23:16.425
 Right after the tax line, print the tax, with the word DEBUG, so it's easy to spot, and easy to delete later.
 
-00:23:34.200 --> 00:23:35.080
+00:23:16.683 --> 00:23:17.563
 Run it again.
 
-00:23:35.080 --> 00:23:39.480
+00:23:17.563 --> 00:23:21.964
 DEBUG tax: six point four, already wrong straight after line ten.
 
-00:23:39.480 --> 00:23:41.714
+00:23:21.964 --> 00:23:24.197
 By hand, the tax should be eight.
 
-00:23:41.714 --> 00:23:44.625
+00:23:24.197 --> 00:23:27.108
 So the bug is on the tax line, or above it.
 
-00:23:46.600 --> 00:23:47.651
+00:23:28.233 --> 00:23:29.284
 And there it is.
 
-00:23:47.651 --> 00:23:52.315
+00:23:29.284 --> 00:23:33.949
 The tax is worked out from cost, eighty, instead of price, one hundred.
 
-00:23:52.315 --> 00:23:55.666
+00:23:33.949 --> 00:23:37.299
 The sheet says: multiply the price by the tax rate.
 
-00:23:55.666 --> 00:23:58.425
+00:23:37.299 --> 00:23:40.058
 Eight percent of eighty is six point four.
 
-00:23:58.733 --> 00:24:00.642
+00:23:40.317 --> 00:23:42.226
 The fix: price times tax rate.
 
-00:24:00.642 --> 00:24:10.633
+00:23:42.226 --> 00:23:52.217
 Delete the debug print, run it once more, and the last two lines say eight point zero, and one hundred and eight point zero, matching the hand working again.
 
-00:24:21.000 --> 00:24:22.192
+00:24:01.167 --> 00:24:02.358
 Let's recap Lab 9.
 
-00:24:22.192 --> 00:24:31.525
+00:24:02.358 --> 00:24:11.692
 Every task followed the same routine: understand, break it down, spot the patterns, plan, build a bit at a time, and check against the sheet.
 
-00:24:31.817 --> 00:24:38.592
+00:24:11.950 --> 00:24:18.725
 One file per task, named with the task, the lab, and your roll number, with your name and ID at the top.
 
-00:24:38.900 --> 00:24:43.325
+00:24:18.983 --> 00:24:23.408
 Backslash n at the end of a prompt puts the answer on the next line.
 
-00:24:43.583 --> 00:24:46.313
+00:24:23.667 --> 00:24:26.397
 Plus joins strings exactly as they are.
 
-00:24:46.313 --> 00:24:48.833
+00:24:26.397 --> 00:24:28.917
 Every space is one you add yourself.
 
-00:24:49.133 --> 00:24:51.937
+00:24:29.167 --> 00:24:31.970
 int before maths, and str before joining.
 
-00:24:51.937 --> 00:24:58.433
+00:24:31.970 --> 00:24:38.467
 Floor division gives the quotient, percent gives the remainder, and slash always gives a float.
 
-00:24:58.717 --> 00:25:00.654
+00:24:38.717 --> 00:24:40.654
 Percent means out of a hundred.
 
-00:25:00.654 --> 00:25:09.467
+00:24:40.654 --> 00:24:49.467
 And when the sheet's sample doesn't match what Python prints, like eight point zero and eight, look at every option: as it is, int, or round.
 
-00:25:09.467 --> 00:25:12.967
+00:24:49.467 --> 00:24:52.967
 Then ask your TA or instructor which output they expect.
 
-00:25:13.267 --> 00:25:16.792
+00:24:53.217 --> 00:24:56.742
 Next: the guide for Section 2, Lab 9A.

@@ -27,6 +27,11 @@ const MEDIA_DIR = path.join(VIDEOS_DIR, 'media', 'videos');
 const FINAL_DIR = process.env.FINAL_DIR ? path.resolve(process.env.FINAL_DIR) : path.join(COURSE, 'final');
 // MEDIA_STAGE=0: don't copy MP4s into media-staging (the server serves them straight from FINAL_DIR).
 const STAGE = process.env.MEDIA_STAGE !== '0';
+// RELEASED_FILE (e.g. on Vercel, which has no video files): a JSON list of released file stems.
+// Those videos are listed as available and served from MEDIA_BASE as <stem>.mp4.
+const RELEASED = process.env.RELEASED_FILE
+  ? new Set(JSON.parse(fs.readFileSync(path.resolve(process.env.RELEASED_FILE), 'utf8')))
+  : null;
 const CHECKINS_DIR = path.join(COURSE, 'checkins');
 
 const OUT_JSON = path.join(PORTAL, 'src', 'generated', 'course.json');
@@ -163,8 +168,9 @@ for (const u of units) {
     let mp4 = null, quality = null;
     // Accepted finals (course/final/<stem>.mp4, 1080p) win over anything in the render cache.
     const fin = path.join(FINAL_DIR, `${src.stem}.mp4`);
-    if (fs.existsSync(fin)) { mp4 = fin; quality = 'final'; }
-    for (const q of mp4 ? [] : QUALITIES) {
+    if (RELEASED) { if (RELEASED.has(src.stem)) { mp4 = fin; quality = 'final'; } }
+    else if (fs.existsSync(fin)) { mp4 = fin; quality = 'final'; }
+    for (const q of (mp4 || RELEASED) ? [] : QUALITIES) {
       const f = path.join(MEDIA_DIR, src.stem, q, `${src.scene}.mp4`);
       if (fs.existsSync(f)) { mp4 = f; quality = q; break; }
     }
@@ -180,9 +186,9 @@ for (const u of units) {
     v.checkins = readCheckins(src.stem, v.duration);
     if (v.checkins.length) checkinCount += v.checkins.length;
 
-    if (STAGE) placeFile(mp4, path.join(STAGING, `${v.slug}.mp4`));
+    if (STAGE && !RELEASED) placeFile(mp4, path.join(STAGING, `${v.slug}.mp4`));
     // The file name the site asks MEDIA_BASE for: staged copies use the slug, server finals keep their stem.
-    v.file = STAGE ? `${v.slug}.mp4` : path.basename(mp4);
+    v.file = (STAGE && !RELEASED) ? `${v.slug}.mp4` : path.basename(mp4);
     v.available = true;
     v.draft = !FINAL_QUALITIES.has(quality);
     v.quality = quality;
