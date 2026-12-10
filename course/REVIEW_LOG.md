@@ -114,3 +114,11 @@
 
 ### Lb final pass (aac440a44684a8a6e)
 - Fixed and accepted, 24:59. **Lb done.** The sentence memory box shows the full value; the intro is animated; the options trade-off is reworded neutrally; no Indicate is left.
+
+### Lc final pass (a5a0377a3a7d1473a)
+- Fixed and accepted, 22:40. **Lc done.**
+  - L9A ruling applied.
+  - Caret narration and highlight indices fixed.
+  - middle_age label fixed; the A5 paper line no longer runs off the edge.
+  - Options reworded to be neutral; the sheet's 75-year example corrected.
+- Open for the instructor: age bands A/B, xth, Sunday 7/0.

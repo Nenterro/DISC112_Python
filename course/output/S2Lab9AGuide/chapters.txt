@@ -9,5 +9,5 @@
 12:28 A5: Weekdays
 15:08 A5 bug hunt: day zero
 17:55 Profit margin analyzer
-20:26 Profit margin bug hunt
+20:27 Profit margin bug hunt
 21:42 Recap

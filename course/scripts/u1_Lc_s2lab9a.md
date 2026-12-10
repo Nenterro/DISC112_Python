@@ -18,9 +18,7 @@ Each [tag] is one narration beat in the video.
 
 [lab5] This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one.
 
-[lab6] One thing on this sheet is unclear: the file name. The sheet's heading says Lab 10, and its example file name starts with L ten. But this is the Lab 9A sheet.
-
-[lab7] So there are two options. L ten, dash, your roll number, as the sheet's example shows. Or L nine A, dash, your roll number, after the lab's name. Ask your TA or instructor which one to use. In this video, we call ours L nine A.
+[lab6] One note on the file name. The sheet's heading says Lab 10, and its example starts with L ten. But this is the Lab 9A sheet, so name your file L nine A, dash, your roll number.
 
 [a2a] Assignment two: age is just a number. Step one: understand. The program asks for the user's birth year, and any year in the future.
 
@@ -42,7 +40,7 @@ Each [tag] is one narration beat in the video.
 
 [a2h] Now is twenty twenty six. Twenty twenty six minus two thousand and three: twenty three years old.
 
-[a2i] In twenty eighty three, they'll be twenty eighty three minus two thousand and three: eighty. The sheet's example sentence just shows the wording. Its two ages don't come from the same birth year, so don't try to match those numbers.
+[a2i] In twenty eighty three, they'll be twenty eighty three minus two thousand and three: eighty. The sheet's example says seventy five. That sentence only shows the wording, so don't try to match its numbers.
 
 [a2j] And each stage starts at the birth year plus the stage's first age. Toddler: plus one, two thousand and four. Child: plus five, two thousand and eight. Teen: plus thirteen, twenty sixteen. Adult: plus twenty, twenty twenty three. Middle age: plus thirty five, twenty thirty eight. Senior: plus fifty, twenty fifty three.
 
@@ -108,7 +106,7 @@ Each [tag] is one narration beat in the video.
 
 [b2b] TypeError: can only concatenate str, not int, to str. In plain words: plus can join a string to a string, but here it was asked to join an int onto a string.
 
-[b2c] The line above shows where: line thirteen, and the marks underneath point at the plus, next to age now. Memory shows that age now holds twenty three, an int.
+[b2c] The two lines above it show where: line thirteen, and the code on that line. age now is joined between two strings, and memory shows that age now holds twenty three, an int.
 
 [b2d] The fix: str of age now. Run it again, and the first sentence prints.
 
@@ -140,7 +138,7 @@ Each [tag] is one narration beat in the video.
 
 [a4c4] Line thirty five prints it. It matches the hand working.
 
-[a4k] One detail about round, from video one point four. When an amount lands exactly on a half, round goes to the even neighbour. One hundred and fifty dollars is forty one thousand five hundred and seventy eight point five rupees, and round gives forty one thousand five hundred and seventy eight, not seventy nine. It only happens on an exact half. The sheet doesn't say which way a half should go, so if it matters, ask your TA.
+[a4k] One detail about round, from video one point four. When an amount lands exactly on a half, round goes to the even neighbour. One hundred and fifty dollars is forty one thousand five hundred and seventy eight point five rupees, and round gives forty one thousand five hundred and seventy eight, not seventy nine. It only happens on an exact half. The sheet doesn't say which way a half should go, so if it matters, ask your TA or instructor.
 
 [b4a] Bug hunt. Here, someone used int instead of float for the dollars. It works for twenty five. But a customer changes twelve dollars fifty.
 
@@ -164,7 +162,7 @@ Each [tag] is one narration beat in the video.
 
 [a5g] Steps two and three. Get today and the number of days, work out the new day, print it. Input, process, output. And going round the week is the Remainder tricks pattern. The card's weekday line is: today plus days, in brackets, mod seven.
 
-[a5h] Steps four and five: plan, and build. Two inputs, with int. Then the card's formula: later gets today plus days, in brackets, mod seven. And the print.
+[a5h] Steps four and five: plan, and build. Two inputs, with int. Then the card's formula, stored in later. And the print.
 
 [a5i] Run it with Monday, day one, and fifty four days.
 
@@ -176,11 +174,11 @@ Each [tag] is one narration beat in the video.
 
 [b5a] Bug hunt. Let's dry run the formula by hand, on paper. Today is two, days is fifty four.
 
-[b5b] Two plus fifty four is fifty six. Fifty six mod seven: fifty six is exactly eight weeks, so nothing is left over. Zero.
+[b5b] Two plus fifty four is fifty six. Fifty six mod seven: fifty six is exactly eight weeks, so nothing is left over. Zero. Sunday comes out as zero.
 
-[b5c] That's the problem. Mod seven always gives an answer from zero to six. It can never give seven. So Sunday, which should be seven, comes out as zero. The card's formula works for days numbered zero to six, as in video one point four. Our lab numbers them one to seven.
+[b5c] Mod seven always gives an answer from zero to six. It can never give seven.
 
-[b5o1] But is zero really wrong? Look at the sheet again. It says one means Monday, but it never says which number Sunday gets.
+[b5o1] So is zero wrong? Look at the sheet again. It says one means Monday, but it never says which number Sunday gets.
 
 [b5o2] Option A: Sunday is seven, so the days run from one to seven. Then zero is a bug, and the formula needs a fix. Option B: Sunday is zero, so the days run from zero to six. Then the card's formula already works, and this run prints zero t h day of the week.
 
@@ -188,7 +186,7 @@ Each [tag] is one narration beat in the video.
 
 [b5d] The fix has three small steps. First, take one off today. Monday becomes zero, Tuesday becomes one, and so on, up to Sunday, which becomes six. Now the days are numbered zero to six, just like in video one point four.
 
-[b5e] Second, add the days, and take mod seven, exactly as the card does. With days numbered zero to six, that works, and the answer is from zero to six.
+[b5e] Second, add the days, and take mod seven, exactly as the card does. The answer is from zero to six.
 
 [b5f] Third, add one back, to return to the lab's numbering. Zero becomes one, Monday, and six becomes seven, Sunday. So the answer is from one to seven again.
 
