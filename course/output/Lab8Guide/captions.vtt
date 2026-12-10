@@ -48,719 +48,716 @@ Two rules on the lab sheet cost marks if you miss them.
 00:01:05.909 --> 00:01:11.142
 First, use proper prompts and messages, and give your variables sensible names.
 
-00:01:11.400 --> 00:01:14.663
+00:01:11.400 --> 00:01:14.894
 Second, write your code the way it was taught in class.
 
-00:01:14.663 --> 00:01:16.680
-Output is built with plus and str.
+00:01:14.894 --> 00:01:17.752
+Output is built with plus and str, like this.
 
-00:01:16.680 --> 00:01:19.231
-The sheet shows two other ways of printing.
+00:01:17.752 --> 00:01:23.850
+Stick to what you've learned: other ways of printing lose marks, even if the output looks right.
 
-00:01:19.231 --> 00:01:26.350
-You haven't learned them, and you don't need them: they only get one third of the marks, even if the output looks right.
-
-00:01:27.617 --> 00:01:30.867
+00:01:25.117 --> 00:01:28.367
 And for every task, we'll follow the six steps.
 
-00:01:31.367 --> 00:01:32.076
+00:01:28.867 --> 00:01:29.576
 Task one.
 
-00:01:32.076 --> 00:01:33.730
+00:01:29.576 --> 00:01:31.230
 Step one: understand.
 
-00:01:33.730 --> 00:01:36.567
+00:01:31.230 --> 00:01:34.067
 Here's what the task asks, in short.
 
-00:01:36.833 --> 00:01:40.013
+00:01:34.333 --> 00:01:37.513
 Ask the user for their name, and their LUMS ID.
 
-00:01:40.013 --> 00:01:42.111
+00:01:37.513 --> 00:01:39.611
 Use print to ask each question.
 
-00:01:42.111 --> 00:01:47.658
+00:01:39.611 --> 00:01:45.158
 Then use input to get the answer, and store it in a variable with a sensible name.
 
-00:01:47.917 --> 00:01:53.717
+00:01:45.417 --> 00:01:51.217
 Then join the two into one message, and display it: Your name is X, and your ID is Y.
 
-00:01:53.983 --> 00:01:59.338
+00:01:51.483 --> 00:01:56.838
 There's no sample run for this task, so this sentence is our exact wording.
 
-00:01:59.338 --> 00:02:02.408
+00:01:56.838 --> 00:01:59.908
 X is replaced by the name, and Y by the ID.
 
-00:02:02.408 --> 00:02:07.833
+00:01:59.908 --> 00:02:05.333
 Notice the spaces: one before the name, one after it, and one before the ID.
 
-00:02:09.100 --> 00:02:10.005
+00:02:06.600 --> 00:02:07.505
 What goes in?
 
-00:02:10.005 --> 00:02:12.650
+00:02:07.505 --> 00:02:10.150
 Two pieces of text: a name, and an ID.
 
-00:02:12.650 --> 00:02:13.694
+00:02:10.150 --> 00:02:11.194
 What comes out?
 
-00:02:13.694 --> 00:02:14.321
+00:02:11.194 --> 00:02:11.821
 One line.
 
-00:02:14.321 --> 00:02:16.200
+00:02:11.821 --> 00:02:13.700
 Let's draw it as a picture.
 
-00:02:16.450 --> 00:02:19.845
+00:02:13.950 --> 00:02:17.345
 The user types a name, Ali Khan, and then an ID.
 
-00:02:19.845 --> 00:02:22.675
+00:02:17.345 --> 00:02:20.175
 The program puts both into the sentence.
 
-00:02:24.433 --> 00:02:25.992
+00:02:21.933 --> 00:02:23.492
 Step two: break it down.
 
-00:02:25.992 --> 00:02:26.837
+00:02:23.492 --> 00:02:24.337
 Three pieces.
 
-00:02:26.837 --> 00:02:28.851
+00:02:24.337 --> 00:02:26.351
 Ask for the name, and store it.
 
-00:02:28.851 --> 00:02:30.735
+00:02:26.351 --> 00:02:28.235
 Ask for the ID, and store it.
 
-00:02:30.735 --> 00:02:33.658
+00:02:28.235 --> 00:02:31.158
 Then join them into the message, and show it.
 
-00:02:33.917 --> 00:02:36.037
+00:02:31.417 --> 00:02:33.537
 Step three: spot the patterns.
 
-00:02:36.037 --> 00:02:38.652
+00:02:33.537 --> 00:02:36.152
 This is Input, process, output again.
 
-00:02:38.652 --> 00:02:41.338
+00:02:36.152 --> 00:02:38.838
 Here, the process isn't a calculation.
 
-00:02:41.338 --> 00:02:43.317
+00:02:38.838 --> 00:02:40.817
 It's joining text with plus.
 
-00:02:44.567 --> 00:02:47.414
+00:02:42.067 --> 00:02:44.914
 Video one point seven showed two ways to ask.
 
-00:02:47.414 --> 00:02:50.515
+00:02:44.914 --> 00:02:48.015
 You can put the question inside input's brackets.
 
-00:02:50.515 --> 00:02:55.451
+00:02:48.015 --> 00:02:52.951
 Or you can print the question first, and then call input, with empty brackets.
 
-00:02:55.451 --> 00:02:56.084
+00:02:52.951 --> 00:02:53.584
 Both work.
 
-00:02:56.084 --> 00:03:02.792
+00:02:53.584 --> 00:03:00.292
 This lab sheet asks for the second way, and the marks are for print, then input, so do it the sheet's way.
 
-00:03:04.050 --> 00:03:05.758
+00:03:01.550 --> 00:03:03.258
 And keep the ID as text.
 
-00:03:05.758 --> 00:03:06.612
+00:03:03.258 --> 00:03:04.112
 No int here.
 
-00:03:06.612 --> 00:03:10.525
+00:03:04.112 --> 00:03:08.025
 You never do maths with an ID, and it has dashes in it.
 
-00:03:10.525 --> 00:03:13.300
+00:03:08.025 --> 00:03:10.800
 int of this ID stops with a ValueError.
 
-00:03:14.550 --> 00:03:15.612
+00:03:12.050 --> 00:03:13.112
 Step four: plan.
 
-00:03:15.612 --> 00:03:18.733
+00:03:13.112 --> 00:03:16.233
 The header is on lines one to four, just above.
 
-00:03:18.733 --> 00:03:22.650
+00:03:16.233 --> 00:03:20.150
 Under the Task 1 heading, write one comment for each piece.
 
-00:03:22.933 --> 00:03:24.044
+00:03:20.433 --> 00:03:21.544
 Step five: build.
 
-00:03:24.044 --> 00:03:28.815
+00:03:21.544 --> 00:03:26.315
 Piece one: print the question, then input into a box called student name.
 
-00:03:28.815 --> 00:03:32.409
+00:03:26.315 --> 00:03:29.909
 Not just name: student name says exactly what it holds.
 
-00:03:32.409 --> 00:03:37.703
+00:03:29.909 --> 00:03:35.203
 The sheet doesn't give the words for the question, so any clear question is fine.
 
-00:03:37.703 --> 00:03:39.598
+00:03:35.203 --> 00:03:37.098
 We'll use 'Enter your name:'.
 
-00:03:39.598 --> 00:03:41.558
+00:03:37.098 --> 00:03:39.058
 If you're unsure, ask your TA.
 
-00:03:41.817 --> 00:03:42.261
+00:03:39.317 --> 00:03:39.761
 Run it.
 
-00:03:42.261 --> 00:03:45.433
+00:03:39.761 --> 00:03:42.933
 print shows the question, and moves to a new line.
 
-00:03:45.433 --> 00:03:48.668
+00:03:42.933 --> 00:03:46.168
 input, with nothing in its brackets, shows nothing.
 
-00:03:48.668 --> 00:03:52.792
+00:03:46.168 --> 00:03:50.292
 It just waits, and the user types on the line below the question.
 
-00:03:53.050 --> 00:03:58.100
+00:03:50.550 --> 00:03:55.600
 Piece two has the same shape: print the question, then input into student id.
 
-00:03:58.350 --> 00:03:58.932
+00:03:55.850 --> 00:03:56.432
 Run it.
 
-00:03:58.932 --> 00:04:01.175
+00:03:56.432 --> 00:03:58.675
 Two questions, two answers.
 
-00:04:03.083 --> 00:04:04.765
+00:04:00.583 --> 00:04:02.265
 Piece three: the message.
 
-00:04:04.765 --> 00:04:08.600
+00:04:02.265 --> 00:04:06.100
 Text, plus student name, plus more text, plus student id.
 
-00:04:08.600 --> 00:04:15.058
+00:04:06.100 --> 00:04:12.558
 Look at the spaces inside the quotes: one after is, one before and, and one after the second is.
 
-00:04:15.317 --> 00:04:16.201
+00:04:12.817 --> 00:04:13.701
 Run it.
 
-00:04:16.201 --> 00:04:22.392
+00:04:13.701 --> 00:04:19.892
 Your name is Ali Khan and your ID is 2029-11-001.
 
-00:04:23.650 --> 00:04:24.806
+00:04:21.150 --> 00:04:22.306
 Step six: check.
 
-00:04:24.806 --> 00:04:28.925
+00:04:22.306 --> 00:04:26.425
 Let's dry run it, line by line, with Ali Khan and his ID.
 
-00:04:29.333 --> 00:04:33.108
+00:04:26.833 --> 00:04:30.608
 Line seven prints the question: Enter your name, colon.
 
-00:04:33.367 --> 00:04:34.950
+00:04:30.867 --> 00:04:32.450
 Line eight: input waits.
 
-00:04:34.950 --> 00:04:39.567
+00:04:32.450 --> 00:04:37.067
 The user types Ali Khan, and it's stored in student name, as a string.
 
-00:04:39.833 --> 00:04:42.433
+00:04:37.333 --> 00:04:39.933
 Line ten prints the second question.
 
-00:04:42.700 --> 00:04:47.138
+00:04:40.200 --> 00:04:44.638
 Line eleven: the user types the ID, and it goes into student id.
 
-00:04:47.138 --> 00:04:50.050
+00:04:44.638 --> 00:04:47.550
 Also a string, which is just what we want.
 
-00:04:50.317 --> 00:04:54.642
+00:04:47.817 --> 00:04:52.142
 Line thirteen joins four pieces of text, and prints the result.
 
-00:04:54.900 --> 00:04:57.742
+00:04:52.400 --> 00:04:55.242
 Now compare it with the sheet's sentence.
 
-00:04:57.742 --> 00:05:02.872
+00:04:55.242 --> 00:05:00.372
 X became Ali Khan, Y became the ID, and every space is where it should be.
 
-00:05:02.872 --> 00:05:04.050
+00:05:00.372 --> 00:05:01.550
 Task one is done.
 
-00:05:05.317 --> 00:05:05.893
+00:05:02.817 --> 00:05:03.393
 Bug hunt.
 
-00:05:05.893 --> 00:05:09.605
+00:05:03.393 --> 00:05:07.105
 Here's a version with a small difference on line thirteen.
 
-00:05:09.605 --> 00:05:11.717
+00:05:07.105 --> 00:05:09.217
 Can you spot it before we run it?
 
-00:05:12.000 --> 00:05:13.199
+00:05:09.500 --> 00:05:10.699
 Here's the output.
 
-00:05:13.199 --> 00:05:15.730
+00:05:10.699 --> 00:05:13.230
 No error message, just a wrong answer.
 
-00:05:15.730 --> 00:05:21.125
+00:05:13.230 --> 00:05:18.625
 The name is glued straight onto the word is, and the word and is glued onto Khan.
 
-00:05:21.383 --> 00:05:23.314
+00:05:18.883 --> 00:05:20.814
 Compare the strings in the code.
 
-00:05:23.314 --> 00:05:25.486
+00:05:20.814 --> 00:05:22.986
 Plus joins exactly what you give it.
 
-00:05:25.486 --> 00:05:27.296
+00:05:22.986 --> 00:05:24.796
 It never adds a space for you.
 
-00:05:27.296 --> 00:05:32.183
+00:05:24.796 --> 00:05:29.683
 There's no space at the end of Your name is, so the name sticks straight onto it.
 
-00:05:32.450 --> 00:05:35.320
+00:05:29.950 --> 00:05:32.820
 The fix: put the spaces inside the quotes.
 
-00:05:35.320 --> 00:05:39.625
+00:05:32.820 --> 00:05:37.125
 One after is, and one on each side of the second piece of text.
 
-00:05:39.883 --> 00:05:42.983
+00:05:37.383 --> 00:05:40.483
 Run it again, and the message matches the sheet.
 
-00:05:47.867 --> 00:05:51.244
+00:05:45.367 --> 00:05:48.744
 Task one is finished, so let's switch it off for now.
 
-00:05:51.244 --> 00:05:57.042
+00:05:48.744 --> 00:05:54.542
 Three single quotes on a line above the Task 1 heading, and three more after its last line.
 
-00:05:57.300 --> 00:05:59.631
+00:05:54.800 --> 00:05:57.131
 Everything in between turns green.
 
-00:05:59.631 --> 00:06:03.058
+00:05:57.131 --> 00:06:00.558
 It's now just a block of text, so none of it runs.
 
-00:06:03.058 --> 00:06:05.800
+00:06:00.558 --> 00:06:03.300
 Below it, we add the heading for Task 2.
 
-00:06:06.067 --> 00:06:08.994
+00:06:03.567 --> 00:06:06.494
 Run it now, and nothing from Task 1 appears.
 
-00:06:08.994 --> 00:06:13.917
+00:06:06.494 --> 00:06:11.417
 Before you submit, you'll take these quotes out again, so every task runs.
 
-00:06:15.183 --> 00:06:15.830
+00:06:12.683 --> 00:06:13.330
 Task two.
 
-00:06:15.830 --> 00:06:17.337
+00:06:13.330 --> 00:06:14.837
 Step one: understand.
 
-00:06:17.337 --> 00:06:21.358
+00:06:14.837 --> 00:06:18.858
 Take three numbers from the user, and print their total.
 
-00:06:21.617 --> 00:06:23.033
+00:06:19.117 --> 00:06:20.533
 The sheet is specific.
 
-00:06:23.033 --> 00:06:27.218
+00:06:20.533 --> 00:06:24.718
 Make three variables, named sensibly, and start each one at zero.
 
-00:06:27.218 --> 00:06:28.442
+00:06:24.718 --> 00:06:25.942
 That's three marks.
 
-00:06:28.700 --> 00:06:34.588
+00:06:26.200 --> 00:06:32.088
 Ask for each number with input, and a clear prompt, like Enter first number, colon, space.
 
-00:06:34.588 --> 00:06:35.700
+00:06:32.088 --> 00:06:33.200
 Three more marks.
 
-00:06:35.967 --> 00:06:39.244
+00:06:33.467 --> 00:06:36.744
 The sheet reminds you that input gives back a string.
 
-00:06:39.244 --> 00:06:43.017
+00:06:36.744 --> 00:06:40.517
 So turn each one into a whole number with int, before adding.
 
-00:06:43.283 --> 00:06:47.029
+00:06:40.783 --> 00:06:44.529
 Print the sum with a message, like The sum of the numbers is.
 
-00:06:47.029 --> 00:06:51.633
+00:06:44.529 --> 00:06:49.133
 And at the end, print the three numbers in one message, joined with spaces.
 
-00:06:51.900 --> 00:06:55.495
+00:06:49.400 --> 00:06:52.995
 Two details on this sheet can be read in more than one way.
 
-00:06:55.495 --> 00:06:58.725
+00:06:52.995 --> 00:06:56.225
 Let's see the options, and what each one really does.
 
-00:06:58.983 --> 00:07:00.160
+00:06:56.483 --> 00:06:57.660
 First, how to ask.
 
-00:07:00.160 --> 00:07:02.317
+00:06:57.660 --> 00:06:59.817
 Task one said: print, then input.
 
-00:07:02.317 --> 00:07:04.932
+00:06:59.817 --> 00:07:02.432
 Task two only says input, with a prompt.
 
-00:07:04.932 --> 00:07:11.599
+00:07:02.432 --> 00:07:09.099
 Option A puts the prompt inside input's brackets, so the user types on the same line, after the space.
 
-00:07:11.599 --> 00:07:17.352
+00:07:09.099 --> 00:07:14.852
 Option B prints the question first, then calls input with empty brackets, like task one.
 
-00:07:17.352 --> 00:07:19.443
+00:07:14.852 --> 00:07:16.943
 The user types on the next line.
 
-00:07:19.443 --> 00:07:21.208
+00:07:16.943 --> 00:07:18.708
 Both store the same number.
 
-00:07:21.467 --> 00:07:23.107
+00:07:18.967 --> 00:07:20.607
 Second, the sum message.
 
-00:07:23.107 --> 00:07:26.456
+00:07:20.607 --> 00:07:23.956
 The sheet's example has a space before the colon.
 
-00:07:26.456 --> 00:07:29.327
+00:07:23.956 --> 00:07:26.827
 Option A copies it exactly, space and all.
 
-00:07:29.327 --> 00:07:33.769
+00:07:26.827 --> 00:07:31.269
 Option B writes it the usual way, with no space before the colon.
 
-00:07:33.769 --> 00:07:35.136
+00:07:31.269 --> 00:07:32.636
 The sum is the same.
 
-00:07:35.136 --> 00:07:37.392
+00:07:32.636 --> 00:07:34.892
 Only that one space is different.
 
-00:07:37.650 --> 00:07:40.375
+00:07:35.150 --> 00:07:37.875
 The sheet doesn't say which one it wants.
 
-00:07:40.375 --> 00:07:43.034
+00:07:37.875 --> 00:07:40.534
 So ask your TA or instructor in the lab.
 
-00:07:43.034 --> 00:07:45.693
+00:07:40.534 --> 00:07:43.193
 In this video, we use option A for both.
 
-00:07:45.693 --> 00:07:48.750
+00:07:43.193 --> 00:07:46.250
 If you're told otherwise, it's a small change.
 
-00:07:50.517 --> 00:07:51.396
+00:07:48.017 --> 00:07:48.896
 What goes in?
 
-00:07:51.396 --> 00:07:54.036
+00:07:48.896 --> 00:07:51.536
 Three whole numbers, typed by the user.
 
-00:07:54.036 --> 00:07:55.051
+00:07:51.536 --> 00:07:52.551
 What comes out?
 
-00:07:55.051 --> 00:07:55.931
+00:07:52.551 --> 00:07:53.431
 Two messages.
 
-00:07:55.931 --> 00:07:59.992
+00:07:53.431 --> 00:07:57.492
 Let's work out an example by hand, with five, three and two.
 
-00:08:00.250 --> 00:08:02.667
+00:07:57.750 --> 00:08:00.167
 Five plus three plus two is ten.
 
-00:08:02.667 --> 00:08:03.800
+00:08:00.167 --> 00:08:01.300
 That's the sum.
 
-00:08:04.067 --> 00:08:09.692
+00:08:01.567 --> 00:08:07.192
 And the three numbers in one message, with a space between each one: five, three, two.
 
-00:08:10.950 --> 00:08:13.381
+00:08:08.450 --> 00:08:10.881
 Now, about starting each box at zero.
 
-00:08:13.381 --> 00:08:15.221
+00:08:10.881 --> 00:08:12.721
 Python doesn't need it here.
 
-00:08:15.221 --> 00:08:21.003
+00:08:12.721 --> 00:08:18.503
 The input lines would create the boxes anyway, and they replace the zeros straight away.
 
-00:08:21.003 --> 00:08:23.500
+00:08:18.503 --> 00:08:21.000
 You'll see that happen in the dry run.
 
-00:08:23.767 --> 00:08:25.803
+00:08:21.267 --> 00:08:23.303
 So why does the sheet ask for it?
 
-00:08:25.803 --> 00:08:29.875
+00:08:23.303 --> 00:08:27.375
 Because it's the lab's rule, and it's worth three marks, so do it.
 
-00:08:29.875 --> 00:08:35.367
+00:08:27.375 --> 00:08:32.867
 It's also a good habit: in unit three, a running total really does have to start at zero.
 
-00:08:36.633 --> 00:08:38.301
+00:08:34.133 --> 00:08:35.801
 Step two: break it down.
 
-00:08:38.301 --> 00:08:39.135
+00:08:35.801 --> 00:08:36.635
 Four pieces.
 
-00:08:39.135 --> 00:08:41.220
+00:08:36.635 --> 00:08:38.720
 Three boxes, starting at zero.
 
-00:08:41.220 --> 00:08:43.374
+00:08:38.720 --> 00:08:40.874
 Ask for each number, as an int.
 
-00:08:43.374 --> 00:08:45.459
+00:08:40.874 --> 00:08:42.959
 Add them up, and show the sum.
 
-00:08:45.459 --> 00:08:48.308
+00:08:42.959 --> 00:08:45.808
 Then show the three numbers, with spaces.
 
-00:08:48.567 --> 00:08:50.670
+00:08:46.067 --> 00:08:48.170
 Step three: spot the patterns.
 
-00:08:50.670 --> 00:08:53.053
+00:08:48.170 --> 00:08:50.553
 Input, process, output, once more.
 
-00:08:53.053 --> 00:08:55.367
+00:08:50.553 --> 00:08:52.867
 This time, the process is adding.
 
-00:08:56.633 --> 00:08:57.677
+00:08:54.133 --> 00:08:55.177
 Step four: plan.
 
-00:08:57.677 --> 00:09:02.828
+00:08:55.177 --> 00:09:00.328
 We're now below Task 1, which is switched off, so the lines start at seventeen.
 
-00:09:02.828 --> 00:09:06.283
+00:09:00.328 --> 00:09:03.783
 Under the Task 2 heading, one comment for each piece.
 
-00:09:12.767 --> 00:09:13.878
+00:09:10.267 --> 00:09:11.378
 Step five: build.
 
-00:09:13.878 --> 00:09:16.886
+00:09:11.378 --> 00:09:14.386
 Piece one: three boxes, each starting at zero.
 
-00:09:16.886 --> 00:09:21.267
+00:09:14.386 --> 00:09:18.767
 Running this would show nothing, so let's add the next piece first.
 
-00:09:21.533 --> 00:09:25.378
+00:09:19.033 --> 00:09:22.878
 Piece two: each box gets int of input, with its own prompt.
 
-00:09:25.378 --> 00:09:27.267
+00:09:22.878 --> 00:09:24.767
 That's option A from earlier.
 
-00:09:27.267 --> 00:09:31.958
+00:09:24.767 --> 00:09:29.458
 Notice the space after each colon, so the typed number doesn't touch it.
 
-00:09:33.533 --> 00:09:34.033
+00:09:31.033 --> 00:09:31.533
 Run it.
 
-00:09:34.033 --> 00:09:35.033
+00:09:31.533 --> 00:09:32.533
 Three prompts.
 
-00:09:35.033 --> 00:09:37.033
+00:09:32.533 --> 00:09:34.533
 We type five, three and two.
 
-00:09:37.300 --> 00:09:41.280
+00:09:34.800 --> 00:09:38.780
 Piece three: total gets the three numbers added together.
 
-00:09:41.280 --> 00:09:44.212
+00:09:38.780 --> 00:09:41.712
 Then print the message, plus str of total.
 
-00:09:44.212 --> 00:09:49.100
+00:09:41.712 --> 00:09:46.600
 total holds an int, so it needs str before it can be joined onto text.
 
-00:09:49.367 --> 00:09:52.846
+00:09:46.867 --> 00:09:50.346
 If you forget str, Python stops with a TypeError.
 
-00:09:52.846 --> 00:09:58.242
+00:09:50.346 --> 00:09:55.742
 Plus can only join a string to a string, as you saw in video one point nine.
 
-00:09:58.500 --> 00:09:58.975
+00:09:56.000 --> 00:09:56.475
 Run it.
 
-00:09:58.975 --> 00:10:01.009
+00:09:56.475 --> 00:09:58.509
 The sum of the numbers is ten.
 
-00:10:01.009 --> 00:10:03.450
+00:09:58.509 --> 00:10:00.950
 That matches our hand-worked answer.
 
-00:10:03.717 --> 00:10:06.614
+00:10:01.217 --> 00:10:04.114
 Piece four: the three numbers in one message.
 
-00:10:06.614 --> 00:10:11.766
+00:10:04.114 --> 00:10:09.266
 The sheet doesn't give the words for this message, so any clear message is fine.
 
-00:10:11.766 --> 00:10:13.376
+00:10:09.266 --> 00:10:10.876
 We chose 'You entered: '.
 
-00:10:13.376 --> 00:10:15.308
+00:10:10.876 --> 00:10:12.808
 If you're unsure, ask your TA.
 
-00:10:15.308 --> 00:10:20.717
+00:10:12.808 --> 00:10:18.217
 Each number goes through str, and between them we join a space: quote, space, quote.
 
-00:10:20.983 --> 00:10:24.432
+00:10:18.483 --> 00:10:21.932
 It's a long line, but it's the same idea, repeated.
 
-00:10:24.432 --> 00:10:24.905
+00:10:21.932 --> 00:10:22.405
 Run it.
 
-00:10:24.905 --> 00:10:26.933
+00:10:22.405 --> 00:10:24.433
 You entered: five, three, two.
 
-00:10:28.200 --> 00:10:29.377
+00:10:25.700 --> 00:10:26.877
 Step six: check.
 
-00:10:29.377 --> 00:10:32.025
+00:10:26.877 --> 00:10:29.525
 A dry run, with five, three and two.
 
-00:10:32.433 --> 00:10:35.408
+00:10:29.933 --> 00:10:32.908
 Line nineteen: first number gets zero.
 
-00:10:35.883 --> 00:10:38.808
+00:10:33.383 --> 00:10:36.308
 Line twenty: second number gets zero.
 
-00:10:39.333 --> 00:10:42.256
+00:10:36.833 --> 00:10:39.756
 Line twenty one: third number gets zero.
 
-00:10:42.256 --> 00:10:45.033
+00:10:39.756 --> 00:10:42.533
 Three boxes, all holding the int zero.
 
-00:10:45.300 --> 00:10:49.748
+00:10:42.800 --> 00:10:47.248
 Line twenty three: input shows the prompt, and the user types five.
 
-00:10:49.748 --> 00:10:51.606
+00:10:47.248 --> 00:10:49.106
 input gives the string five.
 
-00:10:51.606 --> 00:10:57.050
+00:10:49.106 --> 00:10:54.550
 int turns it into the whole number five, and it replaces the zero in first number.
 
-00:10:57.317 --> 00:11:01.717
+00:10:54.817 --> 00:10:59.217
 Line twenty four: three replaces the zero in second number.
 
-00:11:01.983 --> 00:11:05.447
+00:10:59.483 --> 00:11:02.947
 Line twenty five: and two goes into third number.
 
-00:11:05.447 --> 00:11:07.708
+00:11:02.947 --> 00:11:05.208
 The zeros are gone, as promised.
 
-00:11:07.967 --> 00:11:11.142
+00:11:05.467 --> 00:11:08.642
 Line twenty seven: five plus three plus two.
 
-00:11:11.142 --> 00:11:13.884
+00:11:08.642 --> 00:11:11.384
 All three are ints, so plus adds them.
 
-00:11:13.884 --> 00:11:14.967
+00:11:11.384 --> 00:11:12.467
 total gets ten.
 
-00:11:15.233 --> 00:11:20.708
+00:11:12.733 --> 00:11:18.208
 Line twenty eight: str turns ten into text, and it's joined onto the message.
 
-00:11:20.967 --> 00:11:25.625
+00:11:18.467 --> 00:11:23.125
 Line thirty: each number becomes text, with a space joined between them.
 
-00:11:25.625 --> 00:11:27.567
+00:11:23.125 --> 00:11:25.067
 You entered: five, three, two.
 
-00:11:27.833 --> 00:11:31.096
+00:11:25.333 --> 00:11:28.596
 Both messages match our hand-worked answers.
 
-00:11:31.096 --> 00:11:32.208
+00:11:28.596 --> 00:11:29.708
 Task two works.
 
-00:11:34.067 --> 00:11:34.641
+00:11:31.567 --> 00:11:32.141
 Bug hunt.
 
-00:11:34.641 --> 00:11:37.386
+00:11:32.141 --> 00:11:34.886
 Here's a version many students write first.
 
-00:11:37.386 --> 00:11:40.067
+00:11:34.886 --> 00:11:37.567
 Look at lines twenty three to twenty five.
 
-00:11:44.983 --> 00:11:46.972
+00:11:42.483 --> 00:11:44.472
 We type five, three and two.
 
-00:11:46.972 --> 00:11:49.174
+00:11:44.472 --> 00:11:46.674
 And the sum is, five three two.
 
-00:11:49.174 --> 00:11:49.813
+00:11:46.674 --> 00:11:47.313
 No error.
 
-00:11:49.813 --> 00:11:51.233
+00:11:47.313 --> 00:11:48.733
 Just a wrong answer.
 
-00:11:51.500 --> 00:11:53.152
+00:11:49.000 --> 00:11:50.652
 We know it should be ten.
 
-00:11:53.152 --> 00:11:56.324
+00:11:50.652 --> 00:11:53.824
 So let's dry run it, and watch the Memory panel.
 
-00:11:56.324 --> 00:12:00.025
+00:11:53.824 --> 00:11:57.525
 Lines nineteen to twenty one store the zeros, as before.
 
-00:12:01.600 --> 00:12:04.222
+00:11:59.100 --> 00:12:01.722
 Line twenty three: the user types five.
 
-00:12:04.222 --> 00:12:07.449
+00:12:01.722 --> 00:12:04.949
 There's no int, so the box gets the string five.
 
-00:12:07.449 --> 00:12:08.861
+00:12:04.949 --> 00:12:06.361
 Look at the type tag.
 
-00:12:08.861 --> 00:12:11.550
+00:12:06.361 --> 00:12:09.050
 The zero was an int, and now it's a str.
 
-00:12:11.817 --> 00:12:14.417
+00:12:09.317 --> 00:12:11.917
 Line twenty four: the string three.
 
-00:12:15.867 --> 00:12:18.442
+00:12:13.367 --> 00:12:15.942
 Line twenty five: the string two.
 
-00:12:19.917 --> 00:12:21.149
+00:12:17.417 --> 00:12:18.649
 Line twenty seven.
 
-00:12:21.149 --> 00:12:23.202
+00:12:18.649 --> 00:12:20.702
 For strings, plus doesn't add.
 
-00:12:23.202 --> 00:12:23.818
+00:12:20.702 --> 00:12:21.318
 It joins.
 
-00:12:23.818 --> 00:12:28.542
+00:12:21.318 --> 00:12:26.042
 Five, three and two, joined together, make the string five three two.
 
-00:12:28.792 --> 00:12:30.892
+00:12:26.300 --> 00:12:28.400
 Line twenty eight prints it.
 
-00:12:31.592 --> 00:12:36.844
+00:12:29.100 --> 00:12:34.352
 And line thirty still looks right, because str of a string is the same string.
 
-00:12:36.844 --> 00:12:40.817
+00:12:34.352 --> 00:12:38.325
 That's why this bug is easy to miss: only the sum is wrong.
 
-00:12:41.075 --> 00:12:45.125
+00:12:38.583 --> 00:12:42.633
 The fix: wrap each input in int, as the sheet reminds you.
 
-00:12:51.865 --> 00:12:53.890
+00:12:49.400 --> 00:12:51.425
 Run it again: ten.
 
-00:12:59.465 --> 00:13:01.121
+00:12:57.000 --> 00:12:58.656
 That's tasks one and two.
 
-00:13:01.121 --> 00:13:03.440
+00:12:58.656 --> 00:13:00.975
 Before you submit, check this list.
 
-00:13:03.698 --> 00:13:09.525
+00:13:01.233 --> 00:13:07.060
 The file is named L8-<your roll number>, and saved in your DISC112 Labs folder.
 
-00:13:09.525 --> 00:13:14.098
+00:13:07.060 --> 00:13:11.633
 Your name and ID are at the top, with a heading for each task.
 
-00:13:14.365 --> 00:13:20.991
+00:13:11.900 --> 00:13:18.526
 Every task is switched back on: delete all the three-quote lines, then run the whole file once to check.
 
-00:13:20.991 --> 00:13:25.515
+00:13:18.526 --> 00:13:23.050
 Prompts and messages make sense, and variable names say what they hold.
 
-00:13:25.782 --> 00:13:29.289
+00:13:23.317 --> 00:13:26.824
 Output is built the class way, with plus and str.
 
-00:13:29.289 --> 00:13:32.582
+00:13:26.824 --> 00:13:30.117
 No other print styles, and no commas in print.
 
-00:13:32.848 --> 00:13:37.823
+00:13:30.383 --> 00:13:35.358
 Then submit your .py file on LMS, in the folder for this lab.
 
-00:13:38.082 --> 00:13:41.927
+00:13:35.617 --> 00:13:39.462
 Tasks three, four and five need decisions: if, elif and else.
 
-00:13:41.927 --> 00:13:42.935
+00:13:39.462 --> 00:13:40.470
 That's unit two.
 
-00:13:42.935 --> 00:13:46.907
+00:13:40.470 --> 00:13:44.442
 Once you've watched it, come back for the guide to those tasks.
 
-00:13:49.665 --> 00:13:50.516
+00:13:47.200 --> 00:13:48.051
 Let's recap.
 
-00:13:50.516 --> 00:13:57.040
+00:13:48.051 --> 00:13:54.575
 Task one: print to ask, input to store, and plus to join, with the spaces inside the quotes.
 
-00:13:57.298 --> 00:14:07.448
+00:13:54.833 --> 00:14:04.983
 Task two: boxes start at zero because the lab asks, int turns typed text into numbers, and str turns numbers back into text for the message.
 
-00:14:07.715 --> 00:14:14.015
+00:14:05.250 --> 00:14:11.550
 And when the answer is wrong with no error, work it out by hand, then dry run and watch the types.
 
-00:14:14.282 --> 00:14:22.132
+00:14:11.817 --> 00:14:19.667
 When the lab sheet can be read in more than one way, know the options, then ask your TA or instructor which one they expect.
 
-00:14:22.398 --> 00:14:26.773
+00:14:19.933 --> 00:14:24.308
 Next up: unit two, where your programs start making decisions.

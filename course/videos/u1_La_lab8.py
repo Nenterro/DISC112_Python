@@ -33,9 +33,8 @@ N = dict(
         "so it doesn't run while you work on the next one. We'll do that after Task 1.",
     su5="Two rules on the lab sheet cost marks if you miss them. First, use proper prompts and messages, "
         "and give your variables sensible names.",
-    su6="Second, write your code the way it was taught in class. Output is built with plus and str. "
-        "The sheet shows two other ways of printing. You haven't learned them, and you don't need them: "
-        "they only get one third of the marks, even if the output looks right.",
+    su6="Second, write your code the way it was taught in class. Output is built with plus and str, like this. "
+        "Stick to what you've learned: other ways of printing lose marks, even if the output looks right.",
     su7="And for every task, we'll follow the six steps.",
     # ---- task 1: understand
     t1a="Task one. Step one: understand. Here's what the task asks, in short.",
@@ -517,21 +516,13 @@ class Lab8Guide(NarratedScene):
             self.play(FadeIn(r2, shift=RIGHT * 0.2))
         good = VGroup(caption("✓", 34, TYPE_COL["str"]), code_chip("print('Your name is ' + student_name)", 26),
                       caption("full marks", 24, TYPE_COL["str"])).arrange(RIGHT, buff=0.3)
-        bad1 = VGroup(caption("✗", 34, RED), code_chip("print(f'Your name is {student_name}')", 26),
-                      caption("1/3 of the marks", 24, RED)).arrange(RIGHT, buff=0.3)
-        bad2 = VGroup(caption("✗", 34, RED), code_chip("print('Your name is', student_name)", 26),
-                      caption("1/3 of the marks", 24, RED)).arrange(RIGHT, buff=0.3)
-        style = VGroup(good, bad1, bad2).arrange(DOWN, buff=0.35, aligned_edge=LEFT).next_to(rules1, DOWN, buff=0.6)
+        style = VGroup(good).next_to(rules1, DOWN, buff=0.6)
         style.set_x(0)
         with self.beat("su6"):
             self.at("Output is built")
             self.play(FadeIn(good, shift=RIGHT * 0.2))
-            self.at("The sheet shows")
-            self.play(FadeIn(bad1, shift=RIGHT * 0.2))
-            self.at("ways of printing")
-            self.play(FadeIn(bad2, shift=RIGHT * 0.2))
-            self.at("one third")
-            self.play(Circumscribe(VGroup(bad1[2], bad2[2]), color=RED, buff=0.08))
+            self.at("Stick to")
+            self.play(Circumscribe(good[1], color=TYPE_COL["str"], buff=0.08))
         self.play(FadeOut(VGroup(head, rules1, style)))
         tracker = step_tracker(tucked=True)
         self.tracker = tracker

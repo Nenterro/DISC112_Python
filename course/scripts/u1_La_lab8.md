@@ -18,7 +18,7 @@ Each [tag] is one narration beat in the video.
 
 [su5] Two rules on the lab sheet cost marks if you miss them. First, use proper prompts and messages, and give your variables sensible names.
 
-[su6] Second, write your code the way it was taught in class. Output is built with plus and str. The sheet shows two other ways of printing. You haven't learned them, and you don't need them: they only get one third of the marks, even if the output looks right.
+[su6] Second, write your code the way it was taught in class. Output is built with plus and str, like this. Stick to what you've learned: other ways of printing lose marks, even if the output looks right.
 
 [su7] And for every task, we'll follow the six steps.
 
