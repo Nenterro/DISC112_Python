@@ -148,3 +148,6 @@
   - Caret teaching replaced with reading bottom up and finding the spot in the code line. The crash is fixed.
   - Tab beat verified; pacing outlines added.
   - Checked that IDLE 3.14's run.py also drops carets, so the r4b line holds for 3.12+.
+
+## 1.6 Printing results the class way — final pass (2026-12-10)
+- Final 11:33. f4 wording made literal; all Indicate calls removed; sep/end chapter tightened to ~96 s; narration/highlight sync fixed; IDLE calltip for print (sep/end) added; recap row added (instructor to confirm keeping it).

@@ -56,7 +56,7 @@ Each [tag] is one narration beat in the video.
 
 [f3] Line two: three hundred divided by two. The answer is one hundred and fifty point zero, a float, because divide always gives a float.
 
-[f4] Line three. s t r writes the number exactly as Python holds it, so the point zero stays: Each pays Rs. one fifty point zero.
+[f4] Line three. s t r writes a float the same way the shell shows it, so the point zero stays: Each pays Rs. one fifty point zero.
 
 [f5] The same in the shell. s t r of eight point zero is the string eight point zero. And s t r of forty nine point nine nine is forty nine point nine nine.
 
@@ -96,27 +96,27 @@ Each [tag] is one narration beat in the video.
 
 [c6] So in this course, always use plus and s t r. That's the version that gets full marks.
 
-[ph1] You met IDLE's calltips in video one point four. print has one too, and it explains a lot about your output. Type print, and an open bracket.
+[ph1] print has a calltip too, like the ones you met in video one point four. Type print, and an open bracket.
 
 [ph2] Read it piece by piece. Star args means print takes any number of values, separated by commas.
 
-[ph3] sep, a space in quotes, is the separator: what print puts between values separated by commas. That's why the comma version you just saw added a space by itself. Commas still lose marks in this course, so keep joining with plus.
+[ph3] sep, a space in quotes, is what print puts between those values. That's where the comma version got its space.
 
-[ph4] end is what print writes at the very end. By default, it's backslash n. Inside quotes, backslash n means a new line. You'll use it again in the next video. That's why each print starts on a line of its own.
+[ph4] end is what print writes at the very end. By default it's backslash n, which inside quotes means a new line. That's why each print starts on a line of its own.
 
-[ph5] Ignore file and flush for now. Underneath is Python's own one-line description of print.
+[ph5] Ignore file, flush, and the description underneath, for now.
 
-[ph6] Finish the line, and add a second print. The calltip pops up again, and closes at the closing bracket. Run it.
+[ph6] Finish the line, and add a second print. The calltip closes at the closing bracket. Run it.
 
-[ph7] Two prints, two lines. The first print ended with a new line, so the second one started on the next line.
+[ph7] Two prints, two lines. The first print ended with a new line.
 
-[ph8] Now give end an empty string: comma, end equals, and two quotes with nothing between them. This print ends with nothing, so the next print carries on, on the same line. Run it again.
+[ph8] Now give end an empty string: comma, end equals, and two quotes with nothing between them. Run it again.
 
-[ph9] Total: Rs. one fifty, on one line. The space before R s came from the second print's quotes.
+[ph9] Total: Rs. one fifty, on one line. The first print ended with nothing, so the second carried on. The space before R s came from the second print's quotes.
 
-[ph10] And print with nothing in the brackets prints no values, then its end, a new line. So it gives you an empty line. Later labs use it for blank lines between the parts of a report.
+[ph10] And print with nothing in the brackets has no values, so it writes just its end, a new line. That gives you an empty line.
 
-[ph11] Lab checks compare your output exactly, so every line ending counts, just like every space. end is allowed in your labs. Commas and f strings still lose marks.
+[ph11] Lab checks compare your output exactly, so every line ending counts, just like every space. end is allowed in your labs. Commas, sep and f strings still lose marks.
 
 [bh1] Bug hunt. This program should match the sample output on the right. Let's run it.
 
@@ -163,5 +163,7 @@ Each [tag] is one narration beat in the video.
 [rc3] s t r of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.
 
 [rc4] Match the lab's sample output character for character. And use plus with s t r: f strings and commas only get one third of the marks.
+
+[rc4b] end equals empty quotes keeps the next print on the same line, and it's allowed. print with empty brackets gives an empty line.
 
 [rc5] So far, every value has been written in the code. In the next video, your program will ask the user, with input.

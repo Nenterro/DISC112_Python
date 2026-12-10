@@ -7,20 +7,20 @@ Videos are built in the order students watch them. ✅ done · 🔧 needs revisi
 
 | Video | Status |
 |---|---|
-| 1.1 Your first program, IDLE & comments | ✅ reviewed (`videos/u1_01_first_program.py`, 9:41) |
-| 1.2 Variables & the dry run | ✅ reviewed (`videos/u1_02_variables.py`, 12:53) |
-| 1.3 Arithmetic & order of operations | ✅ reviewed (`videos/u1_03_arithmetic.py`, 13:12) |
-| 1.4 More operators: // % ** round() | ✅ reviewed (`videos/u1_04_more_operators.py`, 12:20) |
-| 1.5 Strings: text vs numbers | ✅ reviewed (`videos/u1_05_strings.py`, 9:16) |
-| 1.6 Printing results the class way | ✅ reviewed (`videos/u1_06_printing.py`, 10:30) |
-| 1.7 Asking the user: input() | ✅ reviewed (`videos/u1_07_input.py`, 10:05) |
-| 1.8 Business formulas in code | ✅ reviewed (`videos/u1_08_business_formulas.py`, 14:48) |
-| 1.9 Reading error messages | ✅ reviewed (`videos/u1_09_error_messages.py`, 12:30) |
-| 1.10 Debugging wrong answers with print | ✅ reviewed (`videos/u1_10_debugging_print.py`, 10:16) |
-| L1.0 How to tackle a lab task | ✅ reviewed (`videos/u1_L0_tackle_a_lab.py`, 9:55) |
-| L1a Lab 8 T1–T2 guide | ✅ reviewed (`videos/u1_La_lab8.py`, 14:26), awaiting lab rulings |
-| L1b S2 Lab 9 guide | ✅ reviewed (`videos/u1_Lb_s2lab9.py`, 24:14), awaiting lab rulings |
-| L1c S2 Lab 9A guide | ✅ reviewed (`videos/u1_Lc_s2lab9a.py`, 22:19) |
+| 1.1 Your first program, IDLE & comments | ✅ final (`videos/u1_01_first_program.py`, 9:28) |
+| 1.2 Variables & the dry run | ✅ final (`videos/u1_02_variables.py`, 12:21) |
+| 1.3 Arithmetic & order of operations | ✅ final (`videos/u1_03_arithmetic.py`, 13:09) |
+| 1.4 More operators: // % ** round() | ✅ final (`videos/u1_04_more_operators.py`, 13:43) |
+| 1.5 Strings: text vs numbers | ✅ final (`videos/u1_05_strings.py`, 9:15) |
+| 1.6 Printing results the class way | ✅ final (`videos/u1_06_printing.py`, 11:33) |
+| 1.7 Asking the user: input() | ✅ final (`videos/u1_07_input.py`, 11:00) |
+| 1.8 Business formulas in code | ✅ final (`videos/u1_08_business_formulas.py`, 14:42) |
+| 1.9 Reading error messages | ✅ final (`videos/u1_09_error_messages.py`, 12:21) |
+| 1.10 Debugging wrong answers with print | ✅ final (`videos/u1_10_debugging_print.py`, 9:37) |
+| L1.0 How to tackle a lab task | ✅ final (`videos/u1_L0_tackle_a_lab.py`, 10:07) |
+| L1a Lab 8 T1–T2 guide | ✅ final (`videos/u1_La_lab8.py`, 14:24), awaiting lab rulings |
+| L1b S2 Lab 9 guide | ✅ final (`videos/u1_Lb_s2lab9.py`, 24:59), awaiting lab rulings |
+| L1c S2 Lab 9A guide | ✅ final (`videos/u1_Lc_s2lab9a.py`, 22:40) |
 
 Finished 1080p files are in `final/`. Per-video review notes: `REVIEW_LOG.md`.
 | Units 2–6 | ⬜ |
