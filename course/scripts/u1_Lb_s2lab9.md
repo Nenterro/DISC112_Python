@@ -224,7 +224,7 @@ Each [tag] is one narration beat in the video.
 
 [t3t] Three lines match the sheet. But the sheet says R s dot eight, and we printed eight point zero. And one hundred and eight point zero, where the sheet says one hundred and eight.
 
-[f1] So which is right? The maths is the same either way. The difference is the type. tax holds the float eight point zero, and str of a float always keeps the decimal point.
+[f1] So which is right? The maths is the same either way. The difference is the type. tax holds the float eight point zero, and str of eight point zero is the string eight point zero, decimal point and all.
 
 [f2] The sheet doesn't say how it wants the amounts shown. It only shows a sample. So let's look at the options you have, and what each one really prints. Option a: leave it as Python gives it. The tax line says R s dot eight point zero.
 
@@ -240,11 +240,11 @@ Each [tag] is one narration beat in the video.
 
 [f8] Now the options differ. Option a prints the real amounts: nine point six, and one hundred and twenty nine point six. Option b cuts off: nine, and one hundred and twenty nine. Option c rounds: ten, and one hundred and thirty.
 
-[f9] So with b or c, the invoice no longer shows what the customer really owes, one hundred and twenty nine point six. b shows sixty paisa less, and c shows forty paisa more. Neither option is free: each one changes the amounts on the invoice.
+[f9] So each option has a trade-off. Option a always shows the real amounts, but for the sheet's sample it prints eight point zero, where the sheet shows eight. Options b and c match the sample, but with a tax like nine point six, the invoice no longer shows what the customer really owes, one hundred and twenty nine point six. b shows sixty paisa less, and c shows forty paisa more.
 
 [f10] So which one does the sheet want? It doesn't say. And some lab sheets were written by a different instructor, so nobody can promise which reading was meant. Ask your TA or instructor in the lab which output they expect, and use that one.
 
-[f11] In this video, the program keeps Python's own output, option a, so you can see the real values. If you're told to use b or c, change only the last two print lines: put int, or round, around tax and total, inside str.
+[f11] For the rest of this video, the program keeps Python's own output, option a, just so you can see the real values. That isn't a ruling: use whichever one your TA asks for. If it's b or c, change only the last two print lines: put int, or round, around tax and total, inside str.
 
 [f12] Step six: check. Here's the finished program. Run it with eighty and twenty, and follow every line.
 

@@ -111,3 +111,6 @@
   - The options panel was checked against real Python.
 - Note for later: the Task 1 pattern card uses the shared skeleton `___ = int(input('___'))`, but Task 1 uses no int(). The narration covers the difference.
 - AGENT_BRIEF and REVIEW_BRIEF still said IDLE prints carets. Both are fixed.
+
+### Lb final pass (aac440a44684a8a6e)
+- Fixed and accepted, 24:59. **Lb done.** The sentence memory box shows the full value; the intro is animated; the options trade-off is reworded neutrally; no Indicate is left.
