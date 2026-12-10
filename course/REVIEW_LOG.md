@@ -151,3 +151,25 @@
 
 ## 1.6 Printing results the class way — final pass (2026-12-10)
 - Final 11:33. f4 wording made literal; all Indicate calls removed; sep/end chapter tightened to ~96 s; narration/highlight sync fixed; IDLE calltip for print (sep/end) added; recap row added (instructor to confirm keeping it).
+
+## 1.1 Your first program — ruling B pass (2026-12-10)
+- Instructor ruling: every task switched off with ''' must be switched back on before submitting.
+- tq7 (7:41) now ends "Before you submit a lab, do this for every task, so they all run." It is now a voiced beat with a picture: the two ''' lines are outlined in red, then the caption "Before you submit: remove every ''' so all tasks run" appears.
+- rc4 (9:18) adds "Before you submit, switch every task back on."; new recap row with the same words (rows re-spaced to fit).
+- layout_issues empty; edge scan clean; all 2 s sheets checked. Final 9:37 (was 9:28). Chapters: 0:00 Intro, 0:20 What is a program?, 1:06 Meet IDLE: the shell, 2:32 The editor: write, save, run, 4:35 Exactly as written, 5:55 Comments, 6:47 Switching code off with ''', 8:08 Predict the output, 8:55 Recap.
+
+## 1.6 Printing results the class way — ruling A pass (2026-12-10)
+- Instructor ruling: f-strings are never taught, so they are no longer named or shown.
+- The f-string example (narration c3 and its shell line) is removed. The comma version stays, because the sep calltip refers back to it.
+- c2/c4/c5 (5:32–5:52) reworded for one alternative.
+- The c5 outline is now on the single output line. The c6 comparison now has two rows: the comma version (dimmed) and the class style.
+- ph11 (7:24) now says "Commas and sep still lose marks."; its on-screen row reads "commas, sep:".
+- rc4 (10:55) now says "commas, or any other way of building the line, only get one third". The recap chip reads "(commas, other styles: 1/3)".
+- Module docstring updated. No "f-string", "f'" or "{" example is left in the file, the captions or the script.
+- layout_issues empty; edge scan clean; all 2 s sheets checked. Final 11:26 (was 11:33). Chapters unchanged in name: 0:00 Intro, 0:25 str(): a number as text, 0:56 Joining a number onto a message, 1:47 Building a full message, 3:05 str() of a float keeps the .0, 4:00 Matching the lab's output exactly, 5:20 The class rule: + and str(), 6:00 print's hints: sep and end, 7:35 Bug hunt, 9:10 Predict the output, 10:28 Recap.
+
+## L1a Lab 8 guide: rulings on f-strings and switching tasks back on (2026-12-10)
+- Ruling A: narration no longer names f-strings. su6 now says "The sheet shows two other ways of printing. You haven't learned them, and you don't need them" (1:16). The on-screen ✗ chips (the two other styles, 1/3 marks) are kept and timed to the new wording. wr4 and its checklist row now say "no other print styles, no commas in print" (13:29).
+- Ruling B: students switch every task back on themselves. su4 (1:05) explains ''' as "so it doesn't run while you work on the next one". off1 dropped "as the lab sheet shows" (5:47). off3 (6:09) now says "Before you submit, you'll take these quotes out again, so every task runs". The wrap-up has a new wr3 and checklist row "Every task switched back on (no ''' left)" (13:14). The wrap-up shows no final file, so nothing else changed. The PREFIX2 line numbers (Task 2 from line 17) are for the in-progress file and still hold.
+- Checks: layout_issues empty, edge_scan clean, all 28 contact sheets looked at, sync spot-checked, programs re-run (the full file with both tasks on gives both outputs).
+- Final 14:30, final/u1_La_lab8.mp4. Script re-exported.

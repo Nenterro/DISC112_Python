@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Icon from '../components/Icon';
 import CreateFile from '../components/CreateFile';
+import SheetView from '../components/SheetView';
 import TutorSlot from '../components/TutorSlot';
 import { CodeView, ago } from './LabFolder';
 import { chaptersFor, findLab, fileForTask, guideOf, headingLine } from '../lib/labs';
@@ -49,67 +50,72 @@ export default function Lab() {
         <p className="eyebrow"><span className="pill pill--labs">Lab</span> Unit {unit.number} · {lab.section}</p>
         <h1>{lab.title}: {lab.subtitle}</h1>
         <p className="lede">
-          Try the tasks yourself first. If you get stuck, or want to check your work, each task links to its part of the lab guide.
+          The lab sheet, exactly as it is handed out. Try the tasks yourself first. If you get stuck, or want to check
+          your work, the guide sections under the sheet take you to the right part of the {guide?.id || 'guide'} video.
           {lab.unitNote && <> {lab.unitNote}</>}
         </p>
-      </header>
-
-      <section className="card lab-before">
-        <h2>Before you start</h2>
-        <p className="lab-filerule"><Icon name="file" size={16} /> {lab.fileRule}</p>
-        <ul className="lab-rules">{lab.rules.map((r) => <li key={r}>{r}</li>)}</ul>
         <div className="lab-links">
+          <button className="btn btn--primary" onClick={() => openCreate(lab.tasks[0])}><Icon name="file" size={14} /> Create {lab.files === 'one' ? 'my lab file' : 'my task files'}</button>
           {guide?.available && (
             <Link to={`/watch/${guide.slug}`} className="btn">
-              <Icon name="play" size={14} /> {guide.id} lab guide{progress[guide.slug]?.watched && <span className="lab-watched"><Icon name="check" size={12} /></span>}
+              <Icon name="play" size={14} /> Watch the {guide.id} guide{progress[guide.slug]?.watched && <span className="lab-watched"><Icon name="check" size={12} /></span>}
             </Link>
           )}
-          {setup.map((c) => (
-            <Link key={c.start} to={chapterLink(c)} className="lab-chapter">
-              <Icon name="play" size={12} /> {c.title} <span>{clock(c.start)}</span>
-            </Link>
-          ))}
         </div>
+      </header>
+
+      <SheetView src={`/sheets/${lab.key}.docx`} title={`${lab.title} lab sheet`} />
+
+      <section className="card lab-guide">
+        <h2>The {guide?.id || ''} guide, section by section</h2>
+        <p className="muted">Each link opens the guide video at that moment.</p>
+        {setup.length > 0 && (
+          <div className="lab-guide-row">
+            <h3>Before the tasks</h3>
+            <div className="lab-chapters">
+              {setup.map((c) => (
+                <Link key={c.start} to={chapterLink(c)} className="lab-chapter"><Icon name="play" size={12} /> {c.title} <span>{clock(c.start)}</span></Link>
+              ))}
+            </div>
+          </div>
+        )}
+        {lab.tasks.map((t) => {
+          const chs = chaptersFor(lab, t.chapters);
+          return (
+            <div key={t.key} className="lab-guide-row">
+              <h3>{t.title}{t.marks && <span className="lab-marks">{t.marks} marks</span>}</h3>
+              {chs.length > 0 ? (
+                <div className="lab-chapters">
+                  {chs.map((c) => (
+                    <Link key={c.start} to={chapterLink(c)} className="lab-chapter"><Icon name="play" size={12} /> {c.title} <span>{clock(c.start)}</span></Link>
+                  ))}
+                </div>
+              ) : <p className="muted">Not in this guide yet.</p>}
+              {t.ambiguity && <div className="lab-ask"><Icon name="alert" size={16} /><p>{t.ambiguity}</p></div>}
+            </div>
+          );
+        })}
       </section>
 
+      <section className="card lab-before">
+        <h2>Good to know</h2>
+        <p className="lab-filerule"><Icon name="file" size={16} /> {lab.fileRule}</p>
+        <ul className="lab-rules">{lab.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+      </section>
+
+      <h2 className="lab-files-title">Your files</h2>
       <FolderStrip mode={mode} live={live} snapshot={snapshot} now={now} />
 
       <div className="lab-grid">
         <ol className="lab-tasks">
           {lab.tasks.map((t, i) => {
             const m = matches[i];
-            const chs = chaptersFor(lab, t.chapters);
             return (
               <li key={t.key} className={`card lab-task ${i === selected ? 'lab-task--on' : ''}`} onClick={() => setSelected(i)}>
                 <h2>
                   <button className="lab-task-title" onClick={() => setSelected(i)} aria-pressed={i === selected}>{t.title}</button>
                   {t.marks && <span>{t.marks} marks</span>}
                 </h2>
-                <ul className="lab-steps">{t.steps.map((s) => <li key={s}>{s}</li>)}</ul>
-
-                {t.expected?.map((e) => (
-                  <div key={e.label} className="lab-expected">
-                    <div className="lab-expected-label">{e.label}</div>
-                    <pre>{e.text}</pre>
-                    {e.note && <p className="lab-note">{e.note}</p>}
-                  </div>
-                ))}
-                {t.noExpected && <p className="lab-note">{t.noExpected}</p>}
-                {t.ambiguity && (
-                  <div className="lab-ask"><Icon name="alert" size={16} /><p>{t.ambiguity}</p></div>
-                )}
-
-                {chs.length > 0 && (
-                  <div className="lab-chapters">
-                    <span>In the guide:</span>
-                    {chs.map((c) => (
-                      <Link key={c.start} to={chapterLink(c)} className="lab-chapter" onClick={(e) => e.stopPropagation()}>
-                        <Icon name="play" size={12} /> {c.title} <span>{clock(c.start)}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-
                 <div className="lab-file" onClick={(e) => e.stopPropagation()}>
                   {!files ? (
                     <span className="lab-file-none">Connect your lab folder (above) to see your file for this task here.</span>
@@ -183,7 +189,7 @@ export default function Lab() {
         />
       )}
       <div className="pager">
-        <Link to={`/unit/${unit.number}/labs`}><Icon name="back" size={16} /> Unit {unit.number} lab guides</Link>
+        <Link to={`/unit/${unit.number}/labs`}><Icon name="back" size={16} /> Unit {unit.number} labs</Link>
       </div>
     </div>
   );

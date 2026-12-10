@@ -1,0 +1,81 @@
+[
+  {
+    "t": 147.5,
+    "chapter": "Reading a traceback",
+    "kind": "mcq",
+    "question": "You ran order.py and the shell shows this. Reading the traceback from the bottom up, what does it tell you?",
+    "filename": "order.py",
+    "shell": [
+      { "type": "restart" },
+      { "type": "out", "text": "Pen" },
+      { "type": "err", "text": "Traceback (most recent call last):\n  File \"C:/DISC112 Labs/order.py\", line 5, in <module>\n    print('Rs. ' + price)\nTypeError: can only concatenate str (not \"int\") to str" }
+    ],
+    "options": [
+      "Python stopped on line 1, because the traceback starts at the top.",
+      "A TypeError on line 5, in print('Rs. ' + price): text and an int were joined with +.",
+      "A NameError on line 5: Python can't find a box called price.",
+      "Nothing ran at all, so Pen must come from an earlier run."
+    ],
+    "answer": 1,
+    "explain": "The last line gives the type of error, TypeError, and the message: you can only join text onto text, and here an int was given. The line above it is the code that failed, and the File line says it's line 5. Pen is in the shell because lines 1 to 4 ran before Python reached line 5."
+  },
+  {
+    "t": 332.0,
+    "chapter": "TypeError",
+    "kind": "predict",
+    "question": "You run this program. What does the shell show after the RESTART line?",
+    "code": "price = 1200\ndelivery = '150'\ntotal = price + delivery\nprint('Total: Rs. ' + str(total))",
+    "options": [
+      "Total: Rs. 1350",
+      "Total: Rs. 1200150",
+      "Traceback (most recent call last):\n  File \"C:/DISC112 Labs/answer.py\", line 3, in <module>\n    total = price + delivery\nTypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "Traceback (most recent call last):\n  File \"C:/DISC112 Labs/answer.py\", line 4, in <module>\n    print('Total: Rs. ' + str(total))\nTypeError: can only concatenate str (not \"int\") to str"
+    ],
+    "answer": 2,
+    "explain": "delivery holds '150' in quotes, a string. On line 3, + is given an int and a str, which don't mix: Python can't add them and won't join them, so it stops right there with this TypeError. Line 4 never runs. The fix is on line 2: store 150 without quotes (or, if it came from input, wrap it in int)."
+  },
+  {
+    "t": 413.0,
+    "chapter": "ValueError",
+    "kind": "mcq",
+    "question": "This line runs, and the user types 2.5 and presses Enter. What happens?",
+    "code": "quantity = int(input('Quantity: '))",
+    "options": [
+      "Python stops with ValueError: invalid literal for int() with base 10: '2.5'",
+      "quantity gets the whole number 2.",
+      "quantity gets 2.5.",
+      "Python stops with a TypeError."
+    ],
+    "answer": 0,
+    "explain": "int() only accepts a whole number written in digits. The text '2.5' has a decimal point, so int() refuses, and the message ends with exactly what was typed. It doesn't round or chop the number. If decimals are allowed, use float() instead."
+  },
+  {
+    "t": 562.9,
+    "chapter": "SyntaxError: nothing runs",
+    "kind": "mcq",
+    "question": "You press F5 to run this program. Line 3 is missing its closing bracket. What happens?",
+    "code": "print('Start')\ntotal = 50\nprint('Total: ' + str(total)",
+    "options": [
+      "The shell shows Start, then a red traceback for line 3.",
+      "Nothing runs, not even line 1: IDLE pops up a SyntaxError box ('(' was never closed) and marks the spot in red in the editor.",
+      "The shell shows Start and Total: 50, because Python adds the missing bracket.",
+      "The shell shows Start, and line 3 is skipped."
+    ],
+    "answer": 1,
+    "explain": "Before Python runs a file, it reads the whole thing to check it's valid Python. A missing bracket breaks the rules, so the program never starts: there's no RESTART line and no output, not even Start. IDLE shows a SyntaxError box instead, and marks where it noticed the problem."
+  },
+  {
+    "t": 678.0,
+    "chapter": "Bug hunt",
+    "kind": "code",
+    "question": "Write one print line that shows exactly: Pen x 5 = Rs. 100 (with a space on each side of x and =). Use item and quantity, work the 100 out from quantity times price, and join everything with + and str(), so there is no TypeError.",
+    "given": "item = 'Pen'\nquantity = 5\nprice = 20",
+    "answer": "print(item + ' x ' + str(quantity) + ' = Rs. ' + str(quantity * price))",
+    "forbid": [
+      { "pattern": "\\b100\\b", "message": "Work the 100 out from quantity * price, instead of typing it." },
+      { "pattern": "\\bf['\"]", "message": "Build the line with + and str(), the class way, not an f-string." },
+      { "pattern": "print\\(\\s*'[^']*'\\s*,|print\\(\\s*item\\s*,", "message": "Join with + and str(), not a comma inside print." }
+    ],
+    "explain": "item is already text, so it joins as it is. quantity and quantity * price are ints, so each needs str() before + can join it onto text; leaving one out gives TypeError: can only concatenate str (not \"int\") to str. The spaces around x and = go inside the quotes. Storing the total in its own box first is fine too."
+  }
+]

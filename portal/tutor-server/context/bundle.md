@@ -13,20 +13,20 @@ Videos are built in the order students watch them. ✅ done · 🔧 needs revisi
 
 | Video | Status |
 |---|---|
-| 1.1 Your first program, IDLE & comments | ✅ reviewed (`videos/u1_01_first_program.py`, 9:41) |
-| 1.2 Variables & the dry run | ✅ reviewed (`videos/u1_02_variables.py`, 12:53) |
-| 1.3 Arithmetic & order of operations | ✅ reviewed (`videos/u1_03_arithmetic.py`, 13:12) |
-| 1.4 More operators: // % ** round() | ✅ reviewed (`videos/u1_04_more_operators.py`, 12:20) |
-| 1.5 Strings: text vs numbers | ✅ reviewed (`videos/u1_05_strings.py`, 9:16) |
-| 1.6 Printing results the class way | ✅ reviewed (`videos/u1_06_printing.py`, 10:30) |
-| 1.7 Asking the user: input() | ✅ reviewed (`videos/u1_07_input.py`, 10:05) |
-| 1.8 Business formulas in code | ✅ reviewed (`videos/u1_08_business_formulas.py`, 14:48) |
-| 1.9 Reading error messages | ✅ reviewed (`videos/u1_09_error_messages.py`, 12:30) |
-| 1.10 Debugging wrong answers with print | ✅ reviewed (`videos/u1_10_debugging_print.py`, 10:16) |
-| L1.0 How to tackle a lab task | ✅ reviewed (`videos/u1_L0_tackle_a_lab.py`, 9:55) |
-| L1a Lab 8 T1–T2 guide | ✅ reviewed (`videos/u1_La_lab8.py`, 14:26), awaiting lab rulings |
-| L1b S2 Lab 9 guide | ✅ reviewed (`videos/u1_Lb_s2lab9.py`, 24:14), awaiting lab rulings |
-| L1c S2 Lab 9A guide | ✅ reviewed (`videos/u1_Lc_s2lab9a.py`, 22:19) |
+| 1.1 Your first program, IDLE & comments | ✅ final (`videos/u1_01_first_program.py`, 9:28) |
+| 1.2 Variables & the dry run | ✅ final (`videos/u1_02_variables.py`, 12:21) |
+| 1.3 Arithmetic & order of operations | ✅ final (`videos/u1_03_arithmetic.py`, 13:09) |
+| 1.4 More operators: // % ** round() | ✅ final (`videos/u1_04_more_operators.py`, 13:43) |
+| 1.5 Strings: text vs numbers | ✅ final (`videos/u1_05_strings.py`, 9:15) |
+| 1.6 Printing results the class way | ✅ final (`videos/u1_06_printing.py`, 11:33) |
+| 1.7 Asking the user: input() | ✅ final (`videos/u1_07_input.py`, 11:00) |
+| 1.8 Business formulas in code | ✅ final (`videos/u1_08_business_formulas.py`, 14:42) |
+| 1.9 Reading error messages | ✅ final (`videos/u1_09_error_messages.py`, 12:21) |
+| 1.10 Debugging wrong answers with print | ✅ final (`videos/u1_10_debugging_print.py`, 9:37) |
+| L1.0 How to tackle a lab task | ✅ final (`videos/u1_L0_tackle_a_lab.py`, 10:07) |
+| L1a Lab 8 T1–T2 guide | ✅ final (`videos/u1_La_lab8.py`, 14:24), awaiting lab rulings |
+| L1b S2 Lab 9 guide | ✅ final (`videos/u1_Lb_s2lab9.py`, 24:59), awaiting lab rulings |
+| L1c S2 Lab 9A guide | ✅ final (`videos/u1_Lc_s2lab9a.py`, 22:40) |
 
 Finished 1080p files are in `final/`. Per-video review notes: `REVIEW_LOG.md`.
 | Units 2–6 | ⬜ |
@@ -311,7 +311,7 @@ Only these videos exist so far. Every other video in the plan is not made yet: i
 Watch order: 1.1 Your first program, IDLE & comments → 1.2 Variables & the dry run → 1.3 Arithmetic: + − * / and order of operations → 1.4 More operators: // % ** and round() → 1.5 Strings: text vs numbers → 1.6 Printing results the class way → 1.7 Asking the user: input() → 1.8 Business formulas in code → 1.9 Reading error messages → 1.10 Debugging wrong answers with print → L1.0 How to tackle a lab task → L1a Lab 8 T1–T2 guide → L1b S2 Lab 9 guide (Concat, Calculator, Invoice) → L1c S2 Lab 9A guide (Age, Currency, Weekdays, Profit)
 
 ### Video 1.1: Your first program, IDLE & comments
-Unit 1 · concept · video_id "1.1" · length 9:25
+Unit 1 · concept · video_id "1.1" · length 9:33
 Chapters (start time, title):
 - 0:00 Intro
 - 0:20 What is a program?
@@ -320,8 +320,8 @@ Chapters (start time, title):
 - 4:35 Exactly as written
 - 5:55 Comments
 - 6:47 Switching code off with '''
-- 8:03 Predict the output
-- 8:50 Recap
+- 8:08 Predict the output
+- 8:55 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -433,7 +433,7 @@ Each [tag] is one narration beat in the video.
 
 [tq6] The next instruction it runs is on line eleven. Only Task 2's output appears.
 
-[tq7] When you want Task 1 back, delete the two sets of quotes. Your code is still there, unchanged.
+[tq7] When you want Task 1 back, delete the two sets of quotes. Your code is still there, unchanged. Before you submit a lab, do this for every task, so they all run.
 
 [tq8] Two warnings. Use exactly three quotes, not one or two. And always use a pair: one set before the block, and one after it. If you forget the closing set, everything below it turns green, and none of it runs.
 
@@ -453,7 +453,7 @@ Each [tag] is one narration beat in the video.
 
 [rc3] print, with your text inside brackets and quotes, shows that text on the screen.
 
-[rc4] A hash starts a comment, which Python ignores. And three quotes before and after a block switch it off.
+[rc4] A hash starts a comment, which Python ignores. And three quotes before and after a block switch it off. Before you submit, switch every task back on.
 
 [rc5] In the next video, you'll learn how a program can remember things, using variables.
 
@@ -845,7 +845,7 @@ Each [tag] is one narration beat in the video.
 [rc6] In the next video: more operators. Whole number division, remainders, powers, and rounding.
 
 ### Video 1.4: More operators: // % ** and round()
-Unit 1 · concept · video_id "1.4" · length 13:54
+Unit 1 · concept · video_id "1.4" · length 13:40
 Chapters (start time, title):
 - 0:00 Intro
 - 0:21 Sharing out: // and %
@@ -854,9 +854,9 @@ Chapters (start time, title):
 - 4:56 Patterns: the pattern card
 - 6:14 Powers: **
 - 7:04 Rounding: round()
-- 10:15 Bug hunt: / instead of //
-- 11:38 Predict the output
-- 12:52 Recap
+- 10:01 Bug hunt: / instead of //
+- 11:24 Predict the output
+- 12:38 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -960,25 +960,25 @@ Each [tag] is one narration beat in the video.
 
 [rd5] round gives you a new value. It doesn't change the box. The rupees box still holds the long number. To keep the rounded value, store it in a box: rounded gets round of rupees.
 
-[ih1] How do you remember what goes inside round's brackets? You don't have to memorise it. IDLE gives you two hints while you type. They're real IDLE features, so you'll see them on your own screen too. Here's a new shell, with rupees stored again.
+[ih1] You don't have to memorise what goes inside round's brackets. IDLE gives you two hints while you type, and you'll see them on your own screen too. Here's a new shell, with rupees stored again.
 
 [ih2] The first hint is the Tab key. Type the start of a name, r o u, and press Tab. Only one name starts with r o u, so IDLE fills in the rest: round.
 
-[ih3] The second hint appears when you type the open bracket. IDLE pops up a small yellow box under the line. It's called a calltip. It reminds you what goes in the brackets.
+[ih3] The second hint appears when you type the open bracket: a small yellow box under the line, called a calltip. It shows what goes in the brackets.
 
-[ih4] Read it like a reminder card. The first word, number, is the value you want to round.
+[ih4] The first word, number, is the value you want to round.
 
 [ih5] Then, after a comma, n digits: how many decimal places to keep. Equals None means you're allowed to leave it out. That's why round of rupees, on its own, worked.
 
 [ih6] Under that is the first line of Python's own description of round.
 
-[ih7] Now the value to round. Type r, and press Tab. More than one name starts with r, so IDLE opens a list of every name it knows, in alphabetical order, and jumps to the first one that starts with r.
+[ih7] Now the value to round. Type r, and press Tab. Many names start with r, so IDLE opens a list of every name it knows, in alphabetical order, at the first one that starts with r.
 
-[ih8] Type u, and the list jumps to rupees. Your own names are in the list too, once they've been stored, like rupees here. Press Enter, and IDLE writes rupees in full. You can also pick with the arrow keys.
+[ih8] Type u, and the list jumps to rupees. Your own names are in the list too, once they're stored. Press Enter, and IDLE writes rupees in full.
 
 [ih9] Now a comma, and one decimal place. When you type the closing bracket, the calltip closes. Press Enter: three thousand three hundred and twenty six point three.
 
-[ih10] So you never need to memorise how round is written. The calltip reminds you what goes in the brackets, and Tab spells names exactly.
+[ih10] So: the calltip shows what goes in the brackets, and Tab spells names exactly.
 
 [rd6] One more thing to know. When a number is exactly halfway, like two point five, Python rounds to the even neighbour. round of two point five gives two, and round of three point five gives four. It only happens at exactly point five, and it rarely matters in a lab. But now it won't surprise you.
 
@@ -1185,7 +1185,7 @@ Each [tag] is one narration beat in the video.
 [rc5] In the next video, you'll fix that error, and learn to print results the way your labs expect.
 
 ### Video 1.6: Printing results the class way
-Unit 1 · concept · video_id "1.6" · length 11:36
+Unit 1 · concept · video_id "1.6" · length 11:22
 Chapters (start time, title):
 - 0:00 Intro
 - 0:25 str(): a number as text
@@ -1194,10 +1194,10 @@ Chapters (start time, title):
 - 3:05 str() of a float keeps the .0
 - 4:00 Matching the lab's output exactly
 - 5:20 The class rule: + and str()
-- 6:09 print's hints: sep and end
-- 7:58 Bug hunt
-- 9:33 Predict the output
-- 10:51 Recap
+- 6:00 print's hints: sep and end
+- 7:36 Bug hunt
+- 9:10 Predict the output
+- 10:28 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -1259,7 +1259,7 @@ Each [tag] is one narration beat in the video.
 
 [f3] Line two: three hundred divided by two. The answer is one hundred and fifty point zero, a float, because divide always gives a float.
 
-[f4] Line three. s t r writes the number exactly as Python holds it, so the point zero stays: Each pays Rs. one fifty point zero.
+[f4] Line three. s t r writes a float the same way the shell shows it, so the point zero stays: Each pays Rs. one fifty point zero.
 
 [f5] The same in the shell. s t r of eight point zero is the string eight point zero. And s t r of forty nine point nine nine is forty nine point nine nine.
 
@@ -1289,37 +1289,35 @@ Each [tag] is one narration beat in the video.
 
 [c1] One more rule, and this one is about marks. Your lab sheets say: write your output the way it was taught in class. If you use other ways of printing, you get only one third of the marks.
 
-[c2] You'll see two other ways all over the internet, and A I tools love them. Here they are, just so you recognise them.
+[c2] You'll see another way all over the internet, and A I tools love it. Here it is, just so you recognise it.
 
-[c3] The first is called an f string. It has the letter f before the quote, and curly brackets around the variable.
+[c4] It gives print two things, separated by a comma. print puts a space between them by itself.
 
-[c4] The second gives print two things, separated by a comma. print puts a space between them by itself.
-
-[c5] Both work in Python, and both print exactly the same line. They're not wrong. They're just not the class style.
+[c5] It works in Python, and prints exactly the same line. It isn't wrong. It's just not the class style.
 
 [c6] So in this course, always use plus and s t r. That's the version that gets full marks.
 
-[ph1] You met IDLE's calltips in video one point four. print has one too, and it explains a lot about your output. Type print, and an open bracket.
+[ph1] print has a calltip too, like the ones you met in video one point four. Type print, and an open bracket.
 
 [ph2] Read it piece by piece. Star args means print takes any number of values, separated by commas.
 
-[ph3] sep, a space in quotes, is the separator: what print puts between values separated by commas. That's why the comma version you just saw added a space by itself. Commas still lose marks in this course, so keep joining with plus.
+[ph3] sep, a space in quotes, is what print puts between those values. That's where the comma version got its space.
 
-[ph4] end is what print writes at the very end. By default, it's backslash n. Inside quotes, backslash n means a new line. You'll use it again in the next video. That's why each print starts on a line of its own.
+[ph4] end is what print writes at the very end. By default it's backslash n, which inside quotes means a new line. That's why each print starts on a line of its own.
 
-[ph5] Ignore file and flush for now. Underneath is Python's own one-line description of print.
+[ph5] Ignore file, flush, and the description underneath, for now.
 
-[ph6] Finish the line, and add a second print. The calltip pops up again, and closes at the closing bracket. Run it.
+[ph6] Finish the line, and add a second print. The calltip closes at the closing bracket. Run it.
 
-[ph7] Two prints, two lines. The first print ended with a new line, so the second one started on the next line.
+[ph7] Two prints, two lines. The first print ended with a new line.
 
-[ph8] Now give end an empty string: comma, end equals, and two quotes with nothing between them. This print ends with nothing, so the next print carries on, on the same line. Run it again.
+[ph8] Now give end an empty string: comma, end equals, and two quotes with nothing between them. Run it again.
 
-[ph9] Total: Rs. one fifty, on one line. The space before R s came from the second print's quotes.
+[ph9] Total: Rs. one fifty, on one line. The first print ended with nothing, so the second carried on. The space before R s came from the second print's quotes.
 
-[ph10] And print with nothing in the brackets prints no values, then its end, a new line. So it gives you an empty line. Later labs use it for blank lines between the parts of a report.
+[ph10] And print with nothing in the brackets has no values, so it writes just its end, a new line. That gives you an empty line.
 
-[ph11] Lab checks compare your output exactly, so every line ending counts, just like every space. end is allowed in your labs. Commas and f strings still lose marks.
+[ph11] Lab checks compare your output exactly, so every line ending counts, just like every space. end is allowed in your labs. Commas and sep still lose marks.
 
 [bh1] Bug hunt. This program should match the sample output on the right. Let's run it.
 
@@ -1365,25 +1363,27 @@ Each [tag] is one narration beat in the video.
 
 [rc3] s t r of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.
 
-[rc4] Match the lab's sample output character for character. And use plus with s t r: f strings and commas only get one third of the marks.
+[rc4] Match the lab's sample output character for character. And use plus with s t r: commas, or any other way of building the line, only get one third of the marks.
+
+[rc4b] end equals empty quotes keeps the next print on the same line, and it's allowed. print with empty brackets gives an empty line.
 
 [rc5] So far, every value has been written in the code. In the next video, your program will ask the user, with input.
 
 ### Video 1.7: Asking the user: input()
-Unit 1 · concept · video_id "1.7" · length 10:50
+Unit 1 · concept · video_id "1.7" · length 10:56
 Chapters (start time, title):
 - 0:00 Intro
 - 0:23 input(): show, wait, store
 - 1:27 IDLE's hint for input()
-- 2:45 Always a string
-- 3:18 The 532 bug
-- 4:34 The fix: int()
-- 6:09 float() for decimals
-- 7:05 Prompts on their own line: \n
-- 7:55 Good prompts
-- 8:24 Pattern: Input → process → output
-- 8:58 Predict the output
-- 10:07 Recap
+- 2:52 Always a string
+- 3:25 The 532 bug
+- 4:41 The fix: int()
+- 6:16 float() for decimals
+- 7:11 Prompts on their own line: \n
+- 8:01 Good prompts
+- 8:31 Pattern: Input → process → output
+- 9:05 Predict the output
+- 10:13 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -1415,13 +1415,13 @@ Each [tag] is one narration beat in the video.
 
 [ih2] Read it piece by piece. The first word is prompt. That's the text input shows before it waits, like Customer name, in our program.
 
-[ih3] Equals, and two quotes with nothing between them, is an empty string. It means the prompt can be left out. Then there's no message at all.
+[ih3] Equals, and two quotes with nothing between them, is an empty string: text with nothing in it. It means the prompt can be left out. Then the prompt is empty, so no message is shown at all.
 
 [ih4] The slash after it means: write the prompt straight into the brackets, the way we did. Don't write prompt equals in front of it. Python won't accept that.
 
 [ih5] The second line: read a string from standard input. Standard input is what the user types, and it comes back as a string.
 
-[ih6] The trailing newline is stripped. The newline is the Enter key the user presses at the end. Stripped means removed. That's what you saw a moment ago: the Enter key isn't kept.
+[ih6] The trailing newline is stripped. When the user presses Enter, a newline goes on the end of what they typed. Stripped means removed. So input gives back only the characters typed before Enter. That's what you saw a moment ago.
 
 [ih7] Let's leave the prompt out. Close the bracket, and the calltip closes. Press Enter. There's no message, just a waiting cursor.
 
@@ -1746,19 +1746,19 @@ Each [tag] is one narration beat in the video.
 [rc7] In the next video: what to do when Python stops, and shows you an error message.
 
 ### Video 1.9: Reading error messages
-Unit 1 · concept · video_id "1.9" · length 11:58
+Unit 1 · concept · video_id "1.9" · length 12:18
 Chapters (start time, title):
 - 0:00 Intro
-- 0:22 When Python stops
+- 0:23 When Python stops
 - 1:10 Reading a traceback
-- 2:56 NameError
-- 4:11 TypeError
-- 5:29 ValueError
-- 6:37 ZeroDivisionError
-- 7:07 SyntaxError: nothing runs
-- 9:04 Error cheat sheet
-- 9:54 Bug hunt
-- 11:06 Recap
+- 3:06 NameError
+- 4:23 TypeError
+- 5:40 ValueError
+- 6:53 ZeroDivisionError
+- 7:26 SyntaxError: nothing runs
+- 9:24 Error cheat sheet
+- 10:13 Bug hunt
+- 11:28 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -1770,7 +1770,7 @@ Each [tag] is one narration beat in the video.
 
 [intro] So far, when Python stopped with red text, we fixed the problem and moved on. In this video, you'll learn to read those messages properly.
 
-[intro2] An error message isn't Python telling you off. It tells you three useful things: what went wrong, on which line, and where on that line. Once you can read it, most errors take seconds to fix.
+[intro2] An error message isn't Python telling you off. It tells you three useful things: what went wrong, on which line, and the code on that line. Once you can read it, most errors take seconds to fix.
 
 [s1] Here's a small order program. It asks for the price and the quantity, works out the total, and prints it. Let's run it, with a price of two hundred and fifty, and a quantity of four.
 
@@ -1790,13 +1790,15 @@ Each [tag] is one narration beat in the video.
 
 [r3] Concatenate means join. So the message says: you can only join text onto text. And here, Python was given an int.
 
-[r4] The line above shows the code that failed, copied from your file. The marks underneath point at the exact spot. The little arrow, called a caret, sits under the plus sign: the join that failed. The wavy lines sit under the two things being joined.
+[r4] The line above shows the code that failed, copied from your file. IDLE doesn't mark the exact spot, so find it yourself. The message is about joining, so look for the plus: that's the join that failed. On its left is the text, Total, Rs. On its right is total, which holds the int one thousand.
+
+[r4b] If you run Python outside IDLE, you may see little marks under this line. IDLE leaves them out.
 
 [r5] Above that, the File line says which file, and which line number: line four. The words 'in module' just mean the main part of your file. You can ignore them for now.
 
 [r6] And the first line, Traceback, most recent call last, is just a heading. It says: here's the trail to the error.
 
-[r7] So read it from the bottom: what went wrong, then the code and the exact spot, then the line number.
+[r7] So read it from the bottom: what went wrong, then the code that failed, then the line number.
 
 [r8] IDLE can take you straight to the line. Right-click on the File line in the shell, and choose Go to file slash line.
 
@@ -1810,9 +1812,13 @@ Each [tag] is one narration beat in the video.
 
 [n2] Bottom line first. NameError: name t o t l is not defined. Did you mean total?
 
-[n3] Python looked for a box labelled t o t l, and there isn't one. The carets sit right under it. It's a typing slip. The box is called total.
+[n3] Python looked for a box labelled t o t l, and there isn't one. In the code line above, there it is, inside str. It's a typing slip. The box is called total.
 
 [n4] Remember, Did you mean is only a guess based on spelling. Here the guess is right. A NameError usually means a spelling or capital letter mismatch, or a variable used before it was stored.
+
+[n5] Here's a habit that prevents slips like this one: let IDLE spell long names for you. Delete the wrong name. Type the first few letters, t o t, and press Tab. Only one name fits, so IDLE writes total in full, spelled exactly the way it was stored.
+
+[n6] One catch: IDLE only knows your own names once the program has been run, or once you've typed them into the shell. We just ran this program, so total is there. If more than one name fits, Tab opens a list to choose from instead.
 
 [t1] TypeError means: this operation doesn't work with these types of values. You've seen one already: joining a number onto text without str. Here's the other common one.
 
@@ -1836,7 +1842,7 @@ Each [tag] is one narration beat in the video.
 
 [v3] Bottom line first. ValueError: invalid literal for int, with base ten: five. A literal is the text it was given, and base ten just means ordinary digits. So: int was given text that isn't a whole number.
 
-[v4] The carets are under the whole int and input part. The code is fine. The problem is what was typed. Typed as the digit five, it works.
+[v4] The code line shows int and input, and the code is fine. The problem is what was typed. The message ends with it: five, in quotes. Typed as the digit five, it works.
 
 [v5] Here's a trickier one. A price, typed as forty nine point nine nine.
 
@@ -1846,7 +1852,7 @@ Each [tag] is one narration beat in the video.
 
 [z1] One more error that happens while a program runs. This program splits a bill equally. Let's say the user types zero people.
 
-[z2] Bottom up again. ZeroDivisionError: division by zero. Then the code: the caret points at the slash. Look at the value on its right: people is zero, and nothing can be divided by zero.
+[z2] Bottom up again. ZeroDivisionError: division by zero. Then the code: share gets bill divided by people. Look at what is on the right of the slash: people. The Memory panel shows people holds zero, and you can't divide by zero.
 
 [z3] Later in the course, you'll learn to check a value with if, before you use it.
 
@@ -1876,7 +1882,7 @@ Each [tag] is one narration beat in the video.
 
 [ch2] NameError: a spelling or capital letter mismatch, or a variable used before it was stored. Check the name in the message, and the line that stores it.
 
-[ch3] TypeError: two types that don't mix, usually text and a number. Check the type of each side of the caret. The cause is often an earlier line, like an input without int.
+[ch3] TypeError: two types that don't mix, usually text and a number. Check the type on each side of the plus. The cause is often an earlier line, like an input without int.
 
 [ch4] ValueError: int or float was given text it can't convert. Check what was typed, and whether you need float.
 
@@ -1888,7 +1894,7 @@ Each [tag] is one narration beat in the video.
 
 [bh2] Let's run it, with a quantity of three. Lines one to four run without a problem.
 
-[bh3] Line five stops. Bottom up: TypeError, can only concatenate str, not int, to str. Then the code: the caret is under the second plus, where quantity is joined on. Then the File line: line five.
+[bh3] Line five stops. Bottom up: TypeError, can only concatenate str, not int, to str. Then the code. Look for a plus that joins something that isn't text: the second plus, where quantity is joined on. Then the File line: line five.
 
 [bh4] quantity holds the int three. To join it onto text, it needs str. So the fix is str of quantity. Run it again.
 
@@ -1896,7 +1902,7 @@ Each [tag] is one narration beat in the video.
 
 [rc1] Let's recap. When Python stops, it prints a traceback. Lines before the error have already run, and their output stays in the shell.
 
-[rc2] Read it from the bottom up: the error type and message, then the code with carets at the exact spot, then the file and line number.
+[rc2] Read it from the bottom up: the error type and message, then the code that failed, then the file and line number.
 
 [rc3] NameError: a name Python doesn't know. TypeError: types that don't mix. ValueError: text that int or float can't convert. ZeroDivisionError: dividing by zero.
 
@@ -2220,23 +2226,23 @@ Each [tag] is one narration beat in the video.
 [rc5] In the next video, we'll use this routine on a real lab: Lab eight, tasks one and two.
 
 ### Video L1a: Lab 8 T1–T2 guide
-Unit 1 · lab · video_id "L1a" · length 14:21
+Unit 1 · lab · video_id "L1a" · length 14:26
 Chapters (start time, title):
 - 0:00 Intro
 - 0:20 Setting up your lab file
-- 1:28 Task 1: Understand the task
-- 2:21 Task 1: Break it down, patterns, plan
-- 3:20 Task 1: Build
-- 4:21 Task 1: Check
-- 5:02 Task 1: Bug hunt (missing spaces)
-- 5:44 Switching Task 1 off with '''
-- 6:13 Task 2: Understand the task
-- 8:34 Task 2: Break it down, patterns, plan
-- 9:10 Task 2: Build
-- 10:26 Task 2: Check
-- 11:31 Task 2: Bug hunt (the 532 bug)
-- 12:57 Wrap-up and submitting
-- 13:42 Recap
+- 1:31 Task 1: Understand the task
+- 2:24 Task 1: Break it down, patterns, plan
+- 3:22 Task 1: Build
+- 4:23 Task 1: Check
+- 5:05 Task 1: Bug hunt (missing spaces)
+- 5:47 Switching Task 1 off with '''
+- 6:15 Task 2: Understand the task
+- 8:36 Task 2: Break it down, patterns, plan
+- 9:12 Task 2: Build
+- 10:28 Task 2: Check
+- 11:33 Task 2: Bug hunt (the 532 bug)
+- 12:59 Wrap-up and submitting
+- 13:48 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -2256,11 +2262,11 @@ Each [tag] is one narration beat in the video.
 
 [su3] At the top go your name and ID, as comments. Then a heading comment before each task, like hash Task 1.
 
-[su4] All the tasks go in this one file. When you finish a task, you switch it off with three single quotes, the way the lab sheet shows. We'll do that after Task 1.
+[su4] All the tasks go in this one file. When you finish a task, you switch it off with three single quotes, so it doesn't run while you work on the next one. We'll do that after Task 1.
 
 [su5] Two rules on the lab sheet cost marks if you miss them. First, use proper prompts and messages, and give your variables sensible names.
 
-[su6] Second, write your code the way it was taught in class. Output is built with plus and str. If you use an f-string, or commas inside print, you only get one third of the marks, even if the output looks right.
+[su6] Second, write your code the way it was taught in class. Output is built with plus and str. The sheet shows two other ways of printing. You haven't learned them, and you don't need them: they only get one third of the marks, even if the output looks right.
 
 [su7] And for every task, we'll follow the six steps.
 
@@ -2322,11 +2328,11 @@ Each [tag] is one narration beat in the video.
 
 [bg5] Run it again, and the message matches the sheet.
 
-[off1] Task one is finished, so let's switch it off, as the lab sheet shows. Three single quotes on a line above the Task 1 heading, and three more after its last line.
+[off1] Task one is finished, so let's switch it off for now. Three single quotes on a line above the Task 1 heading, and three more after its last line.
 
 [off2] Everything in between turns green. It's now just a block of text, so none of it runs. Below it, we add the heading for Task 2.
 
-[off3] Run it now, and nothing from Task 1 appears. When your work is marked, the quotes are removed to run each task.
+[off3] Run it now, and nothing from Task 1 appears. Before you submit, you'll take these quotes out again, so every task runs.
 
 [t2a] Task two. Step one: understand. Take three numbers from the user, and print their total.
 
@@ -2418,15 +2424,17 @@ Each [tag] is one narration beat in the video.
 
 [bh9] And line thirty still looks right, because str of a string is the same string. That's why this bug is easy to miss: only the sum is wrong.
 
-[bh10] The fix: wrap each input in int, as the sheet reminds you. Run it again: ten.
+[bh10] The fix: wrap each input in int, as the sheet reminds you.
+
+[bh11] Run it again: ten.
 
 [wr1] That's tasks one and two. Before you submit, check this list.
 
 [wr2] The file is named L eight, dash, your roll number, and saved in your DISC112 Labs folder. Your name and ID are at the top, with a heading for each task.
 
-[wr3] Finished tasks are switched off with three single quotes. Prompts and messages make sense, and variable names say what they hold.
+[wr3] Every task is switched back on: delete all the three-quote lines, then run the whole file once to check. Prompts and messages make sense, and variable names say what they hold.
 
-[wr4] Output is built the class way, with plus and str. No f-strings, and no commas in print.
+[wr4] Output is built the class way, with plus and str. No other print styles, and no commas in print.
 
 [wr5] Then submit your dot p y file on LMS, in the folder for this lab.
 
@@ -2443,23 +2451,23 @@ Each [tag] is one narration beat in the video.
 [rc4] Next up: unit two, where your programs start making decisions.
 
 ### Video L1b: S2 Lab 9 guide (Concat, Calculator, Invoice)
-Unit 1 · lab · video_id "L1b" · length 25:16
+Unit 1 · lab · video_id "L1b" · length 24:56
 Chapters (start time, title):
 - 0:00 Intro
 - 0:38 The lab's rules
 - 2:05 Task 1: String Concatenation
-- 4:10 Task 1: build and check
-- 6:48 Task 1 bug hunt: missing spaces
-- 8:05 Task 2: Simple Calculator
-- 10:19 Task 2: build
-- 11:44 Task 2: check
-- 13:51 Task 2 bug hunt: a missing int()
-- 15:02 Task 3: Invoice Generator
-- 16:58 Task 3: build
-- 18:21 Task 3: Rs. 8.0 or Rs. 8?
-- 21:11 Task 3: check
-- 22:48 Task 3 bug hunt: tax on the wrong amount
-- 24:20 Recap
+- 4:09 Task 1: build and check
+- 6:43 Task 1 bug hunt: missing spaces
+- 7:58 Task 2: Simple Calculator
+- 10:11 Task 2: build
+- 11:35 Task 2: check
+- 13:40 Task 2 bug hunt: a missing int()
+- 14:50 Task 3: Invoice Generator
+- 16:46 Task 3: build
+- 18:06 Task 3: Rs. 8.0 or Rs. 8?
+- 20:56 Task 3: check
+- 22:32 Task 3 bug hunt: tax on the wrong amount
+- 24:00 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -2689,7 +2697,7 @@ Each [tag] is one narration beat in the video.
 
 [t3t] Three lines match the sheet. But the sheet says R s dot eight, and we printed eight point zero. And one hundred and eight point zero, where the sheet says one hundred and eight.
 
-[f1] So which is right? The maths is the same either way. The difference is the type. tax holds the float eight point zero, and str of a float always keeps the decimal point.
+[f1] So which is right? The maths is the same either way. The difference is the type. tax holds the float eight point zero, and str of eight point zero is the string eight point zero, decimal point and all.
 
 [f2] The sheet doesn't say how it wants the amounts shown. It only shows a sample. So let's look at the options you have, and what each one really prints. Option a: leave it as Python gives it. The tax line says R s dot eight point zero.
 
@@ -2705,11 +2713,11 @@ Each [tag] is one narration beat in the video.
 
 [f8] Now the options differ. Option a prints the real amounts: nine point six, and one hundred and twenty nine point six. Option b cuts off: nine, and one hundred and twenty nine. Option c rounds: ten, and one hundred and thirty.
 
-[f9] So with b or c, the invoice no longer shows what the customer really owes, one hundred and twenty nine point six. b shows sixty paisa less, and c shows forty paisa more. Neither option is free: each one changes the amounts on the invoice.
+[f9] So each option has a trade-off. Option a always shows the real amounts, but for the sheet's sample it prints eight point zero, where the sheet shows eight. Options b and c match the sample, but with a tax like nine point six, the invoice no longer shows what the customer really owes, one hundred and twenty nine point six. b shows sixty paisa less, and c shows forty paisa more.
 
 [f10] So which one does the sheet want? It doesn't say. And some lab sheets were written by a different instructor, so nobody can promise which reading was meant. Ask your TA or instructor in the lab which output they expect, and use that one.
 
-[f11] In this video, the program keeps Python's own output, option a, so you can see the real values. If you're told to use b or c, change only the last two print lines: put int, or round, around tax and total, inside str.
+[f11] For the rest of this video, the program keeps Python's own output, option a, just so you can see the real values. That isn't a ruling: use whichever one your TA asks for. If it's b or c, change only the last two print lines: put int, or round, around tax and total, inside str.
 
 [f12] Step six: check. Here's the finished program. Run it with eighty and twenty, and follow every line.
 
@@ -2764,21 +2772,21 @@ Each [tag] is one narration beat in the video.
 [rc7] Next: the guide for Section 2, Lab 9A.
 
 ### Video L1c: S2 Lab 9A guide (Age, Currency, Weekdays, Profit)
-Unit 1 · lab · video_id "L1c" · length 23:06
+Unit 1 · lab · video_id "L1c" · length 22:55
 Chapters (start time, title):
 - 0:00 Intro
 - 0:24 What's in this lab
-- 1:37 A2: Age is just a number
-- 4:50 A2: build
-- 6:16 A2: check
-- 8:17 A2 bug hunt: a missing str()
-- 9:22 A4: Currency converter
-- 12:02 A4 bug hunt: int() or float()?
-- 12:43 A5: Weekdays
-- 15:23 A5 bug hunt: day zero
-- 18:23 Profit margin analyzer
-- 20:55 Profit margin bug hunt
-- 22:11 Recap
+- 1:28 A2: Age is just a number
+- 4:40 A2: build
+- 6:07 A2: check
+- 8:08 A2 bug hunt: a missing str()
+- 9:16 A4: Currency converter
+- 11:57 A4 bug hunt: int() or float()?
+- 12:38 A5: Weekdays
+- 15:19 A5 bug hunt: day zero
+- 18:06 Profit margin analyzer
+- 20:39 Profit margin bug hunt
+- 21:55 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -2802,9 +2810,7 @@ Each [tag] is one narration beat in the video.
 
 [lab5] This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one.
 
-[lab6] One thing on this sheet is unclear: the file name. The sheet's heading says Lab 10, and its example file name starts with L ten. But this is the Lab 9A sheet.
-
-[lab7] So there are two options. L ten, dash, your roll number, as the sheet's example shows. Or L nine A, dash, your roll number, after the lab's name. Ask your TA or instructor which one to use. In this video, we call ours L nine A.
+[lab6] One note on the file name. The sheet's heading says Lab 10, and its example starts with L ten. But this is the Lab 9A sheet, so name your file L nine A, dash, your roll number.
 
 [a2a] Assignment two: age is just a number. Step one: understand. The program asks for the user's birth year, and any year in the future.
 
@@ -2826,7 +2832,7 @@ Each [tag] is one narration beat in the video.
 
 [a2h] Now is twenty twenty six. Twenty twenty six minus two thousand and three: twenty three years old.
 
-[a2i] In twenty eighty three, they'll be twenty eighty three minus two thousand and three: eighty. The sheet's example sentence just shows the wording. Its two ages don't come from the same birth year, so don't try to match those numbers.
+[a2i] In twenty eighty three, they'll be twenty eighty three minus two thousand and three: eighty. The sheet's example says seventy five. That sentence only shows the wording, so don't try to match its numbers.
 
 [a2j] And each stage starts at the birth year plus the stage's first age. Toddler: plus one, two thousand and four. Child: plus five, two thousand and eight. Teen: plus thirteen, twenty sixteen. Adult: plus twenty, twenty twenty three. Middle age: plus thirty five, twenty thirty eight. Senior: plus fifty, twenty fifty three.
 
@@ -2892,7 +2898,7 @@ Each [tag] is one narration beat in the video.
 
 [b2b] TypeError: can only concatenate str, not int, to str. In plain words: plus can join a string to a string, but here it was asked to join an int onto a string.
 
-[b2c] The line above shows where: line thirteen, and the marks underneath point at the plus, next to age now. Memory shows that age now holds twenty three, an int.
+[b2c] The two lines above it show where: line thirteen, and the code on that line. age now is joined between two strings, and memory shows that age now holds twenty three, an int.
 
 [b2d] The fix: str of age now. Run it again, and the first sentence prints.
 
@@ -2924,7 +2930,7 @@ Each [tag] is one narration beat in the video.
 
 [a4c4] Line thirty five prints it. It matches the hand working.
 
-[a4k] One detail about round, from video one point four. When an amount lands exactly on a half, round goes to the even neighbour. One hundred and fifty dollars is forty one thousand five hundred and seventy eight point five rupees, and round gives forty one thousand five hundred and seventy eight, not seventy nine. It only happens on an exact half. The sheet doesn't say which way a half should go, so if it matters, ask your TA.
+[a4k] One detail about round, from video one point four. When an amount lands exactly on a half, round goes to the even neighbour. One hundred and fifty dollars is forty one thousand five hundred and seventy eight point five rupees, and round gives forty one thousand five hundred and seventy eight, not seventy nine. It only happens on an exact half. The sheet doesn't say which way a half should go, so if it matters, ask your TA or instructor.
 
 [b4a] Bug hunt. Here, someone used int instead of float for the dollars. It works for twenty five. But a customer changes twelve dollars fifty.
 
@@ -2948,7 +2954,7 @@ Each [tag] is one narration beat in the video.
 
 [a5g] Steps two and three. Get today and the number of days, work out the new day, print it. Input, process, output. And going round the week is the Remainder tricks pattern. The card's weekday line is: today plus days, in brackets, mod seven.
 
-[a5h] Steps four and five: plan, and build. Two inputs, with int. Then the card's formula: later gets today plus days, in brackets, mod seven. And the print.
+[a5h] Steps four and five: plan, and build. Two inputs, with int. Then the card's formula, stored in later. And the print.
 
 [a5i] Run it with Monday, day one, and fifty four days.
 
@@ -2960,11 +2966,11 @@ Each [tag] is one narration beat in the video.
 
 [b5a] Bug hunt. Let's dry run the formula by hand, on paper. Today is two, days is fifty four.
 
-[b5b] Two plus fifty four is fifty six. Fifty six mod seven: fifty six is exactly eight weeks, so nothing is left over. Zero.
+[b5b] Two plus fifty four is fifty six. Fifty six mod seven: fifty six is exactly eight weeks, so nothing is left over. Zero. Sunday comes out as zero.
 
-[b5c] That's the problem. Mod seven always gives an answer from zero to six. It can never give seven. So Sunday, which should be seven, comes out as zero. The card's formula works for days numbered zero to six, as in video one point four. Our lab numbers them one to seven.
+[b5c] Mod seven always gives an answer from zero to six. It can never give seven.
 
-[b5o1] But is zero really wrong? Look at the sheet again. It says one means Monday, but it never says which number Sunday gets.
+[b5o1] So is zero wrong? Look at the sheet again. It says one means Monday, but it never says which number Sunday gets.
 
 [b5o2] Option A: Sunday is seven, so the days run from one to seven. Then zero is a bug, and the formula needs a fix. Option B: Sunday is zero, so the days run from zero to six. Then the card's formula already works, and this run prints zero t h day of the week.
 
@@ -2972,7 +2978,7 @@ Each [tag] is one narration beat in the video.
 
 [b5d] The fix has three small steps. First, take one off today. Monday becomes zero, Tuesday becomes one, and so on, up to Sunday, which becomes six. Now the days are numbered zero to six, just like in video one point four.
 
-[b5e] Second, add the days, and take mod seven, exactly as the card does. With days numbered zero to six, that works, and the answer is from zero to six.
+[b5e] Second, add the days, and take mod seven, exactly as the card does. The answer is from zero to six.
 
 [b5f] Third, add one back, to return to the lab's numbering. Zero becomes one, Monday, and six becomes seven, Sunday. So the answer is from one to seven again.
 

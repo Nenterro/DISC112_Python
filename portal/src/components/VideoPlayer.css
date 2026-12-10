@@ -234,3 +234,12 @@
   overflow: auto; user-select: text; -webkit-user-select: text;
   animation: pageFadeIn .25s ease both;
 }
+
+/* Outside full screen, a question opens over the whole page, so code has room. */
+.vp-overlay.vp-overlay--page {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
+  background: rgba(0, 0, 0, .62); backdrop-filter: blur(3px);
+}
+.vp-overlay--page .ci-card { width: min(780px, 100%); max-height: calc(100vh - 48px); font-size: 15px; padding: 22px; }
+.vp-overlay--page .ci-question { font-size: 19px; }
+.vp-overlay--page .ci-idle { font-size: 14px; }

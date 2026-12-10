@@ -66,3 +66,23 @@
   .lab-grid { grid-template-columns: 1fr; }
   .lab-side { position: static; }
 }
+
+/* Lab page: guide sections under the sheet */
+.lab-page .sheet { margin: 8px 0 22px; }
+.lab-guide { margin-bottom: 18px; }
+.lab-guide > .muted { margin: -4px 0 10px; font-size: 13.5px; }
+.lab-guide-row { padding: 12px 0; border-top: 1px solid var(--border-color); }
+.lab-guide-row h3 { display: flex; align-items: baseline; gap: 10px; font-size: 15.5px; margin: 0 0 8px; }
+.lab-marks { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+.lab-guide-row .lab-chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-guide-row .lab-ask { margin-top: 10px; }
+.lab-files-title { font-size: 18px; margin: 26px 0 10px; }
+.lab-page .unit-head .lab-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.lab-cards--big { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.lab-cards--big .lab-card { padding: 0; gap: 0; overflow: hidden; }
+.lab-card-main { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; color: var(--text-primary); }
+.lab-card-main strong { font-size: 16px; }
+.lab-card-go { display: inline-flex !important; align-items: center; gap: 4px; color: rgb(var(--c-labs)) !important; font-weight: 600; margin-top: 4px; }
+.lab-card-guide { display: flex; align-items: center; gap: 7px; padding: 10px 18px; border-top: 1px solid var(--border-color); font-size: 13px; color: var(--text-secondary); }
+.lab-card-guide:hover { color: var(--text-primary); background: rgba(255,255,255,.03); }
+.lab-card-guide svg:last-child { color: var(--accent-color); }

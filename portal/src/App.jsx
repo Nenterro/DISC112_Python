@@ -8,6 +8,8 @@ import Device from './pages/Device';
 import Start from './pages/Start';
 import Lab from './pages/Lab';
 import Sidebar from './components/Sidebar';
+import TutorDock from './components/TutorDock';
+import { TUTOR_ON } from './lib/tutor';
 import Icon from './components/Icon';
 import { allVideos, findUnit, findVideo, sectionOf, SECTIONS } from './lib/course';
 import { findLab } from './lib/labs';
@@ -15,6 +17,7 @@ import { getOnboarding, getProgress } from './lib/progress';
 import './App.css';
 
 const COLLAPSE_KEY = 'disc112.sidebarHidden';
+const DOCK_KEY = 'disc112.tutorDock';
 const isNarrow = () => window.matchMedia('(max-width: 1000px)').matches;
 
 // Breadcrumbs for the current page: [{ label, to? }]
@@ -49,6 +52,9 @@ export default function App() {
   const { pathname } = useLocation();
   const [hidden, setHidden] = useState(() => localStorage.getItem(COLLAPSE_KEY) === '1');
   const [drawer, setDrawer] = useState(false);
+  // The tutor dock starts open on wide screens, and remembers what the student chose.
+  const [dock, setDock] = useState(() => { const v = localStorage.getItem(DOCK_KEY); return !isNarrow() && (v ? v === '1' : true); });
+  useEffect(() => { localStorage.setItem(DOCK_KEY, dock ? '1' : '0'); }, [dock]);
   const navigate = useNavigate();
 
   // A first visit (nothing watched, Start here never opened) begins at Start here.
@@ -72,7 +78,7 @@ export default function App() {
   const crumbs = crumbsFor(pathname);
 
   return (
-    <div className={`layout ${hidden ? 'layout--hidden' : ''} ${drawer ? 'layout--drawer' : ''}`}>
+    <div className={`layout ${hidden ? 'layout--hidden' : ''} ${drawer ? 'layout--drawer' : ''} ${TUTOR_ON && dock ? 'layout--dock' : ''}`}>
       <div className="layout-side">
         <Sidebar onNavigate={() => setDrawer(false)} onCollapse={toggleSidebar} />
       </div>
@@ -106,6 +112,7 @@ export default function App() {
           </Routes>
         </main>
       </div>
+      <TutorDock open={dock} setOpen={setDock} />
     </div>
   );
 }

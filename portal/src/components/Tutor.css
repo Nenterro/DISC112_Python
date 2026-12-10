@@ -1,6 +1,11 @@
 /* The AI tutor panel (components/TutorSlot.jsx). */
 .tutor { display: flex; flex-direction: column; gap: 10px; }
-.tutor h2 { margin-bottom: 0; }
+.tutor h2 { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tutor-head-right { display: inline-flex; align-items: center; gap: 10px; }
+.tutor-close { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: none; border: 0; color: var(--text-muted); cursor: pointer; }
+.tutor-close:hover { color: var(--text-primary, #fafafa); background: rgba(255,255,255,.06); }
+.tutor-empty { margin: auto 0; text-align: center; color: var(--text-secondary); font-size: 14px; padding: 20px 10px; }
+.tutor-empty p { margin: 0 0 6px; }
 .tutor-title { display: inline-flex; align-items: center; gap: 8px; color: var(--text-primary, #fafafa) !important; font-size: 15px !important; font-weight: 600 !important; }
 .tutor-title svg { color: var(--accent-color); }
 .tutor-link { background: none; border: 0; color: var(--text-muted); font-size: 13px; cursor: pointer; padding: 0; }
@@ -15,7 +20,7 @@
 
 .tutor-log {
   display: flex; flex-direction: column; gap: 12px;
-  max-height: 520px; overflow-y: auto; padding: 4px 2px; scrollbar-width: thin;
+  flex: 1; min-height: 120px; overflow-y: auto; padding: 4px 2px; scrollbar-width: thin;
 }
 .tutor-msg { font-size: 14.5px; line-height: 1.6; color: #e4e4e7; }
 .tutor-msg--you {

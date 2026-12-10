@@ -71,3 +71,12 @@
 .ci-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; font-weight: 500; }
 .ci-toggle input { accent-color: var(--accent-color); width: 15px; height: 15px; }
 .ci-list-foot { margin-top: 10px; }
+
+/* IDLE windows inside a question (components/IdleWindow.jsx) */
+.ci-card { max-height: 100%; overflow-y: auto; }
+.ci-idle { font-size: clamp(12px, 1.5cqw, 14px); box-shadow: none; }
+.ci-out--idle { color: #0000ff; background: #fff; border-radius: 4px; padding: 2px 8px; font-family: Consolas, 'Courier New', ui-monospace, monospace; }
+.ci-runs { display: grid; gap: 10px; }
+.ci-runs--two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .ci-runs--two { grid-template-columns: 1fr; } }
+.ci-run-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 2px 0 4px; }

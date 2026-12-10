@@ -1,0 +1,58 @@
+[
+  {
+    "t": 212.6,
+    "chapter": "Mixing int and float",
+    "kind": "predict",
+    "question": "You run this program. What does the shell show after the RESTART line? Watch the type of each answer.",
+    "code": "print(12 / 4)\nprint(2 * 1.5)\nprint(7 + 3)",
+    "options": [
+      "3\n3\n10",
+      "3.0\n3.0\n10",
+      "3.0\n3\n10",
+      "3.0\n3.0\n10.0"
+    ],
+    "answer": 1,
+    "explain": "Division with a slash always gives a float, so 12 / 4 is 3.0. 2 * 1.5 has a float in it, so the answer is a float too: 3.0, even though it looks whole. 7 + 3 is an int plus an int, so it gives the int 10, with no decimal point."
+  },
+  {
+    "t": 331.5,
+    "chapter": "Calculating with boxes",
+    "kind": "code",
+    "question": "The price and quantity are already stored. Add two lines: store price times quantity in a box called total, then print total. Use the boxes in your formula, not the numbers, so it works for any price and quantity.",
+    "given": "price = 250\nquantity = 4",
+    "answer": "total = price * quantity\nprint(total)",
+    "check": ["total"],
+    "forbid": [
+      { "pattern": "\\b1000\\b", "message": "Work the total out from the price and quantity boxes, not by typing 1000." }
+    ],
+    "explain": "Right side first: Python looks in the price box (250) and the quantity box (4), multiplies them, and only then stores 1000 in the total box. Two ints multiplied give an int, so the shell shows 1000 with no decimal point. quantity * price works just as well."
+  },
+  {
+    "t": 428.6,
+    "chapter": "Order of operations",
+    "kind": "predict",
+    "question": "You run this program. What does the shell show after the RESTART line?",
+    "code": "print(20 - 10 / 2)",
+    "options": [
+      "5.0",
+      "15.0",
+      "15",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "Division comes before subtraction, so Python works out 10 / 2 first: 5.0, a float because division always gives a float. Then 20 - 5.0 is 15.0. Working strictly left to right would give 5.0, but that's not what Python does."
+  },
+  {
+    "t": 473.9,
+    "chapter": "Brackets",
+    "kind": "code",
+    "question": "A sale: each item costs price, we take discount off each item, and the customer buys quantity items. Add two lines: store the bill in a box called bill (price minus the discount, then times the quantity), then print bill.",
+    "given": "price = 200\ndiscount = 50\nquantity = 2",
+    "answer": "bill = (price - discount) * quantity\nprint(bill)",
+    "check": ["bill"],
+    "forbid": [
+      { "pattern": "\\b300\\b", "message": "Work the bill out from the boxes, not by typing 300." }
+    ],
+    "explain": "Without brackets, Python multiplies first: 50 * 2 is 100, and 200 - 100 gives 100, which is far too cheap. Brackets make Python work out price - discount first (150), then times 2: 300. All the values are ints, so the shell shows 300."
+  }
+]

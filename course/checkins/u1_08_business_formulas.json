@@ -1,0 +1,54 @@
+[
+  {
+    "t": 185.6,
+    "chapter": "Percentages",
+    "kind": "mcq",
+    "question": "The task says: tax is 5 percent of the price. Which line works it out?",
+    "options": [
+      "tax = price * 0.5",
+      "tax = price * 0.05",
+      "tax = price * 5",
+      "tax = price % 5"
+    ],
+    "answer": 1,
+    "explain": "Percent means out of a hundred, so 5 percent is 5 / 100, which is 0.05. 0.5 would be fifty percent. And % in Python is mod, the remainder, which has nothing to do with percentages. price * 5 / 100 would also be correct."
+  },
+  {
+    "t": 482.6,
+    "chapter": "Discounts",
+    "kind": "code",
+    "question": "A jacket costs price, and there is discount_rate off (0.25 means 25 percent). Add two lines: store the sale price (the price after the discount is taken off) in a box called sale_price, then print sale_price.",
+    "given": "price = 800\ndiscount_rate = 0.25",
+    "answer": "sale_price = price * (1 - discount_rate)\nprint(sale_price)",
+    "check": ["sale_price"],
+    "forbid": [
+      { "pattern": "\\b600\\b", "message": "Work the sale price out with a formula, not by typing 600." }
+    ],
+    "explain": "By hand: 25 percent of 800 is 200, and 800 - 200 is 600. In code, price * (1 - discount_rate) pays the 75 percent that's left, and price - price * discount_rate takes the discount off: both give 600.0. It's a float because 0.25 is a float. Without the brackets, price * 1 - discount_rate would only take off 0.25 of a rupee."
+  },
+  {
+    "t": 594.5,
+    "chapter": "Profit and profit margin",
+    "kind": "code",
+    "question": "Add lines that store the profit (selling price minus cost price) in profit, and the profit margin (the profit as a percentage of the selling price) in margin. Then print margin.",
+    "given": "selling = 2000\ncost = 1500",
+    "answer": "profit = selling - cost\nmargin = profit / selling * 100\nprint(margin)",
+    "check": ["profit", "margin"],
+    "explain": "By hand: the profit is 2000 - 1500 = 500, and 500 out of 2000 is 0.25, which is 25 percent. 'As a percentage of the selling price' means divide by selling, then multiply by 100. The division makes it a float, so the shell shows 25.0. Dividing by cost would give 33.33..., which is not what the task asks."
+  },
+  {
+    "t": 674.5,
+    "chapter": "Currency conversion",
+    "kind": "predict",
+    "question": "The task asks for the nearest rupee. What does this program show after the RESTART line?",
+    "code": "rate = 279.6\ndollars = 20\nrupees = round(dollars * rate)\nprint('Rs. ' + str(rupees))",
+    "options": [
+      "Rs. 5592.0",
+      "Rs. 5592",
+      "Rs.5592",
+      "Rs. 5590"
+    ],
+    "answer": 1,
+    "explain": "20 * 279.6 is 5592.0, a float. round with one number in its brackets gives the nearest whole number as an int: 5592, with no .0. The space after Rs. is inside the quotes, so it appears in the output."
+  }
+]

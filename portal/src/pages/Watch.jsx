@@ -4,6 +4,7 @@ import VideoPlayer from '../components/VideoPlayer';
 import VideoRow from '../components/VideoRow';
 import CheckinCard from '../components/CheckinCard';
 import TutorSlot from '../components/TutorSlot';
+import NextStepChoice, { conceptsDone } from '../components/NextStepChoice';
 import Icon from '../components/Icon';
 import Md from '../lib/Md';
 import { allVideos, captionsSrc, findUnit, findVideo, KIND_LABEL, sectionOf, SECTIONS, videoSrc } from '../lib/course';
@@ -28,7 +29,8 @@ export default function Watch() {
   const video = findVideo(slug);
   const player = useRef(null);
   const [chapter, setChapter] = useState(0);
-  const progress = useProgress()[slug];
+  const allProgress = useProgress();
+  const progress = allProgress[slug];
   const prefs = usePrefs();
   const results = useCheckins()[slug] || {};
   // The open check-in card: { index, resume } (resume: play again when it closes).
@@ -215,6 +217,9 @@ export default function Watch() {
             </section>
           )}
 
+          {SECTIONS[0].kinds.includes(video.kind) && conceptsDone(video.unit, allProgress) && (
+            <section className="card"><NextStepChoice unit={video.unit} compact title={`Unit ${video.unit} concepts done: next`} /></section>
+          )}
           <section className="card">
             <h2>Up next</h2>
             {upNext.length ? upNext.map((v) => <VideoRow key={v.id} video={v} compact />) : <p className="muted">You're at the newest video.</p>}

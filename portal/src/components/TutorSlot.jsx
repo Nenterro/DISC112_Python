@@ -1,9 +1,11 @@
-// The AI tutor panel (Phase B, see DESIGN.md). Pages place it and pass what it may know:
+// The AI tutor (Phase B, see DESIGN.md). It lives in a dock on the right of every page
+// (components/TutorDock.jsx). Pages tell it what they show by placing a slot, which
+// draws nothing itself:
 //   <TutorSlot surface="watch"  context={{ video, time, pause, play, seek }} />
 //   <TutorSlot surface="folder" context={{ folderName, folder, snapFiles, files, file }} />
 //   <TutorSlot surface="lab"    context={{ lab, task, folderName, folder, snapFiles, files, file }} />
-// With VITE_TUTOR_URL unset it renders nothing. When the service is off or over a cap it
-// shows "The tutor is resting" and the rest of the page works as normal.
+// With VITE_TUTOR_URL unset the dock is not shown. When the service is off or over a cap
+// it shows "The tutor is resting" and the rest of the page works as normal.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Icon from './Icon';
@@ -11,20 +13,26 @@ import CreateFile from './CreateFile';
 import Markdown from '../lib/markdown';
 import { clock } from '../lib/format';
 import {
-  TUTOR_ON, appendMessages, blocksOf, chapterAt, clearConversation, pendingCalls,
+  appendMessages, blocksOf, chapterAt, clearConversation, pendingCalls,
   questionOf, resultsById, sendTurn, studentContext, tutorStatus, useConversation, videoById,
 } from '../lib/tutor';
+import { latestTutorContext, useRegisterTutorPage } from '../lib/tutorPage';
 import './Tutor.css';
 
 const RESTING = 'The tutor is resting; try again later.';
 const baseName = (p) => String(p || '').split(/[\\/]/).pop();
 
-export default function TutorSlot(props) {
-  if (!TUTOR_ON) return null;
-  return <TutorPanel {...props} />;
+export default function TutorSlot({ surface, context = {} }) {
+  useRegisterTutorPage(surface, context);
+  return null;
 }
 
-function TutorPanel({ surface, context = {} }) {
+// Ask the dock a question from anywhere on the site (e.g. "Explain my answer" on a check-in).
+export function askTutor(text, extra = {}) {
+  window.dispatchEvent(new CustomEvent('disc112:ask-tutor', { detail: { text, extra } }));
+}
+
+export function TutorPanel({ surface, context = {}, onClose }) {
   const navigate = useNavigate();
   const { messages = [] } = useConversation();
   const [status, setStatus] = useState(null);
@@ -39,7 +47,7 @@ function TutorPanel({ surface, context = {} }) {
   const inputRef = useRef(null);
   const logRef = useRef(null);
   const ctxRef = useRef(context);
-  ctxRef.current = context;
+  ctxRef.current = latestTutorContext() || context; // newest player closures
 
   useEffect(() => { let on = true; tutorStatus().then((s) => on && setStatus(s)); return () => { on = false; }; }, []);
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -123,15 +131,25 @@ function TutorPanel({ surface, context = {} }) {
   const ask = (text, extra = {}) => {
     const q = text.trim();
     if (!q || busy) return;
-    const ctx = { ...context, ...(moment ? { momentTime: moment.time } : {}) };
+    const ctx = { ...ctxRef.current, ...(moment ? { momentTime: moment.time } : {}) };
     setDraft('');
     setMoment(null);
     run({ kind: 'ask', text: q, context: studentContext(surface, ctx), ...extra });
   };
+  // "Explain this" buttons elsewhere on the page send their question here.
+  const askRef = useRef(null);
+  askRef.current = ask;
+  useEffect(() => {
+    const on = (e) => askRef.current?.(e.detail.text, e.detail.extra || {});
+    window.addEventListener('disc112:ask-tutor', on);
+    return () => window.removeEventListener('disc112:ask-tutor', on);
+  }, []);
+
   const askMoment = () => {
-    context.pause?.();
-    const time = context.time?.();
-    setMoment({ time, chapter: chapterAt(context.video, time)?.title });
+    const c = latestTutorContext() || context;
+    c.pause?.();
+    const time = c.time?.();
+    setMoment({ time, chapter: chapterAt(c.video, time)?.title });
     setTimeout(() => inputRef.current?.focus(), 0);
   };
   const file = context.file;
@@ -150,8 +168,8 @@ function TutorPanel({ surface, context = {} }) {
   if (!status) return null;
   if (!status.available && !messages.length) {
     return (
-      <section className="card tutor tutor--resting" aria-live="polite">
-        <h2><span className="tutor-title"><Icon name="puzzle" size={16} /> Tutor</span></h2>
+      <section className="tutor tutor--resting" aria-live="polite">
+        <h2><span className="tutor-title"><Icon name="puzzle" size={16} /> Tutor</span>{onClose && <CloseBtn onClose={onClose} />}</h2>
         <p className="muted">{RESTING} Everything else on this page works as normal.</p>
       </section>
     );
@@ -162,16 +180,18 @@ function TutorPanel({ surface, context = {} }) {
   const folderOn = Array.isArray(context.files);
   const seesWhat = surface === 'watch'
     ? <>this video ({video?.id}) and where you are in it, and your progress (videos watched, check-in scores).</>
-    : <>this page{context.lab ? ` (${context.lab.title})` : ''}, the file you have open, and your progress.{' '}
+    : <>which page you're on{context.lab ? ` (${context.lab.title})` : ''}, the file you have open, and your progress.{' '}
       {folderOn
         ? <strong className="tutor-folder-note">It can read any file in your connected folder{context.folderName ? ` (${context.folderName})` : ''}.</strong>
         : 'Connect your lab folder and it can read your files too.'}</>;
-
   return (
-    <section className="card tutor" aria-label="Tutor">
+    <section className="tutor" aria-label="Tutor">
       <h2>
         <span className="tutor-title"><Icon name="puzzle" size={16} /> Ask the tutor</span>
-        {messages.length > 0 && <button className="tutor-link" onClick={startOver}>New conversation</button>}
+        <span className="tutor-head-right">
+          {messages.length > 0 && <button className="tutor-link" onClick={startOver}>New conversation</button>}
+          {onClose && <CloseBtn onClose={onClose} />}
+        </span>
       </h2>
       <p className="tutor-sees"><Icon name="lock" size={13} /> <span><strong>The tutor can see</strong> {seesWhat}</span></p>
 
@@ -184,13 +204,19 @@ function TutorPanel({ surface, context = {} }) {
         )}
       </div>
 
-      {(messages.length > 0 || live || notice) && (
-        <div className="tutor-log" ref={logRef} aria-live="polite">
+      <div className="tutor-log" ref={logRef} aria-live="polite">
+          {!(messages.length > 0 || live || notice) && (
+            <div className="tutor-empty">
+              <p>Ask anything about Python, a video, a lab task or your own code.</p>
+              <p className="tutor-small">It gives hints first, and writes code only if you ask for it and say yes.</p>
+            </div>
+          )}
           {messages.map((m, i) => (m.role === 'user'
             ? <UserTurn key={i} message={m} />
             : <AssistantTurn key={i} message={m} results={results} onPreview={setPreview}
                 onSeek={(v, t) => {
-                  if (surface === 'watch' && video?.id === v.id && context.seek) { context.seek(t); context.play?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                  const c = latestTutorContext() || context;
+                  if (surface === 'watch' && video?.id === v.id && c.seek) { c.seek(t); c.play?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
                   else navigate(`/watch/${v.slug}?t=${Math.floor(t)}`);
                 }} />))}
           {live && (
@@ -200,8 +226,7 @@ function TutorPanel({ surface, context = {} }) {
             </div>
           )}
           {notice && <p className={`tutor-notice tutor-notice--${notice.kind}`}>{notice.text}</p>}
-        </div>
-      )}
+      </div>
 
       {status.available || messages.length ? (
         <form className="tutor-form" onSubmit={(e) => { e.preventDefault(); ask(draft); }}>
@@ -239,6 +264,10 @@ function TutorPanel({ surface, context = {} }) {
       )}
     </section>
   );
+}
+
+function CloseBtn({ onClose }) {
+  return <button className="tutor-close" onClick={onClose} aria-label="Hide the tutor" title="Hide the tutor"><Icon name="x" size={15} /></button>;
 }
 
 function UserTurn({ message }) {

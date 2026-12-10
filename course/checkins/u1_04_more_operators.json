@@ -1,0 +1,59 @@
+[
+  {
+    "t": 179.5,
+    "chapter": "A dry run with // and %",
+    "kind": "code",
+    "question": "We have 50 sweets and each box holds 6. Add lines that store the number of full boxes in a box called boxes and the sweets left over in a box called left_over (use // and %). Then print boxes, and then print left_over, each on its own line.",
+    "given": "sweets = 50\nper_box = 6",
+    "answer": "boxes = sweets // per_box\nleft_over = sweets % per_box\nprint(boxes)\nprint(left_over)",
+    "check": ["boxes", "left_over"],
+    "require": [
+      { "pattern": "//", "message": "Use floor division, //, to count the full boxes." },
+      { "pattern": "%", "message": "Use mod, %, for what's left over." }
+    ],
+    "explain": "Six fits into fifty 8 whole times (8 * 6 is 48), so sweets // per_box is 8. Those 8 boxes use 48 sweets, so 2 are left over: sweets % per_box is 2. Check: 8 * 6 + 2 is 50, what we started with. Both answers are ints, so there's no .0."
+  },
+  {
+    "t": 295.5,
+    "chapter": "% and the week: what day will it be?",
+    "kind": "predict",
+    "question": "Days are numbered from Monday = 0 to Sunday = 6. Today is Saturday, day 5. What does this program show after the RESTART line?",
+    "code": "today = 5\ndays = 10\nprint((today + days) % 7)",
+    "options": [
+      "15",
+      "8",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explain": "The brackets go first: 5 + 10 is 15. Then 15 % 7 takes away the two full weeks (14 days) and keeps what's left over: 1. Day 1 is Tuesday. Without the brackets, Python would work out 10 % 7 first (3) and add 5, giving 8, which isn't a day at all."
+  },
+  {
+    "t": 423.9,
+    "chapter": "Powers: **",
+    "kind": "predict",
+    "question": "You run this program. What does the shell show after the RESTART line?",
+    "code": "print(10 - 2 ** 3)",
+    "options": [
+      "512",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": 1,
+    "explain": "Powers come before plus and minus (the O in BODMAS). So Python works out 2 ** 3 first: 2 * 2 * 2 is 8. Then 10 - 8 is 2. You would only get 512 with brackets: (10 - 2) ** 3."
+  },
+  {
+    "t": 600.3,
+    "chapter": "Rounding: round()",
+    "kind": "code",
+    "question": "Add two lines: store rupees rounded to 2 decimal places in a box called rounded, then print rounded.",
+    "given": "rupees = 1234.5678",
+    "answer": "rounded = round(rupees, 2)\nprint(rounded)",
+    "check": ["rounded"],
+    "require": [
+      { "pattern": "round\\(", "message": "Use round() to do the rounding." }
+    ],
+    "explain": "round(rupees, 2) keeps 2 decimal places: the third decimal is 7, so 1234.5678 rounds up to 1234.57. round gives back a new value and doesn't change the rupees box, so you store the answer in rounded to keep it. The shell shows 1234.57."
+  }
+]

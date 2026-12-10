@@ -1,0 +1,62 @@
+[
+  {
+    "t": 89.5,
+    "chapter": "A wrong answer, no error",
+    "kind": "mcq",
+    "question": "A program runs to the end with no red text, but the total it prints is wrong. What kind of bug is this?",
+    "options": [
+      "A SyntaxError: Python couldn't read the file.",
+      "A logic error: every line is valid Python, but the code doesn't do what the task meant.",
+      "A NameError: a variable is spelled wrong.",
+      "No bug: if there's no error message, the answer must be right."
+    ],
+    "answer": 1,
+    "explain": "A SyntaxError or a NameError would stop the program with an error message. Here Python ran every line and did exactly what the code says; the code just says the wrong thing. That's a logic error, and Python can't find it for you, so you need a method."
+  },
+  {
+    "t": 205.8,
+    "chapter": "Step 2: debug prints",
+    "kind": "code",
+    "question": "Add a debug print after the tax line, in the video's style: the text DEBUG tax: (a colon, then one space) joined to the value in tax with str().",
+    "given": "price = 400\ntax = price * 0.15",
+    "answer": "print('DEBUG tax: ' + str(tax))",
+    "require": [
+      { "pattern": "DEBUG", "message": "Start the text with the word DEBUG, in capitals." }
+    ],
+    "forbid": [
+      { "pattern": "\\b60\\b", "message": "Show the value in the tax box, instead of typing it." },
+      { "pattern": "\\bf['\"]", "message": "Build the line with + and str(), the class way, not an f-string." },
+      { "pattern": "print\\(\\s*'[^']*'\\s*,", "message": "Join with + and str(), not a comma inside print." }
+    ],
+    "explain": "The DEBUG word makes the line stand out and easy to find later, the name tells you which box you're looking at, and str(tax) joins its value on the class way. It shows DEBUG tax: 60.0. It's only there for you, so delete it before you submit."
+  },
+  {
+    "t": 268.6,
+    "chapter": "Step 3: find the first mismatch",
+    "kind": "mcq",
+    "question": "Cost 250 and profit 50. By hand: price 300, tax 45.0, bill 345.0. The run shows DEBUG price: 300, then DEBUG tax: 37.5, then DEBUG bill: 337.5. Which line has the bug?",
+    "code": "cost = 250\nprofit = 50\nprice = cost + profit\nprint('DEBUG price: ' + str(price))\ntax = cost * 0.15\nprint('DEBUG tax: ' + str(tax))\nbill = price + tax\nprint('DEBUG bill: ' + str(bill))",
+    "options": [
+      "Line 3, where price is worked out",
+      "Line 5, where tax is worked out",
+      "Line 7, where bill is worked out",
+      "Line 8, the last print"
+    ],
+    "answer": 1,
+    "explain": "Compare from the top: price 300 matches. Tax 37.5 is the first value that doesn't match 45.0, so the bug is on line 5, which worked it out: it uses cost instead of price. The bill is wrong too, but only because it's worked out from the wrong tax, so fixing line 5 fixes it."
+  },
+  {
+    "t": 386.5,
+    "chapter": "The method",
+    "kind": "mcq",
+    "question": "Your program now gives the right answer. Why must you delete the debug prints before you submit?",
+    "options": [
+      "Debug prints slow the program down.",
+      "Python gives an error if a print starts with DEBUG.",
+      "The lab's checker compares your output exactly, so a leftover DEBUG line costs marks.",
+      "You don't need to; the checker ignores DEBUG lines."
+    ],
+    "answer": 2,
+    "explain": "Debug prints are ordinary print lines, so they show up in the output like any other line. They were only there for you to see inside the boxes. The checker compares your output character for character, so extra DEBUG lines make it a mismatch."
+  }
+]

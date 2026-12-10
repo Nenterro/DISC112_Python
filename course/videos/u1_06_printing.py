@@ -2,7 +2,7 @@
 
 str() to join a number onto text; building a full message piece by piece; spaces live inside the quotes;
 str() of a float keeps the .0; matching the lab's output character for character; the class rule
-(+ and str(), not f-strings or commas). Bug hunts: a missing space, a missing str().
+(+ and str(), not commas or other styles). Bug hunts: a missing space, a missing str().
 
 Render:  ..\\.venv\\Scripts\\manim -qh u1_06_printing.py PrintingClassWay
 """
@@ -88,11 +88,10 @@ N = dict(
     # ---- the class rule
     c1="One more rule, and this one is about marks. Your lab sheets say: write your output the way it was taught in class. "
        "If you use other ways of printing, you get only one third of the marks.",
-    c2="You'll see two other ways all over the internet, and A I tools love them. "
-       "Here they are, just so you recognise them.",
-    c3="The first is called an f string. It has the letter f before the quote, and curly brackets around the variable.",
-    c4="The second gives print two things, separated by a comma. print puts a space between them by itself.",
-    c5="Both work in Python, and both print exactly the same line. They're not wrong. They're just not the class style.",
+    c2="You'll see another way all over the internet, and A I tools love it. "
+       "Here it is, just so you recognise it.",
+    c4="It gives print two things, separated by a comma. print puts a space between them by itself.",
+    c5="It works in Python, and prints exactly the same line. It isn't wrong. It's just not the class style.",
     c6="So in this course, always use plus and s t r. That's the version that gets full marks.",
     # ---- print's hints: sep and end
     ph1="print has a calltip too, like the ones you met in video one point four. Type print, and an open bracket.",
@@ -110,7 +109,7 @@ N = dict(
     ph10="And print with nothing in the brackets has no values, so it writes just its end, a new line. "
          "That gives you an empty line.",
     ph11="Lab checks compare your output exactly, so every line ending counts, just like every space. "
-         "end is allowed in your labs. Commas, sep and f strings still lose marks.",
+         "end is allowed in your labs. Commas and sep still lose marks.",
     # ---- bug hunt
     bh1="Bug hunt. This program should match the sample output on the right. Let's run it.",
     bh2="No error message. But compare the second line with the sample, character by character. "
@@ -145,7 +144,7 @@ N = dict(
         "wrap numbers in s t r, and join it all with plus.",
     rc3="s t r of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.",
     rc4="Match the lab's sample output character for character. And use plus with s t r: "
-        "f strings and commas only get one third of the marks.",
+        "commas, or any other way of building the line, only get one third of the marks.",
     rc4b="end equals empty quotes keeps the next print on the same line, and it's allowed. "
          "print with empty brackets gives an empty line.",
     rc5="So far, every value has been written in the code. In the next video, your program will ask the user, with input.",
@@ -155,11 +154,10 @@ CAP = dict(
     w6="print shows the joined string: Total: Rs. 150.",
     f4="Line three. str writes a float the same way the shell shows it, so the .0 stays: Each pays Rs. 150.0.",
     p10="Line eight: Share: Rs. 60.0. str keeps the .0.",
-    c2="You'll see two other ways all over the internet, and AI tools love them. "
-       "Here they are, just so you recognise them.",
-    c3="The first is called an f-string. It has the letter f before the quote, and curly brackets around the variable.",
+    c2="You'll see another way all over the internet, and AI tools love it. "
+       "Here it is, just so you recognise it.",
     rc4="Match the lab's sample output character for character. And use + with str(): "
-        "f-strings and commas only get one third of the marks.",
+        "commas, or any other way of building the line, only get one third of the marks.",
     rc4b="end='' keeps the next print on the same line, and it's allowed. "
          "print() with empty brackets gives an empty line.",
     ph1="print has a calltip too, like the ones you met in video 1.4. Type print, and an open bracket.",
@@ -173,7 +171,7 @@ CAP = dict(
     ph10="And print() with nothing in the brackets has no values, so it writes just its end, a new line. "
          "That gives you an empty line.",
     ph11="Lab checks compare your output exactly, so every line ending counts, just like every space. "
-         "end is allowed in your labs. Commas, sep and f-strings still lose marks.",
+         "end is allowed in your labs. Commas and sep still lose marks.",
 )
 
 BILL = """price = 50
@@ -470,16 +468,12 @@ class PrintingClassWay(CourseScene):
         with self.voice(N["c2"]):
             self.play(FadeIn(sh))
             sh.ask(self, "total = 150")
-        with self.voice(N["c3"]):
-            sh.ask(self, "print(f'Total: Rs. {total}')", "Total: Rs. 150")
         with self.voice(N["c4"]):
             sh.ask(self, "print('Total: Rs.', total)", "Total: Rs. 150")
         with self.voice(N["c5"]):
-            self.play(Circumscribe(sh.content[-4], color=ACCENT, buff=0.06),     # pieces: >>>, code, output
-                      Circumscribe(sh.content[-1], color=ACCENT, buff=0.06), run_time=1.5)
+            self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.06), run_time=1.5)   # its output line
         self.play(FadeOut(VGroup(sh, sh.content)))
         rows = VGroup(
-            VGroup(code_chip("print(f'Total: Rs. {total}')", 30), caption("works, but 1/3 marks", 28, RED)),
             VGroup(code_chip("print('Total: Rs.', total)", 30), caption("works, but 1/3 marks", 28, RED)),
             VGroup(code_chip("print('Total: Rs. ' + str(total))", 30), caption("class style: full marks", 28, TYPE_COL["str"])),
         )
@@ -487,10 +481,10 @@ class PrintingClassWay(CourseScene):
             r.arrange(RIGHT, buff=0.5)
         rows.arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to(ORIGIN)
         with self.voice(N["c6"]):
-            self.play(FadeIn(rows[0]), FadeIn(rows[1]))
-            self.play(rows[0].animate.set_opacity(0.45), rows[1].animate.set_opacity(0.45))
-            self.play(FadeIn(rows[2], shift=UP * 0.2))
-            self.play(Circumscribe(rows[2], color=TYPE_COL["str"], buff=0.1))
+            self.play(FadeIn(rows[0]))
+            self.play(rows[0].animate.set_opacity(0.45))
+            self.play(FadeIn(rows[1], shift=UP * 0.2))
+            self.play(Circumscribe(rows[1], color=TYPE_COL["str"], buff=0.1))
         self.clear(rows)
 
     # ------------------------------------------------------------------ print's calltip: sep and end
@@ -569,7 +563,7 @@ class PrintingClassWay(CourseScene):
             rows = VGroup(
                 VGroup(code_chip("end=''", 24), caption("allowed: keeps the next print on the same line", 24, TYPE_COL["str"])),
                 VGroup(code_chip("print()", 24), caption("an empty line", 24, INK)),
-                VGroup(caption("commas, sep, f-strings:", 24, INK), caption("1/3 marks", 24, RED)),
+                VGroup(caption("commas, sep:", 24, INK), caption("1/3 marks", 24, RED)),
             )
             for row in rows:
                 row.arrange(RIGHT, buff=0.25)
@@ -680,7 +674,7 @@ class PrintingClassWay(CourseScene):
                    caption("a float keeps its .0", 28)),
             VGroup(caption("Match the sample output character for character", 28)),
             VGroup(code_chip("print('Total: Rs. ' + str(total))", 26), caption("class style", 28, TYPE_COL["str"]),
-                   caption("(f-strings, commas: 1/3)", 26, MUTED)),
+                   caption("(commas, other styles: 1/3)", 26, MUTED)),
             VGroup(code_chip("end=''", 26), caption("same line (allowed)", 28), code_chip("print()", 26),
                    caption("an empty line", 28)),
         ]

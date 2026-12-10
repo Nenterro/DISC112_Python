@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { clock } from '../lib/format';
 import { parseVtt } from '../lib/vtt';
@@ -465,7 +466,10 @@ const VideoPlayer = forwardRef(function VideoPlayer(
         )}
       </div>
       {title && fullscreen && <div className="vp-fs-title">{title}</div>}
-      {overlay && <div className="vp-overlay" onPointerDown={(e) => e.stopPropagation()}>{overlay}</div>}
+      {overlay && (fullscreen
+        ? <div className="vp-overlay" onPointerDown={(e) => e.stopPropagation()}>{overlay}</div>
+        // Outside full screen the question opens over the whole page, so code has room.
+        : createPortal(<div className="vp-overlay vp-overlay--page">{overlay}</div>, document.body))}
     </div>
   );
 });

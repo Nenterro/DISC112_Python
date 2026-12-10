@@ -1,0 +1,32 @@
+[
+  {
+    "t": 184.6,
+    "chapter": "Building a full message",
+    "kind": "code",
+    "question": "The item and its price are already stored. Add one print line that shows exactly: Notebook costs Rs. 85 (build it from the two boxes, with + and str()).",
+    "given": "item = 'Notebook'\nprice = 85",
+    "answer": "print(item + ' costs Rs. ' + str(price))",
+    "require": [{ "pattern": "str\\(\\s*price\\s*\\)", "message": "Use the price box with str(), so the line still works when the price changes." }],
+    "explain": "price holds the int 85, so str(price) makes the text copy '85' for joining. Each text piece carries its own spaces: ' costs Rs. ' has a space at both ends. Joining an int straight onto text with + would stop with a TypeError."
+  },
+  {
+    "t": 239.4,
+    "chapter": "str() of a float keeps the .0",
+    "kind": "predict",
+    "question": "You run this program. What does the shell show after the RESTART line?",
+    "code": "bill = 900\nfriends = 4\nshare = bill / friends\nprint('Each pays Rs. ' + str(share))",
+    "options": ["Each pays Rs. 225", "Each pays Rs. 225.0", "Each pays Rs.225.0", "Each pays Rs. 225.00"],
+    "answer": 1,
+    "explain": "Divide always gives a float, so share holds 225.0. str writes a float the same way the shell shows it, so the .0 stays. The space after Rs. comes from the text piece 'Each pays Rs. '."
+  },
+  {
+    "t": 319.6,
+    "chapter": "Matching the lab's output exactly",
+    "kind": "code",
+    "question": "a and b are already stored. Add one print line that shows exactly: The sum of 9 and 4 is 13 (use the boxes and + with str(), and work out the sum inside the line).",
+    "given": "a = 9\nb = 4",
+    "answer": "print('The sum of ' + str(a) + ' and ' + str(b) + ' is ' + str(a + b))",
+    "require": [{ "pattern": "str\\(\\s*a\\s*\\)", "message": "Use the a and b boxes with str(), instead of typing 9 and 4 into the text." }],
+    "explain": "Each text piece carries its own spaces: 'The sum of ' ends with one, ' and ' and ' is ' have one at each end. str(a + b) works out 13 first, then makes it text. A checker compares every character, so one missing space would fail."
+  }
+]

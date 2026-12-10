@@ -6,6 +6,7 @@ import { START_STEPS } from '../lib/onboarding';
 import '../pages/Start.css';
 import { minutes } from '../lib/format';
 import Icon from '../components/Icon';
+import NextStepChoice from '../components/NextStepChoice';
 
 export default function Home() {
   const progress = useProgress();
@@ -42,18 +43,6 @@ export default function Home() {
             </span>
           </Link>
         )}
-        {step?.lab && (
-          <Link to={`/lab/${step.lab.key}`} className="continue continue--lab glass-panel">
-            <span className="continue-play"><Icon name="flask" size={22} /></span>
-            <span>
-              <span className="eyebrow">Your next step: try the lab</span>
-              <span className="continue-title">{step.lab.title}: {step.lab.subtitle}</span>
-              <span className="continue-meta">
-                You've watched the Unit {step.lab.unit} concept videos. Try the tasks yourself, then watch the {step.lab.guide} guide if you get stuck.
-              </span>
-            </span>
-          </Link>
-        )}
         {step === null && ready.length > 0 && (
           <div className="continue glass-panel">
             <span className="continue-play"><Icon name="check" size={22} /></span>
@@ -65,6 +54,8 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      {step?.choice && <NextStepChoice unit={step.choice} />}
 
       {setupDone < START_STEPS.length && !onboarding.skipped && (
         <Link to="/start" className="start-banner glass-panel">
@@ -115,9 +106,9 @@ export default function Home() {
 }
 
 // The one next step, in course order: within each unit, the next concept video not
-// yet watched; once they're all watched, the unit's lab (until its guide is watched);
-// then the next unit. Practice is optional, so it is never the "next step".
-// Returns { video, started? } | { lab } | null when everything ready is done.
+// yet watched; once they're all watched, a choice between the unit's practice and its
+// labs (until every lab guide is watched); then the next unit.
+// Returns { video, started? } | { choice: unitNumber } | null when everything ready is done.
 function nextStep(progress) {
   for (const u of units) {
     const concepts = u.videos.filter((v) => v.available && SECTIONS[0].kinds.includes(v.kind)).map((v) => ({ ...v, unit: u.number }));
@@ -126,12 +117,9 @@ function nextStep(progress) {
       const p = progress[video.slug];
       return { video, started: p?.position > 5 && p.duration ? p : null };
     }
-    for (const lab of labsForUnit(u.number)) {
-      const g = guideOf(lab);
-      if (!g?.available || !progress[g.slug]?.watched) return { lab };
-    }
-    const rest = u.videos.find((v) => v.available && v.kind === 'lab' && !progress[v.slug]?.watched);
-    if (rest) return { video: { ...rest, unit: u.number } };
+    const labsOpen = labsForUnit(u.number).some((lab) => { const g = guideOf(lab); return !g?.available || !progress[g.slug]?.watched; });
+    const guidesOpen = u.videos.some((v) => v.available && v.kind === 'lab' && !progress[v.slug]?.watched);
+    if (labsOpen || guidesOpen) return { choice: u.number };
   }
   return null;
 }

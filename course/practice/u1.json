@@ -1,0 +1,842 @@
+{
+  "unit": 1,
+  "status": "draft",
+  "intro": "Optional practice for Unit 1. Nothing new: every problem uses only what the concept videos teach. Write each program in the IDLE window under it and press Run and check, or write it in IDLE on your computer. The sample runs show exactly what your program should show; capitals, spaces and full stops all count, as in the labs.",
+  "tiers": [
+    {
+      "key": "warmup",
+      "title": "Warm-up",
+      "blurb": "One idea at a time. After videos 1.1 to 1.5.",
+      "problems": [
+        {
+          "id": "W1",
+          "title": "The shop sign",
+          "after": "1.1",
+          "statement": [
+            "Write a program that shows these two lines, exactly as they are written here:"
+          ],
+          "showOutput": true,
+          "answer": "print('Welcome to the Corner Store')\nprint('Open from 9 to 5')",
+          "samples": [
+            {
+              "inputs": [],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Welcome to the Corner Store\nOpen from 9 to 5\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W2",
+          "title": "A bigger order",
+          "after": "1.3",
+          "statement": [
+            "A customer buys 4 notebooks at Rs. 120 each.",
+            "Make a variable `price` that holds 120 and a variable `quantity` that holds 4. Then make a variable `total` that works out the cost from those two variables, and print `total`."
+          ],
+          "check": [
+            "total"
+          ],
+          "answer": "price = 120\nquantity = 4\ntotal = price * quantity\nprint(total)",
+          "samples": [
+            {
+              "inputs": [],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "480\n"
+                }
+              ]
+            }
+          ],
+          "require": [
+            {
+              "pattern": "total\\s*=.*(price.*quantity|quantity.*price)",
+              "message": "Work total out from price and quantity, instead of typing the answer in."
+            }
+          ]
+        },
+        {
+          "id": "W3",
+          "title": "Splitting the bill",
+          "after": "1.3",
+          "statement": [
+            "Four friends share a bill of Rs. 2450 equally.",
+            "Make a variable `bill` that holds 2450 and a variable `friends` that holds 4. Make a variable `share` with what each friend pays, and print it."
+          ],
+          "check": [
+            "share"
+          ],
+          "answer": "bill = 2450\nfriends = 4\nshare = bill / friends\nprint(share)",
+          "samples": [
+            {
+              "inputs": [],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "612.5\n"
+                }
+              ]
+            }
+          ],
+          "require": [
+            {
+              "pattern": "share\\s*=.*bill.*friends",
+              "message": "Work share out from bill and friends, instead of typing the answer in."
+            }
+          ]
+        },
+        {
+          "id": "W4",
+          "title": "Packing boxes",
+          "after": "1.4",
+          "statement": [
+            "A shop packs 50 cups into boxes that hold 12 cups each.",
+            "Make a variable `cups` that holds 50 and a variable `per_box` that holds 12. Print how many boxes are completely full on one line, and how many cups are left over on the next line."
+          ],
+          "answer": "cups = 50\nper_box = 12\nprint(cups // per_box)\nprint(cups % per_box)",
+          "samples": [
+            {
+              "inputs": [],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "4\n2\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W5",
+          "title": "Full name",
+          "after": "1.5",
+          "statement": [
+            "Make a variable `first` that holds 'Sara' and a variable `last` that holds 'Khan'.",
+            "Make a variable `full` that joins them with one space between, and print `full`."
+          ],
+          "check": [
+            "full"
+          ],
+          "answer": "first = 'Sara'\nlast = 'Khan'\nfull = first + ' ' + last\nprint(full)",
+          "samples": [
+            {
+              "inputs": [],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Sara Khan\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "core",
+      "title": "Core",
+      "blurb": "Input, working it out, and output the class way. After videos 1.6 to 1.8.",
+      "problems": [
+        {
+          "id": "C1",
+          "title": "A receipt line",
+          "after": "1.6",
+          "statement": [
+            "Make a variable `item` that holds 'Notebook' and a variable `price` that holds 85.",
+            "Print one line that uses both variables, built with + and str(), so it shows exactly the sample output."
+          ],
+          "showOutput": true,
+          "answer": "item = 'Notebook'\nprice = 85\nprint(item + ' costs Rs. ' + str(price))",
+          "samples": [
+            {
+              "inputs": [],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Notebook costs Rs. 85\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "title": "Greeting the customer",
+          "after": "1.7",
+          "statement": [
+            "Ask for the customer's name with the prompt `Enter your name: ` (with one space after the colon), and store it in a variable called `customer`.",
+            "Then greet them as in the sample run."
+          ],
+          "inputs": [
+            [
+              "Ayesha"
+            ],
+            [
+              "Bilal"
+            ]
+          ],
+          "answer": "customer = input('Enter your name: ')\nprint('Hello, ' + customer + '!')",
+          "samples": [
+            {
+              "inputs": [
+                "Ayesha"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Enter your name: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "Ayesha\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Hello, Ayesha!\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "Bilal"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Enter your name: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "Bilal\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Hello, Bilal!\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "title": "Area of a room",
+          "after": "1.7",
+          "statement": [
+            "Ask for the length of a room with the prompt `Length in metres: ` and its width with the prompt `Width in metres: `. Both are whole numbers.",
+            "Print the area as in the sample run."
+          ],
+          "inputs": [
+            [
+              "6",
+              "4"
+            ],
+            [
+              "12",
+              "9"
+            ]
+          ],
+          "answer": "length = int(input('Length in metres: '))\nwidth = int(input('Width in metres: '))\narea = length * width\nprint('Area: ' + str(area) + ' square metres')",
+          "samples": [
+            {
+              "inputs": [
+                "6",
+                "4"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Length in metres: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "6\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Width in metres: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "4\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Area: 24 square metres\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "12",
+                "9"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Length in metres: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "12\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Width in metres: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "9\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Area: 108 square metres\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "title": "Ten percent off",
+          "after": "1.8",
+          "statement": [
+            "A shop gives 10% off everything. Ask for the price with the prompt `Price: ` (a whole number of rupees).",
+            "Work out the price after the discount, and print it as in the sample run. Notice the .0: work it out by multiplying by 0.9, or by taking off price * 0.1."
+          ],
+          "inputs": [
+            [
+              "500"
+            ],
+            [
+              "1250"
+            ]
+          ],
+          "answer": "price = int(input('Price: '))\nnew_price = price * 0.9\nprint('Price after discount: Rs. ' + str(new_price))",
+          "samples": [
+            {
+              "inputs": [
+                "500"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Price: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "500\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Price after discount: Rs. 450.0\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "1250"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Price: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "1250\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Price after discount: Rs. 1125.0\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C5",
+          "title": "Prompt on the next line",
+          "after": "1.7",
+          "statement": [
+            "Some lab sheets want the user to type on the line below the prompt.",
+            "Ask `How many tickets?` so that the user types on the next line. Each ticket costs Rs. 350. Print the cost as in the sample run."
+          ],
+          "inputs": [
+            [
+              "3"
+            ],
+            [
+              "10"
+            ]
+          ],
+          "answer": "tickets = int(input('How many tickets?\\n'))\ncost = tickets * 350\nprint('Total cost: Rs. ' + str(cost))",
+          "samples": [
+            {
+              "inputs": [
+                "3"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "How many tickets?\n"
+                },
+                {
+                  "type": "stdin",
+                  "text": "3\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Total cost: Rs. 1050\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "10"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "How many tickets?\n"
+                },
+                {
+                  "type": "stdin",
+                  "text": "10\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Total cost: Rs. 3500\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stretch",
+      "title": "Stretch",
+      "blurb": "Lab level: several steps in one program. After all the Unit 1 concept videos.",
+      "problems": [
+        {
+          "id": "S1",
+          "title": "Minutes to hours",
+          "after": "1.8",
+          "statement": [
+            "Ask for a number of minutes with the prompt `Minutes: ` (a whole number).",
+            "Print how many whole hours and minutes that is, as in the sample run. Use // and %."
+          ],
+          "inputs": [
+            [
+              "150"
+            ],
+            [
+              "59"
+            ],
+            [
+              "600"
+            ]
+          ],
+          "answer": "minutes = int(input('Minutes: '))\nhours = minutes // 60\nleft = minutes % 60\nprint(str(minutes) + ' minutes is ' + str(hours) + ' hours and ' + str(left) + ' minutes')",
+          "samples": [
+            {
+              "inputs": [
+                "150"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Minutes: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "150\n"
+                },
+                {
+                  "type": "out",
+                  "text": "150 minutes is 2 hours and 30 minutes\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "59"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Minutes: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "59\n"
+                },
+                {
+                  "type": "out",
+                  "text": "59 minutes is 0 hours and 59 minutes\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "600"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Minutes: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "600\n"
+                },
+                {
+                  "type": "out",
+                  "text": "600 minutes is 10 hours and 0 minutes\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S2",
+          "title": "A small invoice",
+          "after": "1.8",
+          "statement": [
+            "Ask for the item with the prompt `Item: `, the quantity with `Quantity: ` (whole number) and the price of one with `Price of one: ` (whole number).",
+            "The subtotal is quantity times price. Tax is 5% of the subtotal. The total is the subtotal plus the tax.",
+            "Print the three lines shown in the sample run."
+          ],
+          "inputs": [
+            [
+              "Pen",
+              "10",
+              "40"
+            ],
+            [
+              "Stapler",
+              "3",
+              "250"
+            ]
+          ],
+          "answer": "item = input('Item: ')\nquantity = int(input('Quantity: '))\nprice = int(input('Price of one: '))\nsubtotal = quantity * price\ntax = subtotal * 0.05\ntotal = subtotal + tax\nprint(item + ' x ' + str(quantity) + ' = Rs. ' + str(subtotal))\nprint('Tax: Rs. ' + str(tax))\nprint('Total: Rs. ' + str(total))",
+          "samples": [
+            {
+              "inputs": [
+                "Pen",
+                "10",
+                "40"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Item: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "Pen\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Quantity: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "10\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Price of one: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "40\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Pen x 10 = Rs. 400\nTax: Rs. 20.0\nTotal: Rs. 420.0\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "Stapler",
+                "3",
+                "250"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Item: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "Stapler\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Quantity: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "3\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Price of one: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "250\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Stapler x 3 = Rs. 750\nTax: Rs. 37.5\nTotal: Rs. 787.5\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S3",
+          "title": "Profit and margin",
+          "after": "1.8",
+          "statement": [
+            "Ask for the cost price with the prompt `Cost price: ` and the selling price with `Selling price: ` (both whole numbers).",
+            "Profit is selling price minus cost price. The profit margin is profit divided by selling price, times 100, rounded to 1 decimal place with round().",
+            "Print the two lines shown in the sample run."
+          ],
+          "inputs": [
+            [
+              "400",
+              "500"
+            ],
+            [
+              "750",
+              "900"
+            ]
+          ],
+          "answer": "cost = int(input('Cost price: '))\nselling = int(input('Selling price: '))\nprofit = selling - cost\nmargin = round(profit / selling * 100, 1)\nprint('Profit: Rs. ' + str(profit))\nprint('Profit margin: ' + str(margin) + '%')",
+          "samples": [
+            {
+              "inputs": [
+                "400",
+                "500"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Cost price: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "400\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Selling price: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "500\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Profit: Rs. 100\nProfit margin: 20.0%\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "750",
+                "900"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Cost price: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "750\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Selling price: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "900\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Profit: Rs. 150\nProfit margin: 16.7%\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S4",
+          "title": "Notes for change",
+          "after": "1.8",
+          "statement": [
+            "A cashier gives change using as many Rs. 100 notes as possible, then as many Rs. 10 notes as possible, and the rest in Rs. 1 coins.",
+            "Ask for the amount with the prompt `Change due: ` (a whole number), and print the three lines shown in the sample run. Use // and %."
+          ],
+          "inputs": [
+            [
+              "378"
+            ],
+            [
+              "1205"
+            ]
+          ],
+          "answer": "change = int(input('Change due: '))\nhundreds = change // 100\nrest = change % 100\ntens = rest // 10\nones = rest % 10\nprint('Rs. 100 notes: ' + str(hundreds))\nprint('Rs. 10 notes: ' + str(tens))\nprint('Rs. 1 coins: ' + str(ones))",
+          "samples": [
+            {
+              "inputs": [
+                "378"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Change due: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "378\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Rs. 100 notes: 3\nRs. 10 notes: 7\nRs. 1 coins: 8\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "1205"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Change due: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "1205\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Rs. 100 notes: 12\nRs. 10 notes: 0\nRs. 1 coins: 5\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S5",
+          "title": "Average of three tests",
+          "after": "1.8",
+          "statement": [
+            "Ask for three test scores, one at a time, with the prompts `Test 1: `, `Test 2: ` and `Test 3: ` (whole numbers).",
+            "Print the total, and the average rounded to 2 decimal places with round(), as in the sample run."
+          ],
+          "inputs": [
+            [
+              "70",
+              "85",
+              "91"
+            ],
+            [
+              "60",
+              "60",
+              "61"
+            ]
+          ],
+          "answer": "test1 = int(input('Test 1: '))\ntest2 = int(input('Test 2: '))\ntest3 = int(input('Test 3: '))\ntotal = test1 + test2 + test3\naverage = round(total / 3, 2)\nprint('Total: ' + str(total))\nprint('Average: ' + str(average))",
+          "samples": [
+            {
+              "inputs": [
+                "70",
+                "85",
+                "91"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Test 1: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "70\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Test 2: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "85\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Test 3: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "91\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Total: 246\nAverage: 82.0\n"
+                }
+              ]
+            },
+            {
+              "inputs": [
+                "60",
+                "60",
+                "61"
+              ],
+              "transcript": [
+                {
+                  "type": "out",
+                  "text": "Test 1: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "60\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Test 2: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "60\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Test 3: "
+                },
+                {
+                  "type": "stdin",
+                  "text": "61\n"
+                },
+                {
+                  "type": "out",
+                  "text": "Total: 181\nAverage: 60.33\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -111,12 +111,12 @@ function About() {
         <li>Each unit has three parts:
           <ul>
             <li><strong className="c-concepts">Concepts</strong>: the videos you need. Watch them in order, because each one only uses ideas from the videos before it.</li>
-            <li><strong className="c-practice">Practice</strong>: extra problems if you want more practice. They're optional.</li>
-            <li><strong className="c-labs">Lab guides</strong>: a walkthrough of each lab. Try the lab yourself first, then watch the guide if you get stuck or want to check your work.</li>
+            <li><strong className="c-practice">Practice</strong>: extra problems if you want more practice, which you can write and check right on the page. They're optional.</li>
+            <li><strong className="c-labs">Labs</strong>: each lab sheet, exactly as it is handed out, with the guide video's sections underneath. Try the lab yourself first, then use the guide if you get stuck or want to check your work.</li>
           </ul>
         </li>
         <li>Some videos stop now and then for a short question about what you've seen. You can answer it, skip it, or turn the questions off.</li>
-        <li>Each lab has its own page with the tasks and the exact output the lab sheet asks for, linked to the right part of the guide.</li>
+        <li>The tutor on the right of every page answers questions about Python, the videos, the labs and your own code. It gives hints first.</li>
       </ul>
       <h3>What you need</h3>
       <ul>

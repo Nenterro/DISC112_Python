@@ -92,19 +92,46 @@ Text: `src/pages/Start.jsx`.
 
 ## Lab pages (`/lab/<key>`)
 
-One page per lab (Unit 1: `lab8`, `s2-lab9`, `s2-lab9a`), from `src/lib/labs.js`: the tasks,
-the sheet's exact expected output where it gives one (copied word for word from
-`course/labs_text`), notes where a sheet is ambiguous (ask the TA), links to each task's lab guide
-chapters (`/watch/<slug>?t=…`, matched by chapter title), and the student's matching file from the
-connected folder, shown live beside the tasks. The file is found by the sheet's naming rule
-(e.g. `L8-….py`, `T1-L9-….py`) or picked by the student. No output checking.
-Linked from the unit's Lab guides tab, the sidebar and Home's "next step".
+One page per lab (Unit 1: `lab8`, `s2-lab9`, `s2-lab9a`), from `src/lib/labs.js`:
+- the lab sheet itself, drawn as Word pages by `docx-preview` (`components/SheetView.jsx`) from
+  `public/sheets/<key>.docx`. Those copies are made by `scripts/copy-sheets.py`, which removes the
+  author/editor names Word stores in the file. Re-run it when a sheet changes.
+- under it, the guide video's chapters for each task, with timestamps (`/watch/<slug>?t=…`,
+  matched by chapter title), and notes where a sheet is ambiguous (ask the TA);
+- "Good to know" (file naming, class style, switch every task back on before submitting);
+- the student's matching file from the connected folder, live.
+The unit's Labs tab lists these pages, each with its guide video underneath.
+
+## Practice (`/unit/<n>/practice`)
+
+`course/practice/u<n>.json`: tiers (Warm-up, Core, Stretch) of small problems, shown as white
+Word-like pages (`components/PracticeSet.jsx`). Each problem has sample runs in IDLE shell windows
+and an IDLE editor to write the answer in; "Run and check" marks it like a code check-in (below).
+`scripts/build-practice.py` runs every model answer and stores the sample runs (`samples`) in the
+JSON: run it after editing a problem. A set shows only when its `status` is `released`;
+`?preview=1` shows a draft.
+
+## Code in check-ins and practice
+
+- `components/IdleWindow.jsx`: IDLE 3.12 editor and shell windows with IDLE Classic colours.
+- Check-in kind `code`: the student writes code in an IDLE editor. `lib/codecheck.js` runs it and
+  the model answer in Python 3.12.7 in the browser (Pyodide from jsDelivr, in a worker:
+  `lib/pyworker.js`, `lib/pyrun.js`, 6 s limit), with the same typed inputs, and compares the shell
+  output exactly plus any named variables. Comma-print and f-strings are refused (class style).
+- `scripts/check-checkins.py` runs every check-in program with the same runner (use the course venv).
 
 ## Home: the next step
 
-One card, in course order: the next concept video not yet watched (or "Continue watching"), then
-once a unit's concepts are watched, that unit's lab page until its guide video is watched, then
-the next unit. Practice is optional so it is never the next step.
+The next concept video not yet watched (or "Continue watching"); once a unit's concepts are all
+watched, a choice: Practice or Labs (both go to pages, not videos), until every lab guide of the
+unit is watched; then the next unit. The same choice shows on the unit page and beside the video.
+
+## The tutor dock
+
+The tutor is a panel on the right of every page (`components/TutorDock.jsx`), hidden with its ×
+and brought back with the "Ask the tutor" button. Pages say what they show through
+`<TutorSlot surface=… context=…/>`, which draws nothing (`lib/tutorPage.js`). Buttons elsewhere
+(check-ins, practice) send it a question with `askTutor(text)`.
 
 ## My lab folder (`/folder`)
 

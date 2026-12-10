@@ -5,5 +5,5 @@
 4:35 Exactly as written
 5:55 Comments
 6:47 Switching code off with '''
-8:03 Predict the output
-8:50 Recap
+8:08 Predict the output
+8:55 Recap

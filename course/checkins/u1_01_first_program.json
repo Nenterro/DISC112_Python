@@ -29,7 +29,7 @@
     "explain": "Python runs the lines from the top down, in the order you wrote them. It has no idea that a goodbye belongs at the end, so Thank you for visiting comes first. Each print shows its text on a line of its own, and the quotes and the word print are not shown."
   },
   {
-    "t": 482.7,
+    "t": 487.9,
     "chapter": "Switching code off with '''",
     "kind": "type",
     "question": "You run this program with F5. Type exactly what it shows after the RESTART line.",

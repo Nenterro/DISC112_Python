@@ -106,7 +106,7 @@ Each [tag] is one narration beat in the video.
 
 [tq6] The next instruction it runs is on line eleven. Only Task 2's output appears.
 
-[tq7] When you want Task 1 back, delete the two sets of quotes. Your code is still there, unchanged.
+[tq7] When you want Task 1 back, delete the two sets of quotes. Your code is still there, unchanged. Before you submit a lab, do this for every task, so they all run.
 
 [tq8] Two warnings. Use exactly three quotes, not one or two. And always use a pair: one set before the block, and one after it. If you forget the closing set, everything below it turns green, and none of it runs.
 
@@ -126,6 +126,6 @@ Each [tag] is one narration beat in the video.
 
 [rc3] print, with your text inside brackets and quotes, shows that text on the screen.
 
-[rc4] A hash starts a comment, which Python ignores. And three quotes before and after a block switch it off.
+[rc4] A hash starts a comment, which Python ignores. And three quotes before and after a block switch it off. Before you submit, switch every task back on.
 
 [rc5] In the next video, you'll learn how a program can remember things, using variables.

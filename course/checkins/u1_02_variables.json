@@ -1,0 +1,57 @@
+[
+  {
+    "t": 219.0,
+    "chapter": "Using a variable",
+    "kind": "code",
+    "question": "Your turn to make a box. Write two lines: store the text Tea in a variable called item, then print item (with no quotes around item, so Python looks in the box). When you run it, the shell should show: Tea",
+    "answer": "item = 'Tea'\nprint(item)",
+    "check": ["item"],
+    "require": [
+      { "pattern": "print\\(\\s*item\\s*\\)", "message": "Print the box itself: print(item), with no quotes around item." }
+    ],
+    "explain": "Line one puts the text 'Tea' into a box labelled item: the name on the left, then =, then the value, in quotes because it's text. Line two has no quotes around item, so Python looks in the item box and prints what it finds there: Tea. The quotes are not shown in the output."
+  },
+  {
+    "t": 249.8,
+    "chapter": "Quotes or no quotes?",
+    "kind": "predict",
+    "question": "You run this program. What does the shell show after the RESTART line?",
+    "code": "customer = 'Bilal'\nprint('customer')\nprint(customer)",
+    "options": [
+      "Bilal\nBilal",
+      "customer\ncustomer",
+      "customer\nBilal",
+      "Bilal\ncustomer"
+    ],
+    "answer": 2,
+    "explain": "Line two has quotes around customer, so it's just text: Python prints the word customer, exactly as written. Line three has no quotes, so Python looks in the customer box and prints what's inside: Bilal."
+  },
+  {
+    "t": 343.5,
+    "chapter": "Kinds of value: types",
+    "kind": "mcq",
+    "question": "Which of these values is a string (str)?",
+    "options": [
+      "50",
+      "50.0",
+      "'50'",
+      "True"
+    ],
+    "answer": 2,
+    "explain": "The quotes decide the type, not how the value looks. '50' is inside quotes, so it's a string, even though it looks like a number. 50 is an int, 50.0 is a float because of the decimal point, and True is a bool."
+  },
+  {
+    "t": 499.6,
+    "chapter": "Naming rules",
+    "kind": "mcq",
+    "question": "You want a variable for the price before a sale. Which name follows Python's naming rules?",
+    "options": [
+      "old price",
+      "2nd_price",
+      "old-price",
+      "old_price"
+    ],
+    "answer": 3,
+    "explain": "A name can use letters, digits and the underscore, and it can't start with a digit. old price has a space, 2nd_price starts with a digit, and old-price has a minus sign, so all three give a SyntaxError. When a name needs two words, join them with an underscore: old_price."
+  }
+]

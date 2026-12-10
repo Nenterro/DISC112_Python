@@ -1,0 +1,63 @@
+[
+  {
+    "t": 204.6,
+    "chapter": "Always a string",
+    "kind": "mcq",
+    "question": "This line runs, and the user types 7 and presses Enter. What is in the quantity box now?",
+    "code": "quantity = input('Quantity: ')",
+    "options": [
+      "The whole number 7 (an int)",
+      "The string '7' (a str)",
+      "The decimal 7.0 (a float)",
+      "Nothing: input only shows the prompt"
+    ],
+    "answer": 1,
+    "explain": "input always gives back exactly what was typed, as a string, even when every character is a digit. The keyboard sends characters, and Python can't know you meant a number. So quantity holds '7', with a str tag, until you convert it with int()."
+  },
+  {
+    "t": 375.5,
+    "chapter": "The fix: int()",
+    "kind": "code",
+    "question": "Each item costs price. Add two lines: ask the user with the prompt Quantity: (a colon, then one space) and store their answer as a whole number in quantity. Then print Total: Rs. followed by price times quantity. Typing 3 should show: Total: Rs. 150",
+    "given": "price = 50",
+    "answer": "quantity = int(input('Quantity: '))\nprint('Total: Rs. ' + str(price * quantity))",
+    "inputs": [["3"], ["10"]],
+    "check": ["quantity"],
+    "forbid": [
+      { "pattern": "\\bf['\"]", "message": "Build the line with + and str(), the class way, not an f-string." },
+      { "pattern": "print\\(\\s*'[^']*'\\s*,", "message": "Join with + and str(), not a comma inside print." }
+    ],
+    "explain": "input gives back the typed text as a string, so int() turns '3' into the number 3 on the way in. Then price * quantity is 150, and str() turns it back into text on the way out, so + can join it onto 'Total: Rs. '. Convert on the way in with int, on the way out with str. Storing the total in its own box first is fine too."
+  },
+  {
+    "t": 430.5,
+    "chapter": "float() for decimals",
+    "kind": "predict",
+    "question": "You run this program and type 50 at the prompt. What does the shell show after the RESTART line?",
+    "code": "price = float(input('Price: '))\nprint(price * 2)",
+    "inputs": ["50"],
+    "options": [
+      "Price: 50\n100",
+      "Price: 50\n100.0",
+      "Price: 50\n5050",
+      "Price: 50\nValueError"
+    ],
+    "answer": 1,
+    "explain": "float() accepts a whole number too: the text '50' becomes the float 50.0. A float times an int gives a float, so price * 2 is 100.0, and print shows the .0. The prompt and what you typed stay in the shell above it."
+  },
+  {
+    "t": 544.5,
+    "chapter": "Pattern: Input → process → output",
+    "kind": "code",
+    "question": "Input, process, output. One dollar is rate rupees. Add lines that ask with the prompt Dollars: (a colon, then one space), store the answer as a float in dollars, work out rupees = dollars times rate, and print Rupees: followed by the rupees. Typing 10 should show: Rupees: 2800.0",
+    "given": "rate = 280",
+    "answer": "dollars = float(input('Dollars: '))\nrupees = dollars * rate\nprint('Rupees: ' + str(rupees))",
+    "inputs": [["10"], ["2.5"]],
+    "check": ["dollars", "rupees"],
+    "forbid": [
+      { "pattern": "\\bf['\"]", "message": "Build the line with + and str(), the class way, not an f-string." },
+      { "pattern": "print\\(\\s*'[^']*'\\s*,", "message": "Join with + and str(), not a comma inside print." }
+    ],
+    "explain": "Input: float() turns the typed text into a decimal number, so 2.5 dollars works too. Process: dollars * rate, a float times an int, gives a float like 2800.0. Output: str() turns it into text so + can join it onto 'Rupees: '. The .0 is how Python shows a float."
+  }
+]

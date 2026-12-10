@@ -10,7 +10,7 @@ export const captionsSrc = (v) => `/captions/${v.slug}.vtt`;
 export const SECTIONS = [
   { key: 'concepts', label: 'Concepts', kinds: ['concept', 'debugging', 'pattern', 'routine'] },
   { key: 'practice', label: 'Practice', kinds: ['practice'] },
-  { key: 'labs', label: 'Lab guides', kinds: ['lab'] },
+  { key: 'labs', label: 'Labs', kinds: ['lab'] },
 ];
 export const sectionOf = (v) => SECTIONS.find((s) => s.kinds.includes(v.kind));
 

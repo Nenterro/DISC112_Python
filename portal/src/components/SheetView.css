@@ -1,0 +1,9 @@
+/* Lab sheets as Word pages (components/SheetView.jsx). */
+.sheet { border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #2b2b2f; }
+.sheet-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: #1c1c20; border-bottom: 1px solid var(--border-color); font-size: 14px; color: var(--text-secondary); }
+.sheet-bar span { display: inline-flex; align-items: center; gap: 8px; }
+.sheet-msg { padding: 40px 20px; text-align: center; color: var(--text-muted); }
+.sheet-doc { overflow-x: auto; }
+.sheet-doc .docx-wrapper { background: #2b2b2f !important; padding: 24px 16px !important; }
+.sheet-doc .docx-wrapper > section.docx { box-shadow: 0 4px 24px rgba(0,0,0,.45) !important; margin-bottom: 24px !important; color: #000; }
+.sheet-doc section.docx a { color: #0563c1; }

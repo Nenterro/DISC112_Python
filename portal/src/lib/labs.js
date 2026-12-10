@@ -27,8 +27,8 @@ export const LABS = [
     setupChapters: /setting up|wrap-up/i,
     rules: [
       'Write proper prompts and messages, and give your variables sensible names. Marks can be lost for either.',
-      "Write code the way it was taught in class: build output with + and str(). An f-string or commas inside print() get only 1/3 of the marks.",
-      "When a task is finished, switch it off with three single quotes (''') before and after it, then start the next task below.",
+      "Write code the way it was taught in class: build output with + and str(). Any other way of printing (the sheet shows two you haven't learned) gets only 1/3 of the marks.",
+      "While you work, switch a finished task off with three single quotes (''') before and after it, then start the next task below. Before you submit, delete all the ''' lines so every task runs.",
     ],
     tasks: [
       {
@@ -155,7 +155,7 @@ export const LABS = [
     rules: [
       'At the very top of the file, comments with your name and ID (and your group partner\'s, if you have one).',
       'A heading comment (#) before each problem.',
-      "When a problem is finished, put three single quotes (''') before and after it so it doesn't run while you work on the next one.",
+      "When a problem is finished, put three single quotes (''') before and after it so it doesn't run while you work on the next one. Before you submit, delete all the ''' lines so every problem runs.",
     ],
     tasks: [
       {

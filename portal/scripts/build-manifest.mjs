@@ -97,9 +97,9 @@ for (const file of fs.readdirSync(VIDEOS_DIR)) {
 }
 
 // ---- Check-in questions ------------------------------------------------------
-// Format (see src/lib/checkins.js): [{ t, question, kind, options, answer, explain, chapter, code? }]
+// Format (see src/lib/checkins.js and src/lib/codecheck.js): [{ t, question, kind, options, answer, explain, chapter, code?, shell? }]
 // Bad entries are reported and left out, so one typo can't break the site.
-const KINDS = new Set(['mcq', 'predict', 'type']);
+const KINDS = new Set(['mcq', 'predict', 'type', 'code']);
 function readCheckins(stem, duration) {
   const file = path.join(CHECKINS_DIR, `${stem}.json`);
   if (!fs.existsSync(file)) return [];
@@ -113,12 +113,14 @@ function readCheckins(stem, duration) {
     const bad = (why) => { console.warn(`checkins/${stem}.json #${i + 1}: ${why}; skipped`); return false; };
     if (typeof c?.t !== 'number' || c.t <= 0 || (duration && c.t >= duration)) return bad('t must be a time inside the video, in seconds');
     if (!c.question) return bad('no question');
-    if (!KINDS.has(c.kind)) return bad(`kind must be mcq, predict or type`);
+    if (!KINDS.has(c.kind)) return bad(`kind must be mcq, predict, type or code`);
+    if (c.kind === 'code' && (c.options || typeof c.answer !== 'string')) return bad('a code question has no options, and its answer is the model code');
+    if (c.shell != null && !Array.isArray(c.shell)) return bad('shell must be a list of { type, text } lines');
     if (c.options != null && (!Array.isArray(c.options) || c.options.length < 2)) return bad('options must be a list of at least 2');
     if (c.kind === 'mcq' && !c.options) return bad('an mcq needs options');
     if (c.kind === 'type' && c.options) return bad('a typed question has no options');
     if (c.options && !(Number.isInteger(c.answer) && c.answer >= 0 && c.answer < c.options.length)) return bad('answer must be the index of the right option');
-    if (!c.options && !(typeof c.answer === 'string' || (Array.isArray(c.answer) && c.answer.length))) return bad('answer must be the expected text');
+    if (c.kind !== 'code' && !c.options && !(typeof c.answer === 'string' || (Array.isArray(c.answer) && c.answer.length))) return bad('answer must be the expected text');
     if (!c.explain) return bad('no explanation');
     return true;
   });
@@ -197,6 +199,18 @@ for (const u of units) {
   }
 }
 
+// ---- 4. Practice problems (course/practice/u<N>.json, samples from build-practice.py) ----
+// A unit's set is shown only when its status is "released"; drafts show with ?preview=1.
+let practiceCount = 0;
+for (const u of units) {
+  const file = path.join(COURSE, 'practice', `u${u.number}.json`);
+  if (!fs.existsSync(file)) continue;
+  try {
+    u.practice = JSON.parse(fs.readFileSync(file, 'utf8'));
+    practiceCount += u.practice.tiers.reduce((n, t) => n + t.problems.length, 0);
+  } catch (e) { console.warn(`practice/u${u.number}.json: ${e.message}; skipped`); }
+}
+
 const course = {
   title: 'DISC 112 · Python',
   subtitle: 'Programming for business, from your first print() to lists',
@@ -207,4 +221,4 @@ const course = {
 fs.writeFileSync(OUT_JSON, JSON.stringify(course, null, 2));
 
 const total = units.reduce((n, u) => n + u.videos.length, 0);
-console.log(`course.json: ${units.length} units, ${total} videos planned, ${ready} rendered (${drafts} draft quality), ${checkinCount} check-in questions`);
+console.log(`course.json: ${units.length} units, ${total} videos planned, ${ready} rendered (${drafts} draft quality), ${checkinCount} check-in questions, ${practiceCount} practice problems`);

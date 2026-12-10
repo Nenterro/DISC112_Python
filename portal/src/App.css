@@ -1,9 +1,30 @@
 /* ---------- shell: sidebar + main ---------- */
-:root { --sidebar-w: 288px; }
+:root { --sidebar-w: 288px; --dock-w: clamp(320px, 27vw, 420px); }
 .layout-side { position: fixed; inset: 0 auto 0 0; z-index: 40; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .layout-main { margin-left: var(--sidebar-w); min-width: 0; transition: margin-left .25s cubic-bezier(.2,.8,.2,1); }
 .layout--hidden .layout-side { transform: translateX(-100%); }
 .layout--hidden .layout-main { margin-left: 0; }
+.layout-main { transition: margin-left .25s cubic-bezier(.2,.8,.2,1), margin-right .25s cubic-bezier(.2,.8,.2,1); }
+.layout--dock .layout-main { margin-right: var(--dock-w); }
+
+/* ---------- the tutor dock (components/TutorDock.jsx) ---------- */
+.dock {
+  position: fixed; inset: 0 0 0 auto; z-index: 70; width: var(--dock-w);
+  display: flex; flex-direction: column;
+  background: #0c0c0e; border-left: 1px solid var(--border-color);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s linear .25s;
+}
+.dock--open { transform: none; visibility: visible; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.dock > .tutor { flex: 1; min-height: 0; padding: 14px 16px 16px; }
+.dock-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 30;
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px;
+  border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), .45);
+  background: #0f1a15; color: var(--accent-color); font: inherit; font-size: 14px; font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5), 0 0 18px var(--accent-glow); cursor: pointer;
+}
+.dock-fab:hover { background: #13231b; }
 .layout-scrim { position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.55); backdrop-filter: blur(2px); animation: pageFadeIn .2s ease; }
 
 .topbar {
@@ -40,6 +61,8 @@
   .layout-side { transform: translateX(-100%); box-shadow: none; }
   .layout--drawer .layout-side { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.6); }
   .layout-main { margin-left: 0; }
+  .layout--dock .layout-main { margin-right: 0; }
+  .dock { width: min(100vw, 440px); box-shadow: 0 0 60px rgba(0,0,0,.6); z-index: 70; }
   .topbar-toggle { display: grid; }
   .crumb:not(:last-child):not(:nth-last-child(2)) { display: none; }
 }
@@ -278,3 +301,30 @@ a.ref:hover { color: var(--text-primary); border-color: rgba(255,255,255,.2); }
 .setting small, .setting-row small { color: var(--text-muted); font-size: 12.5px; font-weight: 400; }
 .setting-row { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); align-items: flex-start; }
 .setting-row .btn { margin-top: 6px; }
+
+/* ---------- next step after a unit's concepts (components/NextStepChoice.jsx) ---------- */
+.next-choice { margin: 18px 0; }
+.next-choice .eyebrow { margin-bottom: 10px; }
+.next-choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.next-choice-card {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  padding: 16px 18px; border-radius: 16px; background: var(--bg-surface); border: 1px solid var(--border-color);
+  color: var(--text-primary); transition: transform .2s ease, border-color .2s ease;
+}
+.next-choice-card:hover { transform: translateY(-2px); }
+.next-choice-card strong { display: block; font-size: 16px; margin-bottom: 3px; }
+.next-choice-card span span { display: block; color: var(--text-secondary); font-size: 13.5px; line-height: 1.45; }
+.next-choice-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; }
+.next-choice-card--practice .next-choice-icon { background: rgba(var(--c-practice, 168 85 247), .16); color: rgb(var(--c-practice, 168 85 247)); }
+.next-choice-card--practice:hover { border-color: rgba(var(--c-practice, 168 85 247), .5); }
+.next-choice-card--labs .next-choice-icon { background: rgba(var(--c-labs), .16); color: rgb(var(--c-labs)); }
+.next-choice-card--labs:hover { border-color: rgba(var(--c-labs), .5); }
+.next-choice--compact .next-choice-grid { grid-template-columns: 1fr; }
+
+/* With the sidebar and the tutor open there is less room for the video: stack the
+   chapters under it sooner. (Media queries, not a container query: containment would
+   trap the full-page question card inside the column.) */
+@media (max-width: 1780px) { .layout--dock:not(.layout--hidden) .watch { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1500px) { .layout--dock.layout--hidden .watch { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1780px) { .layout--dock:not(.layout--hidden) .watch-side { position: static; max-height: none; overflow: visible; } }
+@media (max-width: 1500px) { .layout--dock.layout--hidden .watch-side { position: static; max-height: none; overflow: visible; } }

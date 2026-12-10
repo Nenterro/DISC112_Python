@@ -86,13 +86,11 @@ Each [tag] is one narration beat in the video.
 
 [c1] One more rule, and this one is about marks. Your lab sheets say: write your output the way it was taught in class. If you use other ways of printing, you get only one third of the marks.
 
-[c2] You'll see two other ways all over the internet, and A I tools love them. Here they are, just so you recognise them.
+[c2] You'll see another way all over the internet, and A I tools love it. Here it is, just so you recognise it.
 
-[c3] The first is called an f string. It has the letter f before the quote, and curly brackets around the variable.
+[c4] It gives print two things, separated by a comma. print puts a space between them by itself.
 
-[c4] The second gives print two things, separated by a comma. print puts a space between them by itself.
-
-[c5] Both work in Python, and both print exactly the same line. They're not wrong. They're just not the class style.
+[c5] It works in Python, and prints exactly the same line. It isn't wrong. It's just not the class style.
 
 [c6] So in this course, always use plus and s t r. That's the version that gets full marks.
 
@@ -116,7 +114,7 @@ Each [tag] is one narration beat in the video.
 
 [ph10] And print with nothing in the brackets has no values, so it writes just its end, a new line. That gives you an empty line.
 
-[ph11] Lab checks compare your output exactly, so every line ending counts, just like every space. end is allowed in your labs. Commas, sep and f strings still lose marks.
+[ph11] Lab checks compare your output exactly, so every line ending counts, just like every space. end is allowed in your labs. Commas and sep still lose marks.
 
 [bh1] Bug hunt. This program should match the sample output on the right. Let's run it.
 
@@ -162,7 +160,7 @@ Each [tag] is one narration beat in the video.
 
 [rc3] s t r of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.
 
-[rc4] Match the lab's sample output character for character. And use plus with s t r: f strings and commas only get one third of the marks.
+[rc4] Match the lab's sample output character for character. And use plus with s t r: commas, or any other way of building the line, only get one third of the marks.
 
 [rc4b] end equals empty quotes keeps the next print on the same line, and it's allowed. print with empty brackets gives an empty line.
 

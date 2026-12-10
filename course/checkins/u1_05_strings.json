@@ -1,0 +1,58 @@
+[
+  {
+    "t": 158.5,
+    "chapter": "'5' or 5? The quotes decide",
+    "kind": "predict",
+    "question": "You ask the shell for the type of this value. What does it show?",
+    "shell": [
+      { "type": "in", "text": "type('49.99')" }
+    ],
+    "options": [
+      "<class 'float'>",
+      "<class 'int'>",
+      "<class 'str'>",
+      "49.99"
+    ],
+    "answer": 2,
+    "explain": "The value is inside quotes, so it's a string, even though every character looks like part of a number. Python doesn't look at the characters to guess: the quotes decide. So type shows <class 'str'>."
+  },
+  {
+    "t": 277.5,
+    "chapter": "Joining strings with +",
+    "kind": "code",
+    "question": "Add two lines: store the customer's full name in a box called customer, made by joining first_name, one space, and last_name with +. Then print customer. The shell should show: Ali Khan",
+    "given": "first_name = 'Ali'\nlast_name = 'Khan'",
+    "answer": "customer = first_name + ' ' + last_name\nprint(customer)",
+    "check": ["customer"],
+    "forbid": [
+      { "pattern": "'Ali Khan'|\"Ali Khan\"", "message": "Join the two boxes with +, instead of typing the name out." }
+    ],
+    "explain": "Plus joins strings exactly as they are and never adds a space, so first_name + last_name would give AliKhan. The string ' ' has one character, a space, and joining it in the middle gives Ali Khan. Python joins from left to right and stores the one new string in the customer box."
+  },
+  {
+    "t": 358.7,
+    "chapter": "Repeating a string with *",
+    "kind": "code",
+    "question": "Write one line that prints a separator line of exactly 25 equals signs (=), using a string times a whole number.",
+    "answer": "print('=' * 25)",
+    "require": [
+      { "pattern": "\\*", "message": "Use * to repeat the string, instead of typing all 25 signs." }
+    ],
+    "explain": "A string times a whole number repeats the string that many times, so '=' * 25 is one string of 25 equals signs. print shows the text itself, without the quotes."
+  },
+  {
+    "t": 445.2,
+    "chapter": "Text + a number: TypeError",
+    "kind": "mcq",
+    "question": "This program stops at line 2 with TypeError: can only concatenate str (not \"int\") to str. Why?",
+    "code": "total = 50\nprint('Total: ' + total)",
+    "options": [
+      "total is spelled wrong, so Python can't find the box.",
+      "'Total: ' is text and total holds the int 50, and + can only join text to text.",
+      "print can only show one thing at a time.",
+      "There should be no space after the colon."
+    ],
+    "answer": 1,
+    "explain": "Concatenate means join. On the left of the + is a string, and on the right is the int 50. Python can only join a string to another string, and it won't guess whether you meant to add or to join, so it stops. The fix comes in the next video."
+  }
+]

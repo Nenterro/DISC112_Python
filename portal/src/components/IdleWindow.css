@@ -1,0 +1,41 @@
+/* IDLE windows (components/IdleWindow.jsx): IDLE 3.12 on Windows, IDLE Classic colours. */
+.idle {
+  --idle-font: Consolas, 'Courier New', ui-monospace, monospace;
+  background: #fff; color: #000; border: 1px solid #8a8fa3; border-radius: 6px; overflow: hidden;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.35); text-align: left;
+}
+.idle-title { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #e9e9ee; color: #333; font: 12.5px 'Segoe UI', system-ui, sans-serif; padding: 5px 10px; }
+.idle-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.idle-title-btns { color: #555; flex: none; font-size: 12px; }
+.idle-menu { display: flex; gap: 14px; background: #f7f7f9; border-bottom: 1px solid #d8d8e0; color: #222; font: 12.5px 'Segoe UI', system-ui, sans-serif; padding: 3px 10px; }
+.idle-body { font-family: var(--idle-font); line-height: 1.45; padding: 6px 0; overflow-x: auto; white-space: pre; }
+.idle-body--editor { display: flex; padding: 0; }
+.idle-gutter { flex: none; background: #f3f3f6; color: #9a9aa8; text-align: right; padding: 6px 8px 6px 10px; user-select: none; font-size: .86em; line-height: calc(1.45em / .86); }
+.idle-text { flex: 1; min-width: 0; padding: 6px 10px; }
+.idle-line { min-height: 1.45em; }
+.idle-kw { color: #ff7700; }
+.idle-bi { color: #900090; }
+.idle-str { color: #00aa00; }
+.idle-com { color: #dd0000; }
+.idle-def { color: #0000ff; }
+.idle-shell-row { display: flex; }
+.idle-prompt { flex: none; width: 3.6em; padding-left: 8px; color: #770000; user-select: none; }
+.idle-shell-text { flex: 1; min-width: 0; padding-right: 10px; }
+.idle-shell-out { color: #0000ff; }
+.idle-shell-err { color: #e00000; }
+.idle-shell-stdin { color: #000; }
+.idle-shell-restart { color: #000; }
+.idle-shell-note { color: #777; font-style: italic; font-family: system-ui, sans-serif; white-space: normal; }
+
+/* An editor you can type in: a transparent textarea over the coloured copy. */
+.idle-edit { position: relative; }
+.idle-edit pre, .idle-edit textarea {
+  margin: 0; padding: 0; border: 0; font: inherit; line-height: 1.45; white-space: pre; overflow: hidden;
+  tab-size: 4; letter-spacing: 0;
+}
+.idle-edit textarea {
+  position: absolute; inset: 0; width: 100%; height: 100%; resize: none; background: transparent;
+  color: transparent; caret-color: #000; outline: none;
+}
+.idle-edit textarea::selection { background: #c3d9ff; color: transparent; }
+.idle-edit textarea::placeholder { color: #9a9aa8; }

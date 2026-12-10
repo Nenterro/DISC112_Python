@@ -99,7 +99,8 @@ N = dict(
         "Python now treats the whole block as one piece of text, instead of as instructions. So none of it runs.",
     tq5="Let's run it. Python reaches the block on line five, sees that it's just text, and moves on without doing anything.",
     tq6="The next instruction it runs is on line eleven. Only Task 2's output appears.",
-    tq7="When you want Task 1 back, delete the two sets of quotes. Your code is still there, unchanged.",
+    tq7="When you want Task 1 back, delete the two sets of quotes. Your code is still there, unchanged. "
+        "Before you submit a lab, do this for every task, so they all run.",
     tq8="Two warnings. Use exactly three quotes, not one or two. And always use a pair: one set before the block, "
         "and one after it. If you forget the closing set, everything below it turns green, and none of it runs.",
     # ---- predict
@@ -115,7 +116,8 @@ N = dict(
     rc2="The shell is for trying one instruction. The editor is for writing a whole program. "
         "Save with Control S, and run with F5.",
     rc3="print, with your text inside brackets and quotes, shows that text on the screen.",
-    rc4="A hash starts a comment, which Python ignores. And three quotes before and after a block switch it off.",
+    rc4="A hash starts a comment, which Python ignores. And three quotes before and after a block switch it off. "
+        "Before you submit, switch every task back on.",
     rc5="In the next video, you'll learn how a program can remember things, using variables.",
 )
 
@@ -539,7 +541,14 @@ class FirstProgram(NarratedScene):
         wt.step(steps[1], say=N["tq6"])
         self.play(ed2.clear_pointer())
         sh.prompt(self)
-        self.say(N["tq7"])
+        with self.voice(N["tq7"]):
+            dels = VGroup(ed2.span(5, 0, 3, color=RED), ed2.span(8, 0, 3, color=RED))
+            self.play(Create(dels))
+            self.wait(2.2)
+            submit = caption("Before you submit: remove every ''' so all tasks run", 24, ACCENT)
+            submit.next_to(ed2, DOWN, buff=0.25).to_edge(LEFT, buff=0.35)
+            self.play(FadeIn(submit))
+        self.play(FadeOut(VGroup(dels, submit)))
         ed3 = IdleEditor(TASKS_BROKEN, "L8-2029-11-001.py", width=7.0, font_size=21, menu=True, min_lines=11)
         # place it like ed (not aligned to ed2: ed2's bounding box now includes its moved pointer arrow,
         # which pushed ed3 to the very left edge of the frame)
@@ -598,12 +607,13 @@ class FirstProgram(NarratedScene):
             VGroup(code_chip("print('text')", 26), caption("shows text on the screen", 28)),
             VGroup(code_chip("# comment", 26), caption("Python ignores it", 28)),
             VGroup(code_chip("'''", 26), caption("before and after a block switches it off", 28)),
+            VGroup(caption("Before you submit: switch every task back on", 28, ACCENT)),
         ]
         for r in rows:
             r.arrange(RIGHT, buff=0.3)
-        rows = VGroup(*rows).arrange(DOWN, buff=0.42, aligned_edge=LEFT).next_to(head, DOWN, buff=0.6)
+        rows = VGroup(*rows).arrange(DOWN, buff=0.36, aligned_edge=LEFT).next_to(head, DOWN, buff=0.6)
         self.play(FadeIn(head))
-        for key, idx in (("rc1", [0]), ("rc2", [1]), ("rc3", [2]), ("rc4", [3, 4])):
+        for key, idx in (("rc1", [0]), ("rc2", [1]), ("rc3", [2]), ("rc4", [3, 4, 5])):
             with self.voice(N[key]):
                 for i in idx:
                     self.play(FadeIn(rows[i], shift=RIGHT * 0.3), run_time=0.7)
