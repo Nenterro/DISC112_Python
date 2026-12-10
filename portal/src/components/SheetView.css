@@ -6,4 +6,12 @@
 .sheet-doc { overflow-x: auto; }
 .sheet-doc .docx-wrapper { background: #2b2b2f !important; padding: 24px 16px !important; }
 .sheet-doc .docx-wrapper > section.docx { box-shadow: 0 4px 24px rgba(0,0,0,.45) !important; margin-bottom: 24px !important; color: #000; }
-.sheet-doc section.docx a { color: #0563c1; }
+.sheet-doc section.docx a:not(.lab-chapter) { color: #0563c1; }
+
+/* Cutting the sheet into blocks (SheetView cut()). */
+.sheet-doc .sheet-folded { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; line-height: 0 !important; font-size: 0 !important; }
+.sheet-doc .sheet-folded-page { display: none !important; }
+.sheet-doc .sheet-gap {
+  background: #2b2b2f; color: var(--text-primary); font-family: 'Inter', system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+  margin-top: 28px; margin-bottom: 28px; padding: 18px 4px; text-align: left; white-space: normal;
+}

@@ -243,3 +243,4 @@
 .vp-overlay--page .ci-card { width: min(780px, 100%); max-height: calc(100vh - 48px); font-size: 15px; padding: 22px; }
 .vp-overlay--page .ci-question { font-size: 19px; }
 .vp-overlay--page .ci-idle { font-size: 14px; }
+@media (min-width: 1001px) { body.dock-open .vp-overlay--page { right: var(--dock-w); } }

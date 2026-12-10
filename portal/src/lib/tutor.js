@@ -83,6 +83,19 @@ export function studentContext(surface, ctx = {}) {
     const chapter = chapterAt(ctx.video, time);
     out.video = { id: ctx.video.id, ...(Number.isFinite(time) ? { time: Math.round(time) } : {}), ...(chapter ? { chapter: chapter.title } : {}) };
   }
+  if (surface === 'watch' && ctx.checkin) {
+    const c = ctx.checkin, d = ctx.checkin.draft || {};
+    const answer = c.options ? c.options[c.answer] : Array.isArray(c.answer) ? c.answer[0] : c.answer;
+    out.checkin = {
+      number: c.number, kind: c.kind, question: c.question,
+      ...(c.code ? { code: c.code } : {}), ...(c.shell ? { shell: c.shell.map((l) => (l.type === 'in' ? '>>> ' : '') + l.text).join('\n') } : {}),
+      ...(c.given ? { given: c.given } : {}), ...(c.options ? { options: c.options } : {}),
+      answer: c.kind === 'code' ? (c.given ? `${c.given}\n${c.answer}` : c.answer) : answer,
+      explain: c.explain,
+      ...(d.choice != null ? { studentChoice: d.choice } : {}), ...(d.typed ? { studentTyped: d.typed } : {}),
+      ...(d.checked ? { checked: d.checked } : {}),
+    };
+  }
   if (surface === 'lab' && ctx.lab) out.lab = { key: ctx.lab.key, ...(ctx.task ? { task: ctx.task.title } : {}) };
   if (ctx.file?.path) out.openFile = ctx.file.path;
   if (Array.isArray(ctx.files)) {

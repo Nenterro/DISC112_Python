@@ -50,52 +50,37 @@ export default function Lab() {
         <p className="eyebrow"><span className="pill pill--labs">Lab</span> Unit {unit.number} · {lab.section}</p>
         <h1>{lab.title}: {lab.subtitle}</h1>
         <p className="lede">
-          The lab sheet, exactly as it is handed out. Try the tasks yourself first. If you get stuck, or want to check
-          your work, the guide sections under the sheet take you to the right part of the {guide?.id || 'guide'} video.
+          The tasks, exactly as the lab sheet gives them. Try each one yourself first. If you get stuck, or want to
+          check your work, the guide links under each task open the {guide?.id || 'guide'} video at that part.
           {lab.unitNote && <> {lab.unitNote}</>}
         </p>
         <div className="lab-links">
           <button className="btn btn--primary" onClick={() => openCreate(lab.tasks[0])}><Icon name="file" size={14} /> Create {lab.files === 'one' ? 'my lab file' : 'my task files'}</button>
-          {guide?.available && (
-            <Link to={`/watch/${guide.slug}`} className="btn">
-              <Icon name="play" size={14} /> Watch the {guide.id} guide{progress[guide.slug]?.watched && <span className="lab-watched"><Icon name="check" size={12} /></span>}
-            </Link>
-          )}
         </div>
       </header>
 
-      <SheetView src={`/sheets/${lab.key}.docx`} title={`${lab.title} lab sheet`} />
-
-      <section className="card lab-guide">
-        <h2>The {guide?.id || ''} guide, section by section</h2>
-        <p className="muted">Each link opens the guide video at that moment.</p>
-        {setup.length > 0 && (
-          <div className="lab-guide-row">
-            <h3>Before the tasks</h3>
-            <div className="lab-chapters">
-              {setup.map((c) => (
-                <Link key={c.start} to={chapterLink(c)} className="lab-chapter"><Icon name="play" size={12} /> {c.title} <span>{clock(c.start)}</span></Link>
-              ))}
-            </div>
-          </div>
-        )}
-        {lab.tasks.map((t) => {
-          const chs = chaptersFor(lab, t.chapters);
+      <SheetView
+        src={`/sheets/${lab.key}.docx`}
+        title={`${lab.title} lab sheet`}
+        parts={lab.sheetParts || []}
+        after={(key) => {
+          const t = lab.tasks.find((x) => x.key === key);
+          const chs = key === 'intro' ? setup : t ? chaptersFor(lab, t.chapters) : [];
           return (
-            <div key={t.key} className="lab-guide-row">
-              <h3>{t.title}{t.marks && <span className="lab-marks">{t.marks} marks</span>}</h3>
+            <div className="lab-guide-row">
+              <h3>{key === 'intro' ? 'Before the tasks: in the guide' : <>{t?.title.split(':')[0]}: in the guide</>}{guide && progress[guide.slug]?.watched && <span className="lab-marks">guide watched</span>}</h3>
               {chs.length > 0 ? (
                 <div className="lab-chapters">
                   {chs.map((c) => (
                     <Link key={c.start} to={chapterLink(c)} className="lab-chapter"><Icon name="play" size={12} /> {c.title} <span>{clock(c.start)}</span></Link>
                   ))}
                 </div>
-              ) : <p className="muted">Not in this guide yet.</p>}
-              {t.ambiguity && <div className="lab-ask"><Icon name="alert" size={16} /><p>{t.ambiguity}</p></div>}
+              ) : <p className="muted">Not in the guide.</p>}
+              {t?.ambiguity && <div className="lab-ask"><Icon name="alert" size={16} /><p>{t.ambiguity}</p></div>}
             </div>
           );
-        })}
-      </section>
+        }}
+      />
 
       <section className="card lab-before">
         <h2>Good to know</h2>

@@ -79,7 +79,6 @@ export default function Unit() {
         <>
           <div className="lab-cards lab-cards--big">
             {labs.map((l) => {
-              const g = guideOf(l);
               return (
                 <div key={l.key} className="lab-card">
                   <Link to={`/lab/${l.key}`} className="lab-card-main">
@@ -87,17 +86,10 @@ export default function Unit() {
                     <span>{l.section} · {l.tasks.map((t) => t.title.split(':')[0]).join(', ')}</span>
                     <span className="lab-card-go">Open the lab sheet <Icon name="chevron" size={14} /></span>
                   </Link>
-                  {g?.available && (
-                    <Link to={`/watch/${g.slug}`} className="lab-card-guide">
-                      <Icon name="play" size={12} /> {g.id} guide video · {minutes(g.duration)}
-                      {progress[g.slug]?.watched && <Icon name="check" size={12} />}
-                    </Link>
-                  )}
                 </div>
               );
             })}
           </div>
-          {vids.filter((v) => !labs.some((l) => guideOf(l)?.slug === v.slug)).map((v) => <VideoRow key={v.id} video={v} />)}
         </>
       )}
 

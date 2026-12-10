@@ -80,10 +80,12 @@ export default function Home() {
               {u.prepares && <p className="unit-prep">Prepares you for {u.prepares}</p>}
               <div className="unit-sections">
                 {SECTIONS.map((s) => {
-                  const vids = u.videos.filter((v) => s.kinds.includes(v.kind));
+                  const n = s.key === 'labs' ? labsForUnit(u.number).length
+                    : s.key === 'practice' ? (u.practice?.status === 'released' ? u.practice.tiers.reduce((a, t) => a + t.problems.length, 0) : 0)
+                      : u.videos.filter((v) => s.kinds.includes(v.kind)).length;
                   return (
                     <span key={s.key} className={`chip chip--${s.key}`}>
-                      {s.label} <strong>{vids.length}</strong>
+                      {s.label} <strong>{n}</strong>
                     </span>
                   );
                 })}

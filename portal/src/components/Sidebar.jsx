@@ -51,7 +51,7 @@ export default function Sidebar({ onNavigate, onCollapse }) {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return null;
-    return allVideos.filter((v) => `${v.id} ${v.title}`.toLowerCase().includes(q)).slice(0, 30);
+    return allVideos.filter((v) => v.kind !== 'lab' && `${v.id} ${v.title}`.toLowerCase().includes(q)).slice(0, 30);
   }, [query]);
 
   const toggle = (n) => setOpen((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; });
@@ -144,6 +144,8 @@ export default function Sidebar({ onNavigate, onCollapse }) {
                   {isOpen && (
                     <div className="sb-unit-body">
                       {SECTIONS.map((s) => {
+                        // Guide videos open only from their lab page's task sections.
+                        if (s.key === 'labs') return null;
                         const vids = u.videos.filter((v) => s.kinds.includes(v.kind));
                         if (!vids.length) return null;
                         return (
@@ -155,7 +157,7 @@ export default function Sidebar({ onNavigate, onCollapse }) {
                       })}
                       {labsForUnit(u.number).length > 0 && (
                         <div className="sb-section sb-section--labs">
-                          <span className="sb-section-title">Lab pages</span>
+                          <Link to={`/unit/${u.number}/labs`} className="sb-section-title" onClick={go}>Labs</Link>
                           {labsForUnit(u.number).map((l) => (
                             <NavLink key={l.key} to={`/lab/${l.key}`} className="sb-video" onClick={go}>
                               <span className="sb-id"><Icon name="flask" size={13} /></span>

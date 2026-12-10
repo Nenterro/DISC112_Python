@@ -54,7 +54,10 @@ export default function App() {
   const [drawer, setDrawer] = useState(false);
   // The tutor dock starts open on wide screens, and remembers what the student chose.
   const [dock, setDock] = useState(() => { const v = localStorage.getItem(DOCK_KEY); return !isNarrow() && (v ? v === '1' : true); });
-  useEffect(() => { localStorage.setItem(DOCK_KEY, dock ? '1' : '0'); }, [dock]);
+  useEffect(() => {
+    localStorage.setItem(DOCK_KEY, dock ? '1' : '0');
+    document.body.classList.toggle('dock-open', TUTOR_ON && dock); // full-page question cards leave room for it
+  }, [dock]);
   const navigate = useNavigate();
 
   // A first visit (nothing watched, Start here never opened) begins at Start here.

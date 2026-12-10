@@ -179,7 +179,7 @@ export function TutorPanel({ surface, context = {}, onClose }) {
   const video = context.video;
   const folderOn = Array.isArray(context.files);
   const seesWhat = surface === 'watch'
-    ? <>this video ({video?.id}) and where you are in it, and your progress (videos watched, check-in scores).</>
+    ? <>this video ({video?.id}), where you are in it, any question open over it, and your progress (videos watched, check-in scores).</>
     : <>which page you're on{context.lab ? ` (${context.lab.title})` : ''}, the file you have open, and your progress.{' '}
       {folderOn
         ? <strong className="tutor-folder-note">It can read any file in your connected folder{context.folderName ? ` (${context.folderName})` : ''}.</strong>

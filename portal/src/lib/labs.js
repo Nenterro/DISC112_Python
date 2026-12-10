@@ -18,6 +18,8 @@ export const LABS = [
     subtitle: 'Tasks 1 and 2',
     section: 'Section 1',
     sheet: 'S1_Lab_8_Wk10',
+    // Where each task starts in the sheet (components/SheetView.jsx); tasks for later units are folded away.
+    sheetParts: [{ from: /^Task 1:/, key: 't1' }, { from: /^Task 2:/, key: 't2' }, { from: /^Task 3:/, hide: true }],
     guide: 'L1a',
     files: 'one',
     labLine: '# Lab 8',
@@ -69,6 +71,7 @@ export const LABS = [
     subtitle: 'Concatenation, Calculator, Invoice',
     section: 'Section 2',
     sheet: 'S2_Lab9_Python_I_Automated_Checking_1',
+    sheetParts: [{ from: /^String Concatenation:/, key: 't1' }, { from: /^Simple Calculator:/, key: 't2' }, { from: /^Invoice Generator:/, key: 't3' }],
     guide: 'L1b',
     files: 'each',
     labLine: null,
@@ -144,6 +147,11 @@ export const LABS = [
     subtitle: 'Age, Currency, Weekdays, Profit Margin',
     section: 'Section 2',
     sheet: 'S2_Lab9A_Python_II_1',
+    sheetParts: [
+      { from: /^Assignment 1\b/, hide: true }, { from: /^Assignment 2\b/, key: 'a2' }, { from: /^Assignment 3\b/, hide: true },
+      { from: /^Assignment 4\b/, key: 'a4' }, { from: /^Assignment 5\b/, key: 'a5' }, { from: /^Profit Margin Analyzer/, key: 'profit' },
+      { from: /^Assignment 6\b/, hide: true },
+    ],
     guide: 'L1c',
     files: 'one',
     labLine: '# Lab 9A',

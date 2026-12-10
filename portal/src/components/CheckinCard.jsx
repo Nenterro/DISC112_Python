@@ -30,7 +30,7 @@ export function RunShell({ filename, transcript = [] }) {
  *   onContinue()                   closes after the explanation
  *   onTurnOff()                    turns check-ins off for every video
  */
-export default function CheckinCard({ checkin: c, number, total, onAnswer, onSkip, onContinue, onTurnOff, onContinueLabel = 'Continue the video' }) {
+export default function CheckinCard({ checkin: c, number, total, onAnswer, onSkip, onContinue, onTurnOff, onState, onContinueLabel = 'Continue the video' }) {
   const [choice, setChoice] = useState(null);
   const [typed, setTyped] = useState('');
   const [done, setDone] = useState(null); // { correct, answer } once checked
@@ -43,6 +43,15 @@ export default function CheckinCard({ checkin: c, number, total, onAnswer, onSki
   const [marking, setMarking] = useState(false);
   const [showModel, setShowModel] = useState(false);
   useEffect(() => { if (isCode) warmPython(); }, [isCode]);
+  // Tell the page (and so the tutor) what the student has picked or typed, and the result.
+  useEffect(() => {
+    onState?.({
+      choice: choice == null ? null : c.options?.[choice],
+      typed: isCode ? code : typed,
+      checked: done ? { correct: done.correct, reason: done.grade?.reason || null } : null,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [choice, typed, code, done]);
 
   useEffect(() => { first.current?.focus(); }, []);
   useEffect(() => { if (done) next.current?.focus(); }, [done]);

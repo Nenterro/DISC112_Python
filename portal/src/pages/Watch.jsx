@@ -10,6 +10,7 @@ import Md from '../lib/Md';
 import { allVideos, captionsSrc, findUnit, findVideo, KIND_LABEL, sectionOf, SECTIONS, videoSrc } from '../lib/course';
 import { getProgress, markWatched, saveCheckin, savePrefs, saveProgress, useCheckins, usePrefs, useProgress } from '../lib/progress';
 import { checkinKey, scoreFor } from '../lib/checkins';
+import { LABS } from '../lib/labs';
 import { clock, minutes } from '../lib/format';
 
 const SHORTCUTS = [
@@ -35,6 +36,7 @@ export default function Watch() {
   const results = useCheckins()[slug] || {};
   // The open check-in card: { index, resume } (resume: play again when it closes).
   const [card, setCard] = useState(null);
+  const [cardDraft, setCardDraft] = useState(null); // what the student has chosen or typed so far
 
   // Start from ?t=seconds if given, else resume where the student left off
   // (unless they'd basically finished it).
@@ -55,11 +57,17 @@ export default function Watch() {
 
   const unit = findUnit(video.unit);
   const section = sectionOf(video);
-  const ready = allVideos.filter((v) => v.available);
+  // Concept videos lead to concept videos; a guide video is reached only from its lab
+  // page's task sections, and leads back there.
+  const isGuide = video?.kind === 'lab';
+  const ready = allVideos.filter((v) => v.available && v.kind !== 'lab');
   const here = ready.findIndex((v) => v.slug === slug);
-  const prevVideo = ready[here - 1];
-  const nextVideo = ready[here + 1];
-  const upNext = ready.slice(here + 1, here + 4);
+  const sameUnit = (v) => v && v.unit === video?.unit;
+  const prevVideo = isGuide ? null : ready[here - 1];
+  const nextVideo = isGuide || !sameUnit(ready[here + 1]) ? null : ready[here + 1];
+  const lastConcept = !isGuide && !nextVideo;
+  const upNext = isGuide ? [] : ready.slice(here + 1, here + 4).filter(sameUnit);
+  const labPage = isGuide ? LABS.find((l) => l.guide === video.id) : null;
   const buildsOn = (video.buildsOn || '').split(/,\s*/).filter(Boolean).map((ref) => {
     const v = allVideos.find((x) => x.id === ref.trim());
     if (v?.available) return <Link key={ref} to={`/watch/${v.slug}`} className="ref">{v.id} {v.title}</Link>;
@@ -82,6 +90,7 @@ export default function Watch() {
   const closeCard = () => {
     const resume = card?.resume;
     setCard(null);
+    setCardDraft(null);
     if (resume) player.current?.play();
   };
   const current = card && checkins[card.index];
@@ -98,6 +107,7 @@ export default function Watch() {
       }}
       onContinue={closeCard}
       onTurnOff={() => { savePrefs({ checkins: false }); closeCard(); }}
+      onState={setCardDraft}
     />
   ) : null;
 
@@ -141,6 +151,16 @@ export default function Watch() {
               {nextVideo && (
                 <Link to={`/watch/${nextVideo.slug}`} className="btn btn--primary">
                   Next: {nextVideo.id} <Icon name="chevron" size={16} />
+                </Link>
+              )}
+              {lastConcept && (
+                <button className="btn btn--primary" onClick={() => document.getElementById('next-choice')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                  Next: practice or labs <Icon name="chevron" size={16} />
+                </button>
+              )}
+              {labPage && (
+                <Link to={`/lab/${labPage.key}`} className="btn btn--primary">
+                  <Icon name="back" size={16} /> Back to the {labPage.title} page
                 </Link>
               )}
             </div>
@@ -187,6 +207,7 @@ export default function Watch() {
 
           <TutorSlot surface="watch" context={{
             video,
+            checkin: current ? { ...current, number: card.index + 1, draft: cardDraft } : null,
             time: () => player.current?.time(),
             pause: () => player.current?.pause(),
             play: () => player.current?.play(),
@@ -217,13 +238,15 @@ export default function Watch() {
             </section>
           )}
 
-          {SECTIONS[0].kinds.includes(video.kind) && conceptsDone(video.unit, allProgress) && (
-            <section className="card"><NextStepChoice unit={video.unit} compact title={`Unit ${video.unit} concepts done: next`} /></section>
+          {!isGuide && (lastConcept || conceptsDone(video.unit, allProgress)) && (
+            <section className="card" id="next-choice"><NextStepChoice unit={video.unit} compact title={`Unit ${video.unit} concepts done: next`} /></section>
           )}
-          <section className="card">
-            <h2>Up next</h2>
-            {upNext.length ? upNext.map((v) => <VideoRow key={v.id} video={v} compact />) : <p className="muted">You're at the newest video.</p>}
-          </section>
+          {upNext.length > 0 && (
+            <section className="card">
+              <h2>Up next</h2>
+              {upNext.map((v) => <VideoRow key={v.id} video={v} compact />)}
+            </section>
+          )}
         </aside>
       </div>
     </div>

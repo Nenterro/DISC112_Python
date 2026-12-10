@@ -16,6 +16,12 @@ export interface StudentContext {
   files?: string[];
   /** Ids of the videos marked watched on this device. */
   watched?: string[];
+  /** The check-in question open over the video right now, and what the student has done so far. */
+  checkin?: {
+    number?: number; kind?: string; question?: string; code?: string; shell?: string; given?: string;
+    options?: string[]; answer?: string; explain?: string;
+    studentChoice?: string; studentTyped?: string; checked?: { correct?: boolean; reason?: string | null };
+  };
   /** Check-in scores per video id. */
   checkins?: Record<string, { right: number; answered: number; total: number }>;
   /** Steps of "Start here" done, out of 5. */
@@ -23,7 +29,10 @@ export interface StudentContext {
 }
 
 const MAX_FILES = 300;
-const clean = (s: unknown, max = 120) => String(s ?? '').replace(/[<>\n\r]/g, ' ').slice(0, max).trim();
+const clean = (s: unknown, max = 120, lines = false) => (lines
+  // Code keeps its lines; < and > are written as &lt; &gt; so nothing can close the context tag.
+  ? String(s ?? '').replace(/\r/g, '').replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, max).replace(/\s+$/, '')
+  : String(s ?? '').replace(/[<>\n\r]/g, ' ').slice(0, max).trim());
 
 /** The furthest point in the course the student has reached: the later of the furthest
  *  video watched and the video open now. Returns the plan index, or -1. */
@@ -48,6 +57,23 @@ export function renderContext(course: Course, ctx: StudentContext = {}): string 
     out.push('Page: My lab folder (their files, live from their computer).');
   } else if (ctx.page) {
     out.push(`Page: ${clean(ctx.page, 40)}.`);
+  }
+  const ci = ctx.checkin;
+  if (ctx.page === 'watch' && ci && ci.question) {
+    const block = (label: string, text?: string, max = 2000) => (text ? [`${label}:`, clean(text, max, true)] : []);
+    out.push(
+      `A check-in question is open over the video now (question ${Number(ci.number) || '?'}, kind ${clean(ci.kind || 'mcq', 20)}). When the student says "this question", "this one" or similar, they mean it.`,
+      `Question: ${clean(ci.question, 600)}`,
+      ...block('Program shown with it', ci.code),
+      ...block('Shell shown with it', ci.shell),
+      ...block('Lines already in the editor', ci.given),
+      ...(Array.isArray(ci.options) ? ci.options.slice(0, 8).map((o, i) => `Option ${String.fromCharCode(65 + i)}: ${clean(o, 300, true)}`) : []),
+      ...block('The right answer (for you: guide them to it with hints; give it only if they ask for it after trying, as with code)', ci.answer),
+      ...block('The explanation shown after answering', ci.explain, 800),
+      ...(ci.studentChoice != null ? [`The student has picked: ${clean(ci.studentChoice, 300, true)}`] : []),
+      ...block('What the student has typed so far', ci.studentTyped),
+      ...(ci.checked ? [`They pressed Check: marked ${ci.checked.correct ? 'right' : 'wrong'}${ci.checked.reason ? ` (${clean(ci.checked.reason, 200)})` : ''}.`] : ['They have not checked an answer yet.']),
+    );
   }
   if (ctx.openFile) out.push(`File open on screen: ${clean(ctx.openFile, 200)}.`);
   if (Array.isArray(ctx.files)) {
