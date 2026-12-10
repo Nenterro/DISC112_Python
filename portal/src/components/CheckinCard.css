@@ -76,7 +76,8 @@
 .ci-card { max-height: 100%; overflow-y: auto; }
 .ci-idle { font-size: clamp(12px, 1.5cqw, 14px); box-shadow: none; }
 .ci-out--idle { color: #0000ff; background: #fff; border-radius: 4px; padding: 2px 8px; font-family: Consolas, 'Courier New', ui-monospace, monospace; }
-.ci-runs { display: grid; gap: 10px; }
-.ci-runs--two { grid-template-columns: 1fr 1fr; }
-@media (max-width: 700px) { .ci-runs--two { grid-template-columns: 1fr; } }
+/* Stacked, not side by side: a shell is as wide as its RESTART line, and two of them overflow the card.
+   min-width 0 lets a long line scroll inside its own window instead of widening the card. */
+.ci-runs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ci-runs > div { min-width: 0; }
 .ci-run-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 2px 0 4px; }

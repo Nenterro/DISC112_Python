@@ -25,7 +25,8 @@
 .practice-problem code { font-family: Consolas, 'Courier New', monospace; font-size: .93em; background: #f2f2f2; border: 1px solid #e2e2e2; border-radius: 3px; padding: 0 4px; color: #000; white-space: pre; }
 .practice-sample { margin: 10px 0 12px; }
 .practice-label { font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
-.practice-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.practice-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.practice-samples > * { min-width: 0; } /* a long shell line scrolls inside its window */
 .practice-idle { font-size: 13px; box-shadow: none; }
 .practice-problem .btn { font-family: 'Inter', system-ui, sans-serif; }
 .practice-problem > .btn { background: #f3f3f6; color: #222; border-color: #c8c8d0; }
