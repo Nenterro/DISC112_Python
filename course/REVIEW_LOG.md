@@ -137,3 +137,8 @@
   - Hints segment cut to 90 s.
   - 8 Indicate calls removed.
 - Engine note: idle_hints.completion_list's first list should start scrolled to the selected name (worked around in 1.4).
+
+### 1.7 final pass (ad248fb432c34fe4e)
+- Fixed and accepted, 11:00. **1.7 done.**
+  - Newline-stripping wording made literal; '' shown as a code chip.
+  - 6 Indicate calls removed; good-prompts spacing fixed.

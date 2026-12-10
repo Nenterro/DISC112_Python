@@ -100,7 +100,7 @@ N = dict(
     ph3="sep, a space in quotes, is what print puts between those values. "
         "That's where the comma version got its space.",
     ph4="end is what print writes at the very end. By default it's backslash n, which inside quotes means "
-        "a new line. That's why each print starts on a line of its own. You'll meet backslash n again in the next video.",
+        "a new line. That's why each print starts on a line of its own.",
     ph5="Ignore file, flush, and the description underneath, for now.",
     ph6="Finish the line, and add a second print. The calltip closes at the closing bracket. Run it.",
     ph7="Two prints, two lines. The first print ended with a new line.",
@@ -166,7 +166,7 @@ CAP = dict(
     ph2="Read it piece by piece. *args means print takes any number of values, separated by commas.",
     ph3="sep=' ' is what print puts between those values. That's where the comma version got its space.",
     ph4="end is what print writes at the very end. By default it's \\n, which inside quotes means "
-        "a new line. That's why each print starts on a line of its own. You'll meet \\n again in the next video.",
+        "a new line. That's why each print starts on a line of its own.",
     ph8="Now give end an empty string: comma, end=, and two quotes with nothing between them. Run it again.",
     ph9="Total: Rs. 150, on one line. The first print ended with nothing, so the second carried on. "
         "The space before Rs came from the second print's quotes.",
@@ -539,7 +539,7 @@ class PrintingClassWay(CourseScene):
         wt = Walkthrough(self, ed, None, sh)
         sh.restart(self, "receipt.py")          # run before ph7 speaks about the output
         for st in trace(TWO_LINES):
-            wt.step(st, pause=0.3)
+            wt.step(st, pause=0.15)
         self.play(ed.clear_pointer())
         with self.voice(N["ph7"]):
             self.play(Circumscribe(VGroup(*sh.content[-2:]), color=ACCENT, buff=0.06))
@@ -553,7 +553,7 @@ class PrintingClassWay(CourseScene):
             self.play(FadeOut(sp), run_time=0.3)
         sh.restart(self, "receipt.py")          # run before ph9 reads the output
         for st in trace(ONE_LINE):
-            wt.step(st, pause=0.3)
+            wt.step(st, pause=0.15)
         self.play(ed.clear_pointer())
         with self.voice(N["ph9"], caption=CAP["ph9"]):
             self.play(Circumscribe(sh.content[-1], color=ACCENT, buff=0.06))
@@ -686,7 +686,7 @@ class PrintingClassWay(CourseScene):
         ]
         for r in rows:
             r.arrange(RIGHT, buff=0.3)
-        rows = VGroup(*rows).arrange(DOWN, buff=0.32, aligned_edge=LEFT)
+        rows = VGroup(*rows).arrange(DOWN, buff=0.26, aligned_edge=LEFT)
         if rows.width > 12.6:
             rows.scale_to_fit_width(12.6)
         rows.next_to(head, DOWN, buff=0.45)

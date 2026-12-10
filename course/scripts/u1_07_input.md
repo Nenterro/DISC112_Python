@@ -26,13 +26,13 @@ Each [tag] is one narration beat in the video.
 
 [ih2] Read it piece by piece. The first word is prompt. That's the text input shows before it waits, like Customer name, in our program.
 
-[ih3] Equals, and two quotes with nothing between them, is an empty string. It means the prompt can be left out. Then there's no message at all.
+[ih3] Equals, and two quotes with nothing between them, is an empty string: text with nothing in it. It means the prompt can be left out. Then the prompt is empty, so no message is shown at all.
 
 [ih4] The slash after it means: write the prompt straight into the brackets, the way we did. Don't write prompt equals in front of it. Python won't accept that.
 
 [ih5] The second line: read a string from standard input. Standard input is what the user types, and it comes back as a string.
 
-[ih6] The trailing newline is stripped. The newline is the Enter key the user presses at the end. Stripped means removed. That's what you saw a moment ago: the Enter key isn't kept.
+[ih6] The trailing newline is stripped. When the user presses Enter, a newline goes on the end of what they typed. Stripped means removed. So input gives back only the characters typed before Enter. That's what you saw a moment ago.
 
 [ih7] Let's leave the prompt out. Close the bracket, and the calltip closes. Press Enter. There's no message, just a waiting cursor.
 

@@ -627,97 +627,97 @@ Watch the types.
 Pause the video now.
 
 158
-00:09:24,633 --> 00:09:25,475
+00:09:24,617 --> 00:09:25,459
 Let's check.
 
 159
-00:09:25,475 --> 00:09:29,544
+00:09:25,459 --> 00:09:29,527
 Line one shows the prompt Item, and the user types Samosa.
 
 160
-00:09:29,544 --> 00:09:31,508
+00:09:29,527 --> 00:09:31,492
 item gets the string Samosa.
 
 161
-00:09:31,767 --> 00:09:36,617
+00:09:31,757 --> 00:09:36,607
 Line two: the user types thirty, and int turns it into the number thirty.
 
 162
-00:09:36,883 --> 00:09:38,949
+00:09:36,870 --> 00:09:38,936
 Line three: the user types four.
 
 163
-00:09:38,949 --> 00:09:42,758
+00:09:38,936 --> 00:09:42,745
 There's no int this time, so quantity gets the string four.
 
 164
-00:09:43,017 --> 00:09:45,461
+00:09:43,003 --> 00:09:45,448
 Line four: three strings, joined.
 
 165
-00:09:45,461 --> 00:09:46,202
+00:09:45,448 --> 00:09:46,189
 Samosa x4.
 
 166
-00:09:46,202 --> 00:09:49,092
+00:09:46,189 --> 00:09:49,078
 It works, because quantity is a string.
 
 167
-00:09:49,350 --> 00:09:55,844
+00:09:49,337 --> 00:09:55,830
 Line five: int of quantity gives the number four, so thirty times four is one hundred and twenty.
 
 168
-00:09:55,844 --> 00:09:59,325
+00:09:55,830 --> 00:09:59,312
 The quantity box itself still holds the string four.
 
 169
-00:09:59,583 --> 00:10:03,858
+00:09:59,570 --> 00:10:03,845
 Line six prints: Total: Rs. 120.
 
 170
-00:10:04,117 --> 00:10:06,803
+00:10:04,103 --> 00:10:06,789
 Samosa x4, and Total: Rs. 120.
 
 171
-00:10:06,803 --> 00:10:11,817
+00:10:06,789 --> 00:10:11,803
 If you spotted that quantity stayed a string, well done.
 
 172
-00:10:14,683 --> 00:10:15,468
+00:10:14,653 --> 00:10:15,438
 Let's recap.
 
 173
-00:10:15,468 --> 00:10:21,746
+00:10:15,438 --> 00:10:21,716
 input shows the prompt, waits for the user, and gives back exactly what they typed, as a string.
 
 174
-00:10:21,746 --> 00:10:24,558
+00:10:21,716 --> 00:10:24,528
 Always a string, even when it's all digits.
 
 175
-00:10:24,817 --> 00:10:29,615
+00:10:24,787 --> 00:10:29,585
 To get a number, convert it: int for whole numbers, float for decimals.
 
 176
-00:10:29,615 --> 00:10:32,792
+00:10:29,585 --> 00:10:32,762
 int refuses a decimal point, with a ValueError.
 
 177
-00:10:33,050 --> 00:10:39,900
+00:10:33,020 --> 00:10:39,870
 Digits as strings still join, so five, three and two can become five three two, with no error at all.
 
 178
-00:10:40,167 --> 00:10:44,265
+00:10:40,120 --> 00:10:44,218
 \n at the end of a prompt moves the typing to the next line.
 
 179
-00:10:44,265 --> 00:10:48,842
+00:10:44,218 --> 00:10:48,795
 Or print the question first, then call input() with empty brackets.
 
 180
-00:10:49,100 --> 00:10:51,747
+00:10:49,053 --> 00:10:51,700
 And the pattern: input, process, output.
 
 181
-00:10:51,747 --> 00:10:56,975
+00:10:51,700 --> 00:10:56,928
 In the next video, we'll fill in the process part, with real business formulas.

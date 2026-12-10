@@ -451,269 +451,277 @@ The calltip closes at the closing bracket.
 Run it.
 
 114
-00:06:54,967 --> 00:06:56,442
+00:07:00,317 --> 00:07:01,792
 Two prints, two lines.
 
 115
-00:06:56,442 --> 00:06:58,992
+00:07:01,792 --> 00:07:04,342
 The first print ended with a new line.
 
 116
-00:07:01,567 --> 00:07:07,434
+00:07:04,600 --> 00:07:10,467
 Now give end an empty string: comma, end=, and two quotes with nothing between them.
 
 117
-00:07:07,434 --> 00:07:08,342
+00:07:10,467 --> 00:07:11,375
 Run it again.
 
 118
-00:07:08,600 --> 00:07:10,734
+00:07:16,983 --> 00:07:19,117
 Total: Rs. 150, on one line.
 
 119
-00:07:10,734 --> 00:07:15,382
+00:07:19,117 --> 00:07:23,766
 The first print ended with nothing, so the second carried on.
 
 120
-00:07:15,382 --> 00:07:19,650
+00:07:23,766 --> 00:07:28,033
 The space before Rs came from the second print's quotes.
 
 121
-00:07:19,917 --> 00:07:25,973
+00:07:28,300 --> 00:07:34,357
 And print() with nothing in the brackets has no values, so it writes just its end, a new line.
 
 122
-00:07:25,973 --> 00:07:27,842
+00:07:34,357 --> 00:07:36,225
 That gives you an empty line.
 
 123
-00:07:28,100 --> 00:07:34,321
+00:07:36,483 --> 00:07:42,704
 Lab checks compare your output exactly, so every line ending counts, just like every space.
 
 124
-00:07:34,321 --> 00:07:36,235
+00:07:42,704 --> 00:07:44,619
 end is allowed in your labs.
 
 125
-00:07:36,235 --> 00:07:39,175
+00:07:44,619 --> 00:07:47,558
 Commas, sep and f-strings still lose marks.
 
 126
-00:07:40,433 --> 00:07:41,023
+00:07:48,817 --> 00:07:49,406
 Bug hunt.
 
 127
-00:07:41,023 --> 00:07:44,757
+00:07:49,406 --> 00:07:53,140
 This program should match the sample output on the right.
 
 128
-00:07:44,757 --> 00:07:45,608
+00:07:53,140 --> 00:07:53,992
 Let's run it.
 
 129
-00:07:52,433 --> 00:07:53,643
+00:08:00,817 --> 00:08:02,026
 No error message.
 
 130
-00:07:53,643 --> 00:07:58,480
+00:08:02,026 --> 00:08:06,863
 But compare the second line with the sample, character by character.
 
 131
-00:07:58,480 --> 00:08:01,040
+00:08:06,863 --> 00:08:09,424
 Price, colon, space, R s, full stop.
 
 132
-00:08:01,040 --> 00:08:04,384
+00:08:09,424 --> 00:08:12,767
 Then the sample has a space, before one twenty.
 
 133
-00:08:04,384 --> 00:08:05,308
+00:08:12,767 --> 00:08:13,692
 Ours doesn't.
 
 134
-00:08:05,567 --> 00:08:08,558
+00:08:13,950 --> 00:08:16,942
 The bug is inside the quotes on line four.
 
 135
-00:08:08,558 --> 00:08:13,615
+00:08:16,942 --> 00:08:21,999
 The text ends straight after the full stop, and str never adds a space.
 
 136
-00:08:13,615 --> 00:08:16,892
+00:08:21,999 --> 00:08:25,275
 The fix: put a space before the closing quote.
 
 137
-00:08:17,150 --> 00:08:18,082
+00:08:25,533 --> 00:08:26,465
 Run it again.
 
 138
-00:08:18,082 --> 00:08:20,950
+00:08:26,465 --> 00:08:29,333
 Now it matches, character for character.
 
 139
-00:08:30,950 --> 00:08:31,691
+00:08:39,333 --> 00:08:40,074
 Second bug.
 
 140
-00:08:31,691 --> 00:08:35,194
+00:08:40,074 --> 00:08:43,578
 Same program, but something is missing on line four.
 
 141
-00:08:35,194 --> 00:08:37,350
+00:08:43,578 --> 00:08:45,733
 Try to spot it before we run it.
 
 142
-00:08:37,617 --> 00:08:40,774
+00:08:46,000 --> 00:08:49,157
 Line three works, because item is a string.
 
 143
-00:08:40,774 --> 00:08:48,042
+00:08:49,157 --> 00:08:56,425
 Line four stops, with the TypeError from the last video: can only concatenate str, not int, to str.
 
 144
-00:08:50,517 --> 00:08:54,279
+00:08:58,900 --> 00:09:02,662
 price holds an int, and plus can't join it to text.
 
 145
-00:08:54,279 --> 00:08:56,492
+00:09:02,662 --> 00:09:04,875
 Wrap it in str, and run again.
 
 146
-00:09:06,567 --> 00:09:09,762
+00:09:14,950 --> 00:09:18,145
 Notice that line three never needed str.
 
 147
-00:09:09,762 --> 00:09:11,759
+00:09:18,145 --> 00:09:20,143
 item is already a string.
 
 148
-00:09:11,759 --> 00:09:13,517
+00:09:20,143 --> 00:09:21,900
 Only numbers need str.
 
 149
-00:09:14,783 --> 00:09:15,468
+00:09:23,167 --> 00:09:23,851
 Your turn.
 
 150
-00:09:15,468 --> 00:09:19,988
+00:09:23,851 --> 00:09:28,371
 Dry run this program, and write down exactly what the shell shows.
 
 151
-00:09:19,988 --> 00:09:22,658
+00:09:28,371 --> 00:09:31,042
 Every space and every full stop counts.
 
 152
-00:09:22,917 --> 00:09:24,817
+00:09:31,300 --> 00:09:33,200
 Pause the video now.
 
 153
-00:09:31,233 --> 00:09:32,303
+00:09:39,617 --> 00:09:40,686
 Let's check.
 
 154
-00:09:32,303 --> 00:09:34,708
+00:09:40,686 --> 00:09:43,092
 Line one: item gets Samosa.
 
 155
-00:09:34,967 --> 00:09:37,417
+00:09:43,350 --> 00:09:45,800
 Line two: price gets thirty.
 
 156
-00:09:38,317 --> 00:09:40,817
+00:09:46,700 --> 00:09:49,200
 Line three: quantity gets four.
 
 157
-00:09:41,667 --> 00:09:43,761
+00:09:50,050 --> 00:09:52,144
 Line four: thirty times four.
 
 158
-00:09:43,761 --> 00:09:46,217
+00:09:52,144 --> 00:09:54,600
 total gets one hundred and twenty.
 
 159
-00:09:46,483 --> 00:09:50,324
+00:09:54,867 --> 00:09:58,707
 Line five: Samosa, plus space x, plus the string four.
 
 160
-00:09:50,324 --> 00:09:51,035
+00:09:58,707 --> 00:09:59,418
 Samosa x4.
 
 161
-00:09:51,035 --> 00:09:57,008
+00:09:59,418 --> 00:10:05,392
 There's no space between the x and the four, because there's no space in the quotes.
 
 162
-00:09:57,267 --> 00:10:02,545
+00:10:05,650 --> 00:10:10,928
 Line six: Total colon, plus space R s dot space, plus one two zero.
 
 163
-00:10:02,545 --> 00:10:09,242
+00:10:10,928 --> 00:10:17,625
 Two text pieces, joined: Total: Rs. 120, with the space coming from the second piece.
 
 164
-00:10:09,500 --> 00:10:13,224
+00:10:17,883 --> 00:10:21,607
 Line seven: one hundred and twenty divided by two.
 
 165
-00:10:13,224 --> 00:10:16,650
+00:10:21,607 --> 00:10:25,033
 Divide always gives a float: sixty point zero.
 
 166
-00:10:16,917 --> 00:10:20,463
+00:10:25,300 --> 00:10:28,847
 Line eight: Share: Rs. 60.0.
 
 167
-00:10:20,463 --> 00:10:22,617
+00:10:28,847 --> 00:10:31,000
 str keeps the .0.
 
 168
-00:10:22,883 --> 00:10:23,896
+00:10:31,267 --> 00:10:32,279
 Samosa x4.
 
 169
-00:10:23,896 --> 00:10:25,415
+00:10:32,279 --> 00:10:33,799
 Total: Rs. 120.
 
 170
-00:10:25,415 --> 00:10:27,036
+00:10:33,799 --> 00:10:35,419
 Share: Rs. 60.0.
 
 171
-00:10:27,036 --> 00:10:30,783
+00:10:35,419 --> 00:10:39,167
 If you got the point zero, well done.
 
 172
-00:10:33,650 --> 00:10:34,523
+00:10:42,033 --> 00:10:42,907
 Let's recap.
 
 173
-00:10:34,523 --> 00:10:39,908
+00:10:42,907 --> 00:10:48,291
 str turns a number into a string, so it can be joined onto text with plus.
 
 174
-00:10:39,908 --> 00:10:41,800
+00:10:48,291 --> 00:10:50,183
 It doesn't change the box.
 
 175
-00:10:42,067 --> 00:10:52,192
+00:10:50,450 --> 00:11:00,575
 To build a message: split it into pieces, put the fixed text in quotes, with its spaces inside the quotes, wrap numbers in str, and join it all with plus.
 
 176
-00:10:52,450 --> 00:11:00,425
+00:11:00,833 --> 00:11:08,808
 str of a float keeps its decimal point, so a float like one fifty point zero prints as one fifty point zero.
 
 177
-00:11:00,683 --> 00:11:04,482
+00:11:09,067 --> 00:11:12,866
 Match the lab's sample output character for character.
 
 178
-00:11:04,482 --> 00:11:09,758
+00:11:12,866 --> 00:11:18,142
 And use + with str(): f-strings and commas only get one third of the marks.
 
 179
-00:11:10,017 --> 00:11:13,339
-So far, every value has been written in the code.
+00:11:18,400 --> 00:11:22,926
+end='' keeps the next print on the same line, and it's allowed.
 
 180
-00:11:13,339 --> 00:11:17,542
+00:11:22,926 --> 00:11:26,375
+print() with empty brackets gives an empty line.
+
+181
+00:11:26,633 --> 00:11:29,955
+So far, every value has been written in the code.
+
+182
+00:11:29,955 --> 00:11:34,158
 In the next video, your program will ask the user, with input.
