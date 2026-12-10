@@ -23,7 +23,10 @@ const PLAN = path.join(COURSE, 'COURSE_PLAN.md');
 const VIDEOS_DIR = path.join(COURSE, 'videos');
 const OUTPUT_DIR = path.join(COURSE, 'output');
 const MEDIA_DIR = path.join(VIDEOS_DIR, 'media', 'videos');
-const FINAL_DIR = path.join(COURSE, 'final');
+// FINAL_DIR can point elsewhere (e.g. the server's video folder, which holds only released finals).
+const FINAL_DIR = process.env.FINAL_DIR ? path.resolve(process.env.FINAL_DIR) : path.join(COURSE, 'final');
+// MEDIA_STAGE=0: don't copy MP4s into media-staging (the server serves them straight from FINAL_DIR).
+const STAGE = process.env.MEDIA_STAGE !== '0';
 const CHECKINS_DIR = path.join(COURSE, 'checkins');
 
 const OUT_JSON = path.join(PORTAL, 'src', 'generated', 'course.json');
@@ -177,7 +180,9 @@ for (const u of units) {
     v.checkins = readCheckins(src.stem, v.duration);
     if (v.checkins.length) checkinCount += v.checkins.length;
 
-    placeFile(mp4, path.join(STAGING, `${v.slug}.mp4`));
+    if (STAGE) placeFile(mp4, path.join(STAGING, `${v.slug}.mp4`));
+    // The file name the site asks MEDIA_BASE for: staged copies use the slug, server finals keep their stem.
+    v.file = STAGE ? `${v.slug}.mp4` : path.basename(mp4);
     v.available = true;
     v.draft = !FINAL_QUALITIES.has(quality);
     v.quality = quality;

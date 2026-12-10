@@ -2,7 +2,7 @@
 // conversation: this device stores it, full content blocks included (thinking blocks
 // too, unchanged), and sends it with every question.
 //
-//   VITE_TUTOR_URL   where the service is, e.g. https://tutor.example.com. Unset: no tutor.
+//   VITE_TUTOR_URL   where the service is, e.g. https://tutor.example.com, or "/" for the same site. Unset: no tutor.
 //
 // Stored per device (localStorage):
 //   disc112.device.v1      a random id (no login); the service only sends a hash of it on
@@ -16,8 +16,10 @@ import { allVideos, findVideo } from './course';
 import { getAllCheckins, getAllProgress, getOnboarding } from './progress';
 import { scoreFor } from './checkins';
 
-export const TUTOR_URL = (import.meta.env.VITE_TUTOR_URL || '').replace(/\/$/, '');
-export const TUTOR_ON = !!TUTOR_URL;
+// "/" means the tutor is served by the same site (the server's nginx proxies /api/tutor).
+const RAW_TUTOR_URL = import.meta.env.VITE_TUTOR_URL || '';
+export const TUTOR_URL = RAW_TUTOR_URL.replace(/\/$/, '');
+export const TUTOR_ON = RAW_TUTOR_URL !== '';
 
 export const BROWSER_TOOLS = new Set(['read_student_file', 'propose_file', 'seek_video']);
 

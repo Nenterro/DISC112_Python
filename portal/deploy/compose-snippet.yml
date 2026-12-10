@@ -1,0 +1,19 @@
+# Added to ~/Docker/docker-compose.yml on the home server (services: section).
+  disc112-site:
+    image: nginx:alpine
+    container_name: disc112-site
+    restart: unless-stopped
+    ports: ["8775:80"]
+    volumes:
+      - /home/huzaifa/disc112/portal/dist:/usr/share/nginx/html:ro
+      - /home/huzaifa/disc112/portal/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /media/huzaifa/JJHHNR/DISC112/videos:/videos:ro
+    depends_on: [disc112-tutor]
+
+  disc112-tutor:
+    build: /home/huzaifa/disc112/portal/tutor-server
+    container_name: disc112-tutor
+    restart: unless-stopped
+    env_file: [/home/huzaifa/disc112-secrets/tutor.env]   # ANTHROPIC_API_KEY=... (not in git)
+    environment: [TZ=Asia/Karachi, TUTOR_WARM=0]
+    expose: ["8787"]

@@ -1,7 +1,7 @@
 import course from '../generated/course.json';
 
 export const MEDIA_BASE = (import.meta.env.VITE_MEDIA_BASE || '/media').replace(/\/$/, '');
-export const videoSrc = (v) => `${MEDIA_BASE}/${v.slug}.mp4`;
+export const videoSrc = (v) => `${MEDIA_BASE}/${encodeURIComponent(v.file || `${v.slug}.mp4`)}`;
 export const captionsSrc = (v) => `/captions/${v.slug}.vtt`;
 
 // The three groups inside each unit (instructor decision, 2026-12-10):
