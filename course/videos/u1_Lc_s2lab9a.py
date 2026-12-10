@@ -45,7 +45,8 @@ N = dict(
     lab4="That leaves assignments two, four and five, and the profit margin analyzer. Those are this video.",
     lab5="This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. "
          "When a problem is finished, switch it off with three quotes before it and three after it, "
-         "so it doesn't run while you work on the next one.",
+         "so it doesn't run while you work on the next one. Before you submit, take all the quotes out again, "
+         "so every problem runs.",
     lab6="One note on the file name. The sheet's heading says Lab 10, and its example starts with L ten. "
          "But this is the Lab 9A sheet, so name your file L nine A, dash, your roll number.",
     # ---- A2
@@ -258,7 +259,7 @@ N = dict(
     bpd="The fix: divide by selling price. Twenty point zero percent again.",
     # ---- recap
     rc1="Let's recap Lab 9A. One file, with a heading for each problem, and three quotes to switch off the ones "
-        "you've finished.",
+        "you've finished while you work. Before you submit, remove them all, so every problem runs.",
     rc2="When a value can't come from the user, like the current year or the exchange rate, store it in a variable "
         "at the top, so it's easy to change.",
     rc3="A long message can be built in pieces, each in its own variable, then joined in one print.",
@@ -400,6 +401,12 @@ class S2Lab9AGuide(NarratedScene):
     def clear(self, *mobs):
         self.play(FadeOut(Group(*mobs)))
 
+    def at(self, t0, dur, text, phrase):
+        """Wait until roughly when `phrase` is spoken in a beat that started at t0 (by its position in the text)."""
+        left = t0 + dur * text.index(phrase) / len(text) - self.renderer.time
+        if left > 0.05:
+            self.wait(left)
+
     def clear_all(self, keep_tracker=True):
         mobs = [m for m in self.mobjects if not (keep_tracker and m is self.tr)]
         if mobs:
@@ -483,14 +490,32 @@ class S2Lab9AGuide(NarratedScene):
             self.play(*[FadeIn(rows[i][1]) for i in (1, 3, 4, 5)])
             self.play(*[Circumscribe(rows[i][0], color=ACCENT, buff=0.06) for i in (1, 3, 4, 5)])
         self.clear(head, rows)
-        demo = HEAD + "# Assignment 2: Age Is Just A Number\n'''\nthis_year = 2026\n...\n'''\n\n# Assignment 4: Currency Converter\n"
-        ed = IdleEditor(HEAD + "# Assignment 2: Age Is Just A Number\nthis_year = 2026\n\n# Assignment 4: Currency Converter\n",
-                        FILE, width=9.0, font_size=26, menu=True, min_lines=9).move_to(DOWN * 0.2)
-        with self.voice(N["lab5"]):
+        a2h, a4h = "# Assignment 2: Age Is Just A Number\n", "# Assignment 4: Currency Converter\n"
+        on_code = HEAD + a2h + "this_year = 2026\n# (the rest of Assignment 2)\n\n" + a4h
+        off_code = HEAD + "'''\n" + a2h + "this_year = 2026\n# (the rest of Assignment 2)\n'''\n\n" + a4h
+
+        def demo_ed(code):
+            e = IdleEditor(code, FILE, width=9.0, font_size=22, menu=True, min_lines=11)
+            return e.move_to([0, 0, 0]).align_to([0, TOP - 0.75, 0], UP)
+        ed = demo_ed(on_code)
+        txt = N["lab5"]
+        with self.voice(txt) as dur:
+            t0 = self.renderer.time
             self.play(FadeIn(ed))
+            self.at(t0, dur, txt, "your name and ID")
             self.play(Create(r := ed.span(1, 0, 16)), Create(r2 := ed.span(2, 0, 17)))
-            self.play(Create(r3 := VGroup(ed.span(5, 0, 36), ed.span(8, 0, 34))))
-            self.play(FadeOut(VGroup(r, r2, r3)))
+            self.at(t0, dur, txt, "Then a heading")
+            self.play(FadeOut(VGroup(r, r2)), Create(r3 := VGroup(ed.span(5, 0, 36), ed.span(9, 0, 34))))
+            self.at(t0, dur, txt, "switch it off")
+            ed_off = demo_ed(off_code)
+            self.play(FadeOut(r3), FadeOut(ed), FadeIn(ed_off))
+            self.play(Create(q := VGroup(ed_off.span(5, 0, 3), ed_off.span(9, 0, 3))))
+            self.at(t0, dur, txt, "Before you submit")
+            ed_on = demo_ed(on_code)
+            note = caption("Before you submit:  take out every  ''',  so every problem runs", 26, ACCENT)
+            note.move_to([0, TOP - 0.35, 0])
+            self.play(FadeOut(q), FadeOut(ed_off), FadeIn(ed_on), FadeIn(note, shift=DOWN * 0.2))
+        ed = VGroup(ed_on, note)
         head2 = self.head("The file name")
         sheet = VGroup(caption("The sheet's heading:", 26, MUTED), caption("DISC 112 - Lab 10", 30, INK),
                        caption("its example:", 26, MUTED), Text("L10-2027-11-001", font=MONO, font_size=30, color=INK)
@@ -1174,6 +1199,8 @@ class S2Lab9AGuide(NarratedScene):
         rows = [
             VGroup(caption("One file:", 26), code_chip("L9A-2029-11-001.py", 22),
                    caption("a # heading per problem,", 26), code_chip("'''", 22), caption("to switch off", 26)),
+            VGroup(caption("Before you submit:  remove every", 26, ACCENT), code_chip("'''", 22),
+                   caption(",  so every problem runs", 26, ACCENT)),
             VGroup(code_chip("this_year = 2026", 22), code_chip("rate = 277.19", 22),
                    caption("fixed values in a box at the top", 26)),
             VGroup(code_chip("print(sentence1 + ' ' + sentence2)", 22), caption("long messages in pieces", 26)),
@@ -1184,13 +1211,17 @@ class S2Lab9AGuide(NarratedScene):
         ]
         for r in rows:
             r.arrange(RIGHT, buff=0.25)
-        rows = VGroup(*rows).arrange(DOWN, buff=0.28, aligned_edge=LEFT).next_to(head, DOWN, buff=0.4)
+        rows = VGroup(*rows).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(head, DOWN, buff=0.35)
         if rows.width > 13.2:
             rows.scale_to_fit_width(13.2)
         self.play(FadeIn(head))
-        for key, i in (("rc1", 0), ("rc2", 1), ("rc3", 2), ("rc4", 3), ("rc5", 4), ("rc6", 5), ("rc6b", 6)):
-            with self.voice(N[key]):
+        for key, i in (("rc1", 0), ("rc2", 2), ("rc3", 3), ("rc4", 4), ("rc5", 5), ("rc6", 6), ("rc6b", 7)):
+            with self.voice(N[key]) as dur:
+                t0 = self.renderer.time
                 self.play(FadeIn(rows[i], shift=RIGHT * 0.3), run_time=0.7)
+                if key == "rc1":
+                    self.at(t0, dur, N[key], "Before you submit")
+                    self.play(FadeIn(rows[1], shift=RIGHT * 0.3), run_time=0.7)
         nxt = caption("Next:  Unit 2 · Comparisons, if and else", 30, MUTED).to_edge(DOWN, buff=0.5)
         with self.voice(N["rc7"]):
             self.play(FadeIn(nxt))

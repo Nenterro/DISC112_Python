@@ -2772,21 +2772,21 @@ Each [tag] is one narration beat in the video.
 [rc7] Next: the guide for Section 2, Lab 9A.
 
 ### Video L1c: S2 Lab 9A guide (Age, Currency, Weekdays, Profit)
-Unit 1 · lab · video_id "L1c" · length 22:55
+Unit 1 · lab · video_id "L1c" · length 22:46
 Chapters (start time, title):
 - 0:00 Intro
 - 0:24 What's in this lab
-- 1:28 A2: Age is just a number
-- 4:40 A2: build
-- 6:07 A2: check
-- 8:08 A2 bug hunt: a missing str()
-- 9:16 A4: Currency converter
-- 11:57 A4 bug hunt: int() or float()?
-- 12:38 A5: Weekdays
-- 15:19 A5 bug hunt: day zero
-- 18:06 Profit margin analyzer
-- 20:39 Profit margin bug hunt
-- 21:55 Recap
+- 1:27 A2: Age is just a number
+- 4:39 A2: build
+- 6:05 A2: check
+- 8:05 A2 bug hunt: a missing str()
+- 9:12 A4: Currency converter
+- 11:52 A4 bug hunt: int() or float()?
+- 12:33 A5: Weekdays
+- 15:13 A5 bug hunt: day zero
+- 17:59 Profit margin analyzer
+- 20:31 Profit margin bug hunt
+- 21:46 Recap
 
 Narration script (each [tag] is one narration beat, in order):
 
@@ -2808,7 +2808,7 @@ Each [tag] is one narration beat in the video.
 
 [lab4] That leaves assignments two, four and five, and the profit margin analyzer. Those are this video.
 
-[lab5] This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one.
+[lab5] This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one. Before you submit, take all the quotes out again, so every problem runs.
 
 [lab6] One note on the file name. The sheet's heading says Lab 10, and its example starts with L ten. But this is the Lab 9A sheet, so name your file L nine A, dash, your roll number.
 
@@ -3042,7 +3042,7 @@ Each [tag] is one narration beat in the video.
 
 [bpd] The fix: divide by selling price. Twenty point zero percent again.
 
-[rc1] Let's recap Lab 9A. One file, with a heading for each problem, and three quotes to switch off the ones you've finished.
+[rc1] Let's recap Lab 9A. One file, with a heading for each problem, and three quotes to switch off the ones you've finished while you work. Before you submit, remove them all, so every problem runs.
 
 [rc2] When a value can't come from the user, like the current year or the exchange rate, store it in a variable at the top, so it's easy to change.
 

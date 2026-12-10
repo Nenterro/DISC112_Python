@@ -14,11 +14,11 @@ Each [tag] is one narration beat in the video.
 
 [su3] At the top go your name and ID, as comments. Then a heading comment before each task, like hash Task 1.
 
-[su4] All the tasks go in this one file. When you finish a task, you switch it off with three single quotes, the way the lab sheet shows. We'll do that after Task 1.
+[su4] All the tasks go in this one file. When you finish a task, you switch it off with three single quotes, so it doesn't run while you work on the next one. We'll do that after Task 1.
 
 [su5] Two rules on the lab sheet cost marks if you miss them. First, use proper prompts and messages, and give your variables sensible names.
 
-[su6] Second, write your code the way it was taught in class. Output is built with plus and str. If you use an f-string, or commas inside print, you only get one third of the marks, even if the output looks right.
+[su6] Second, write your code the way it was taught in class. Output is built with plus and str. The sheet shows two other ways of printing. You haven't learned them, and you don't need them: they only get one third of the marks, even if the output looks right.
 
 [su7] And for every task, we'll follow the six steps.
 
@@ -80,11 +80,11 @@ Each [tag] is one narration beat in the video.
 
 [bg5] Run it again, and the message matches the sheet.
 
-[off1] Task one is finished, so let's switch it off, as the lab sheet shows. Three single quotes on a line above the Task 1 heading, and three more after its last line.
+[off1] Task one is finished, so let's switch it off for now. Three single quotes on a line above the Task 1 heading, and three more after its last line.
 
 [off2] Everything in between turns green. It's now just a block of text, so none of it runs. Below it, we add the heading for Task 2.
 
-[off3] Run it now, and nothing from Task 1 appears. When your work is marked, the quotes are removed to run each task.
+[off3] Run it now, and nothing from Task 1 appears. Before you submit, you'll take these quotes out again, so every task runs.
 
 [t2a] Task two. Step one: understand. Take three numbers from the user, and print their total.
 
@@ -184,9 +184,9 @@ Each [tag] is one narration beat in the video.
 
 [wr2] The file is named L eight, dash, your roll number, and saved in your DISC112 Labs folder. Your name and ID are at the top, with a heading for each task.
 
-[wr3] Finished tasks are switched off with three single quotes. Prompts and messages make sense, and variable names say what they hold.
+[wr3] Every task is switched back on: delete all the three-quote lines, then run the whole file once to check. Prompts and messages make sense, and variable names say what they hold.
 
-[wr4] Output is built the class way, with plus and str. No f-strings, and no commas in print.
+[wr4] Output is built the class way, with plus and str. No other print styles, and no commas in print.
 
 [wr5] Then submit your dot p y file on LMS, in the folder for this lab.
 

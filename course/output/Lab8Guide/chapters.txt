@@ -1,15 +1,15 @@
 0:00 Intro
 0:20 Setting up your lab file
-1:28 Task 1: Understand the task
-2:21 Task 1: Break it down, patterns, plan
-3:20 Task 1: Build
-4:21 Task 1: Check
-5:02 Task 1: Bug hunt (missing spaces)
-5:44 Switching Task 1 off with '''
-6:13 Task 2: Understand the task
-8:34 Task 2: Break it down, patterns, plan
-9:10 Task 2: Build
-10:26 Task 2: Check
-11:31 Task 2: Bug hunt (the 532 bug)
-12:57 Wrap-up and submitting
-13:42 Recap
+1:31 Task 1: Understand the task
+2:24 Task 1: Break it down, patterns, plan
+3:22 Task 1: Build
+4:23 Task 1: Check
+5:05 Task 1: Bug hunt (missing spaces)
+5:47 Switching Task 1 off with '''
+6:15 Task 2: Understand the task
+8:36 Task 2: Break it down, patterns, plan
+9:12 Task 2: Build
+10:28 Task 2: Check
+11:33 Task 2: Bug hunt (the 532 bug)
+12:59 Wrap-up and submitting
+13:48 Recap

@@ -30,12 +30,12 @@ N = dict(
         "that's L eight, dash, twenty twenty nine, dash, eleven, dash, zero zero one, dot p y.",
     su3="At the top go your name and ID, as comments. Then a heading comment before each task, like hash Task 1.",
     su4="All the tasks go in this one file. When you finish a task, you switch it off with three single quotes, "
-        "the way the lab sheet shows. We'll do that after Task 1.",
+        "so it doesn't run while you work on the next one. We'll do that after Task 1.",
     su5="Two rules on the lab sheet cost marks if you miss them. First, use proper prompts and messages, "
         "and give your variables sensible names.",
     su6="Second, write your code the way it was taught in class. Output is built with plus and str. "
-        "If you use an f-string, or commas inside print, you only get one third of the marks, "
-        "even if the output looks right.",
+        "The sheet shows two other ways of printing. You haven't learned them, and you don't need them: "
+        "they only get one third of the marks, even if the output looks right.",
     su7="And for every task, we'll follow the six steps.",
     # ---- task 1: understand
     t1a="Task one. Step one: understand. Here's what the task asks, in short.",
@@ -89,12 +89,12 @@ N = dict(
     bg4="The fix: put the spaces inside the quotes. One after is, and one on each side of the second piece of text.",
     bg5="Run it again, and the message matches the sheet.",
     # ---- switching task 1 off
-    off1="Task one is finished, so let's switch it off, as the lab sheet shows. "
+    off1="Task one is finished, so let's switch it off for now. "
          "Three single quotes on a line above the Task 1 heading, and three more after its last line.",
     off2="Everything in between turns green. It's now just a block of text, so none of it runs. "
          "Below it, we add the heading for Task 2.",
-    off3="Run it now, and nothing from Task 1 appears. When your work is marked, "
-         "the quotes are removed to run each task.",
+    off3="Run it now, and nothing from Task 1 appears. Before you submit, you'll take these quotes out again, "
+         "so every task runs.",
     # ---- task 2: understand
     t2a="Task two. Step one: understand. Take three numbers from the user, and print their total.",
     t2b="The sheet is specific. Make three variables, named sensibly, and start each one at zero. That's three marks.",
@@ -175,9 +175,10 @@ N = dict(
     wr1="That's tasks one and two. Before you submit, check this list.",
     wr2="The file is named L eight, dash, your roll number, and saved in your DISC112 Labs folder. "
         "Your name and ID are at the top, with a heading for each task.",
-    wr3="Finished tasks are switched off with three single quotes. Prompts and messages make sense, "
+    wr3="Every task is switched back on: delete all the three-quote lines, then run the whole file once to check. "
+        "Prompts and messages make sense, "
         "and variable names say what they hold.",
-    wr4="Output is built the class way, with plus and str. No f-strings, and no commas in print.",
+    wr4="Output is built the class way, with plus and str. No other print styles, and no commas in print.",
     wr5="Then submit your dot p y file on LMS, in the folder for this lab.",
     wr6="Tasks three, four and five need decisions: if, elif and else. That's unit two. "
         "Once you've watched it, come back for the guide to those tasks.",
@@ -525,9 +526,9 @@ class Lab8Guide(NarratedScene):
         with self.beat("su6"):
             self.at("Output is built")
             self.play(FadeIn(good, shift=RIGHT * 0.2))
-            self.at("If you use an f-string")
+            self.at("The sheet shows")
             self.play(FadeIn(bad1, shift=RIGHT * 0.2))
-            self.at("or commas")
+            self.at("ways of printing")
             self.play(FadeIn(bad2, shift=RIGHT * 0.2))
             self.at("one third")
             self.play(Circumscribe(VGroup(bad1[2], bad2[2]), color=RED, buff=0.08))
@@ -1194,8 +1195,8 @@ class Lab8Guide(NarratedScene):
         head = caption("Before you submit", 40, ACCENT).to_edge(UP, buff=0.5)
         items = [
             ("wr2", ["File:  L8-<roll number>.py  in your DISC112 Labs folder", "Name and ID at the top;  # Task headings"]),
-            ("wr3", ["Finished tasks switched off with '''", "Clear prompts and messages;  names that say what they hold"]),
-            ("wr4", ["Output with + and str()  ·  no f-strings, no commas in print"]),
+            ("wr3", ["Every task switched back on (no ''' left)", "Clear prompts and messages;  names that say what they hold"]),
+            ("wr4", ["Output with + and str()  ·  no other print styles, no commas in print"]),
             ("wr5", ["Submit the .py file on LMS"]),
         ]
         rows = VGroup()
@@ -1216,7 +1217,7 @@ class Lab8Guide(NarratedScene):
                     self.play(FadeIn(rows[k], shift=RIGHT * 0.2), run_time=0.6)
                     k += 1
                 if key == "wr4":
-                    self.at("No f-strings")
+                    self.at("No other print styles")
                     self.play(Circumscribe(rows[k - 1], color=ACCENT, buff=0.08))
         later = VGroup(caption("Tasks 3, 4 and 5:  if, elif and else", 30, ACCENT),
                        caption("Unit 2, then the guide L2a", 26, MUTED)).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.5)

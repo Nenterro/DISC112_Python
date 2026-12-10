@@ -16,7 +16,7 @@ Each [tag] is one narration beat in the video.
 
 [lab4] That leaves assignments two, four and five, and the profit margin analyzer. Those are this video.
 
-[lab5] This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one.
+[lab5] This lab uses one file for everything. At the top, your name and ID. Then a heading comment for each problem. When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one. Before you submit, take all the quotes out again, so every problem runs.
 
 [lab6] One note on the file name. The sheet's heading says Lab 10, and its example starts with L ten. But this is the Lab 9A sheet, so name your file L nine A, dash, your roll number.
 
@@ -250,7 +250,7 @@ Each [tag] is one narration beat in the video.
 
 [bpd] The fix: divide by selling price. Twenty point zero percent again.
 
-[rc1] Let's recap Lab 9A. One file, with a heading for each problem, and three quotes to switch off the ones you've finished.
+[rc1] Let's recap Lab 9A. One file, with a heading for each problem, and three quotes to switch off the ones you've finished while you work. Before you submit, remove them all, so every problem runs.
 
 [rc2] When a value can't come from the user, like the current year or the exchange rate, store it in a variable at the top, so it's easy to change.
 

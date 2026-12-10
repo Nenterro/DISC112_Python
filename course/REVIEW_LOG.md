@@ -173,3 +173,10 @@
 - Ruling B: students switch every task back on themselves. su4 (1:05) explains ''' as "so it doesn't run while you work on the next one". off1 dropped "as the lab sheet shows" (5:47). off3 (6:09) now says "Before you submit, you'll take these quotes out again, so every task runs". The wrap-up has a new wr3 and checklist row "Every task switched back on (no ''' left)" (13:14). The wrap-up shows no final file, so nothing else changed. The PREFIX2 line numbers (Task 2 from line 17) are for the in-progress file and still hold.
 - Checks: layout_issues empty, edge_scan clean, all 28 contact sheets looked at, sync spot-checked, programs re-run (the full file with both tasks on gives both outputs).
 - Final 14:30, final/u1_La_lab8.mp4. Script re-exported.
+
+## L1c S2 Lab 9A guide: ruling on switching problems back on (2026-12-10)
+- lab5 (0:54): new narration ends "Before you submit, take all the quotes out again, so every problem runs." The picture now matches it. The demo file shows the header and two headings, then switches A2 off with ''' (the ''' lines are outlined). At "Before you submit" (1:09) the quotes go away again, and a note appears under the step tracker: "Before you submit: take out every ''', so every problem runs". The demo used to show no ''' at all.
+- rc1 (21:46): new narration. The recap has a new second row "Before you submit: remove every ''', so every problem runs", shown at that phrase (21:56). Row spacing is tightened so all 8 rows and the Next line fit.
+- The video has no wrap-up or checklist card, so nothing else changed. No f-string mentions anywhere (checked with grep).
+- Checks: layout_issues empty, edge_scan clean, all 43 contact sheets looked at, sync checked against captions.srt, all four programs re-run.
+- Final 22:50, final/u1_Lc_s2lab9a.mp4. Script re-exported.
