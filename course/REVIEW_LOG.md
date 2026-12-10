@@ -142,3 +142,9 @@
 - Fixed and accepted, 11:00. **1.7 done.**
   - Newline-stripping wording made literal; '' shown as a code chip.
   - 6 Indicate calls removed; good-prompts spacing fixed.
+
+### 1.9 final pass (a05f9dd45a47e77fb)
+- Fixed and accepted, 12:21. **1.9 done.**
+  - Caret teaching replaced with reading bottom up and finding the spot in the code line. The crash is fixed.
+  - Tab beat verified; pacing outlines added.
+  - Checked that IDLE 3.14's run.py also drops carets, so the r4b line holds for 3.12+.

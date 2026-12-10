@@ -7,753 +7,753 @@ So far, when Python stopped with red text, we fixed the problem and moved on.
 In this video, you'll learn to read those messages properly.
 
 3
-00:00:09,467 --> 00:00:12,432
+00:00:09,425 --> 00:00:12,390
 An error message isn't Python telling you off.
 
 4
-00:00:12,432 --> 00:00:18,361
+00:00:12,390 --> 00:00:18,320
 It tells you three useful things: what went wrong, on which line, and the code on that line.
 
 5
-00:00:18,361 --> 00:00:21,842
+00:00:18,320 --> 00:00:21,800
 Once you can read it, most errors take seconds to fix.
 
 6
-00:00:23,133 --> 00:00:24,930
+00:00:23,058 --> 00:00:24,855
 Here's a small order program.
 
 7
-00:00:24,930 --> 00:00:29,576
+00:00:24,855 --> 00:00:29,501
 It asks for the price and the quantity, works out the total, and prints it.
 
 8
-00:00:29,576 --> 00:00:34,283
+00:00:29,501 --> 00:00:34,208
 Let's run it, with a price of two hundred and fifty, and a quantity of four.
 
 9
-00:00:34,800 --> 00:00:36,711
+00:00:34,625 --> 00:00:36,536
 Line one: the price prompt.
 
 10
-00:00:36,711 --> 00:00:39,825
+00:00:36,536 --> 00:00:39,650
 The user types two fifty, and int stores it.
 
 11
-00:00:40,133 --> 00:00:42,633
+00:00:39,908 --> 00:00:42,408
 Line two: the quantity, four.
 
 12
-00:00:44,333 --> 00:00:47,614
+00:00:44,058 --> 00:00:47,339
 Line three: total gets price times quantity.
 
 13
-00:00:47,614 --> 00:00:48,583
+00:00:47,339 --> 00:00:48,308
 One thousand.
 
 14
-00:00:48,867 --> 00:00:49,625
+00:00:48,575 --> 00:00:49,334
 Line four.
 
 15
-00:00:49,625 --> 00:00:53,267
+00:00:49,334 --> 00:00:52,975
 Python stops, and the shell fills with red text.
 
 16
-00:00:53,533 --> 00:00:55,264
+00:00:53,242 --> 00:00:54,973
 Look at what's above the red.
 
 17
-00:00:55,264 --> 00:00:58,726
+00:00:54,973 --> 00:00:58,435
 The two prompts, and what the user typed, are still there.
 
 18
-00:00:58,726 --> 00:01:01,591
+00:00:58,435 --> 00:01:01,300
 Lines one to three ran, top to bottom, as usual.
 
 19
-00:01:01,591 --> 00:01:05,471
+00:01:01,300 --> 00:01:05,180
 Python only stopped when it reached a line it couldn't carry out.
 
 20
-00:01:05,471 --> 00:01:08,933
+00:01:05,180 --> 00:01:08,642
 If there were more lines after it, none of them would run.
 
 21
-00:01:11,200 --> 00:01:13,943
+00:01:10,908 --> 00:01:13,652
 This whole red message is called a traceback.
 
 22
-00:01:13,943 --> 00:01:18,150
+00:01:13,652 --> 00:01:17,858
 It has four parts, and the best way to read it is from the bottom up.
 
 23
-00:01:18,467 --> 00:01:20,253
+00:01:18,108 --> 00:01:19,895
 Start with the last line.
 
 24
-00:01:20,253 --> 00:01:23,754
+00:01:19,895 --> 00:01:23,396
 Before the colon is the type of error: TypeError.
 
 25
-00:01:23,754 --> 00:01:29,042
+00:01:23,396 --> 00:01:28,683
 After the colon is the message: can only concatenate str, not int, to str.
 
 26
-00:01:29,333 --> 00:01:30,955
+00:01:28,942 --> 00:01:30,563
 Concatenate means join.
 
 27
-00:01:30,955 --> 00:01:34,761
+00:01:30,563 --> 00:01:34,370
 So the message says: you can only join text onto text.
 
 28
-00:01:34,761 --> 00:01:37,158
+00:01:34,370 --> 00:01:36,767
 And here, Python was given an int.
 
 29
-00:01:37,467 --> 00:01:41,739
+00:01:37,025 --> 00:01:41,297
 The line above shows the code that failed, copied from your file.
 
 30
-00:01:41,739 --> 00:01:45,288
+00:01:41,297 --> 00:01:44,846
 IDLE doesn't mark the exact spot, so find it yourself.
 
 31
-00:01:45,288 --> 00:01:50,545
+00:01:44,846 --> 00:01:50,104
 The message is about joining, so look for the plus: that's the join that failed.
 
 32
-00:01:50,545 --> 00:01:56,592
+00:01:50,104 --> 00:01:56,150
 On its left is the text, Total, Rs. On its right is total, which holds the int one thousand.
 
 33
-00:01:56,867 --> 00:02:01,584
+00:01:56,408 --> 00:02:01,126
 If you run Python outside IDLE, you may see little marks under this line.
 
 34
-00:02:01,584 --> 00:02:02,942
+00:02:01,126 --> 00:02:02,483
 IDLE leaves them out.
 
 35
-00:02:03,800 --> 00:02:08,451
+00:02:03,242 --> 00:02:07,893
 Above that, the File line says which file, and which line number: line four.
 
 36
-00:02:08,451 --> 00:02:12,062
+00:02:07,893 --> 00:02:11,503
 The words 'in module' just mean the main part of your file.
 
 37
-00:02:12,062 --> 00:02:13,775
+00:02:11,503 --> 00:02:13,217
 You can ignore them for now.
 
 38
-00:02:14,067 --> 00:02:18,915
+00:02:13,475 --> 00:02:18,324
 And the first line, Traceback, most recent call last, is just a heading.
 
 39
-00:02:18,915 --> 00:02:21,542
+00:02:18,324 --> 00:02:20,950
 It says: here's the trail to the error.
 
 40
-00:02:21,867 --> 00:02:27,242
+00:02:21,208 --> 00:02:26,583
 So read it from the bottom: what went wrong, then the code that failed, then the line number.
 
 41
-00:02:31,600 --> 00:02:33,974
+00:02:30,525 --> 00:02:32,899
 IDLE can take you straight to the line.
 
 42
-00:02:33,974 --> 00:02:38,600
+00:02:32,899 --> 00:02:37,525
 Right-click on the File line in the shell, and choose Go to file slash line.
 
 43
-00:02:38,933 --> 00:02:42,258
+00:02:37,775 --> 00:02:41,100
 IDLE opens the file, and selects that line.
 
 44
-00:02:42,533 --> 00:02:47,220
+00:02:41,358 --> 00:02:46,045
 By the way, IDLE doesn't show line numbers in the editor unless you ask.
 
 45
-00:02:47,220 --> 00:02:52,883
+00:02:46,045 --> 00:02:51,708
 To get them, like in our pictures, open the Options menu, and choose Show Line Numbers.
 
 46
-00:02:53,200 --> 00:02:58,711
+00:02:51,958 --> 00:02:57,469
 Now the fix for this TypeError: turn the number into text with str, the class way.
 
 47
-00:02:58,711 --> 00:03:00,525
+00:02:57,469 --> 00:02:59,283
 Run it again, and it works.
 
 48
-00:03:08,067 --> 00:03:10,861
+00:03:06,442 --> 00:03:09,236
 You met NameError in video one point two.
 
 49
-00:03:10,861 --> 00:03:12,019
+00:03:09,236 --> 00:03:10,394
 Here it is again.
 
 50
-00:03:12,019 --> 00:03:13,042
+00:03:10,394 --> 00:03:11,417
 Let's run this.
 
 51
-00:03:22,133 --> 00:03:23,512
+00:03:20,192 --> 00:03:21,571
 Bottom line first.
 
 52
-00:03:23,512 --> 00:03:26,423
+00:03:21,571 --> 00:03:24,481
 NameError: name 'totl' is not defined.
 
 53
-00:03:26,423 --> 00:03:28,108
+00:03:24,481 --> 00:03:26,167
 Did you mean: 'total'?
 
 54
-00:03:28,400 --> 00:03:32,707
+00:03:26,425 --> 00:03:30,732
 Python looked for a box labelled totl, and there isn't one.
 
 55
-00:03:32,707 --> 00:03:36,211
+00:03:30,732 --> 00:03:34,236
 In the code line above, there it is, inside str.
 
 56
-00:03:36,211 --> 00:03:37,598
+00:03:34,236 --> 00:03:35,623
 It's a typing slip.
 
 57
-00:03:37,598 --> 00:03:39,350
+00:03:35,623 --> 00:03:37,375
 The box is called total.
 
 58
-00:03:40,067 --> 00:03:43,729
+00:03:38,025 --> 00:03:41,687
 Remember, Did you mean is only a guess based on spelling.
 
 59
-00:03:43,729 --> 00:03:45,271
+00:03:41,687 --> 00:03:43,229
 Here the guess is right.
 
 60
-00:03:45,271 --> 00:03:52,017
+00:03:43,229 --> 00:03:49,975
 A NameError usually means a spelling or capital letter mismatch, or a variable used before it was stored.
 
 61
-00:03:53,333 --> 00:03:58,936
+00:03:51,225 --> 00:03:56,828
 Here's a habit that prevents slips like this one: let IDLE spell long names for you.
 
 62
-00:03:58,936 --> 00:04:00,404
+00:03:56,828 --> 00:03:58,295
 Delete the wrong name.
 
 63
-00:04:00,404 --> 00:04:03,539
+00:03:58,295 --> 00:04:01,430
 Type the first few letters, tot, and press Tab.
 
 64
-00:04:03,539 --> 00:04:09,408
+00:04:01,430 --> 00:04:07,300
 Only one name fits, so IDLE writes total in full, spelled exactly the way it was stored.
 
 65
-00:04:09,733 --> 00:04:16,972
+00:04:07,558 --> 00:04:14,797
 One catch: IDLE only knows your own names once the program has been run, or once you've typed them into the shell.
 
 66
-00:04:16,972 --> 00:04:19,766
+00:04:14,797 --> 00:04:17,591
 We just ran this program, so total is there.
 
 67
-00:04:19,766 --> 00:04:24,083
+00:04:17,591 --> 00:04:21,908
 If more than one name fits, Tab opens a list to choose from instead.
 
 68
-00:04:25,400 --> 00:04:30,328
+00:04:23,158 --> 00:04:28,086
 TypeError means: this operation doesn't work with these types of values.
 
 69
-00:04:30,328 --> 00:04:34,709
+00:04:28,086 --> 00:04:32,467
 You've seen one already: joining a number onto text without str.
 
 70
-00:04:34,709 --> 00:04:36,625
+00:04:32,467 --> 00:04:34,383
 Here's the other common one.
 
 71
-00:04:37,133 --> 00:04:39,958
+00:04:34,792 --> 00:04:37,617
 Line one: price gets twelve hundred.
 
 72
-00:04:40,533 --> 00:04:44,361
+00:04:38,142 --> 00:04:41,969
 Line two: the user types a delivery charge of one fifty.
 
 73
-00:04:44,361 --> 00:04:46,958
+00:04:41,969 --> 00:04:44,567
 There's no int around input this time.
 
 74
-00:04:47,267 --> 00:04:50,492
+00:04:44,825 --> 00:04:48,050
 Line three: total gets price plus delivery.
 
 75
-00:04:50,492 --> 00:04:51,767
+00:04:48,050 --> 00:04:49,325
 And Python stops.
 
 76
-00:04:52,067 --> 00:04:56,631
+00:04:49,592 --> 00:04:54,156
 The last line: unsupported operand types for plus: int and str.
 
 77
-00:04:56,631 --> 00:05:00,180
+00:04:54,156 --> 00:04:57,705
 An operand is a value on either side of the plus.
 
 78
-00:05:00,180 --> 00:05:04,817
+00:04:57,705 --> 00:05:02,342
 So the message says: plus doesn't work between an int and a str.
 
 79
-00:05:05,133 --> 00:05:07,218
+00:05:02,608 --> 00:05:04,693
 Now look at the Memory panel.
 
 80
-00:05:07,218 --> 00:05:11,245
+00:05:04,693 --> 00:05:08,720
 delivery holds one five zero, in quotes, with a str tag.
 
 81
-00:05:11,245 --> 00:05:12,395
+00:05:08,720 --> 00:05:09,870
 That's the clue.
 
 82
-00:05:12,395 --> 00:05:14,408
+00:05:09,870 --> 00:05:11,883
 input always gives a string.
 
 83
-00:05:14,733 --> 00:05:18,954
+00:05:12,142 --> 00:05:16,362
 So the error appears on line three, but the cause is on line two.
 
 84
-00:05:18,954 --> 00:05:22,396
+00:05:16,362 --> 00:05:19,804
 The traceback shows where Python noticed the problem.
 
 85
-00:05:22,396 --> 00:05:24,733
+00:05:19,804 --> 00:05:22,142
 The cause can be on an earlier line.
 
 86
-00:05:25,067 --> 00:05:28,458
+00:05:22,408 --> 00:05:25,800
 The fix goes on line two: wrap the input in int.
 
 87
-00:05:28,458 --> 00:05:33,617
+00:05:25,800 --> 00:05:30,958
 Now delivery holds the number one fifty, and the total is thirteen fifty.
 
 88
-00:05:44,000 --> 00:05:49,051
+00:05:40,892 --> 00:05:45,943
 ValueError means: the type is fine, but this particular value can't be used.
 
 89
-00:05:49,051 --> 00:05:51,975
+00:05:45,943 --> 00:05:48,867
 You'll see it most often with int and float.
 
 90
-00:05:52,267 --> 00:05:57,492
+00:05:49,125 --> 00:05:54,350
 This line asks for a quantity, and the user types the word five, in letters.
 
 91
-00:05:57,800 --> 00:05:59,114
+00:05:54,608 --> 00:05:55,922
 Bottom line first.
 
 92
-00:05:59,114 --> 00:06:03,275
+00:05:55,922 --> 00:06:00,083
 ValueError: invalid literal for int, with base ten: five.
 
 93
-00:06:03,275 --> 00:06:08,823
+00:06:00,083 --> 00:06:05,631
 A literal is the text it was given, and base ten just means ordinary digits.
 
 94
-00:06:08,823 --> 00:06:12,400
+00:06:05,631 --> 00:06:09,208
 So: int was given text that isn't a whole number.
 
 95
-00:06:12,733 --> 00:06:16,493
+00:06:09,475 --> 00:06:13,234
 The code line shows int and input, and the code is fine.
 
 96
-00:06:16,493 --> 00:06:18,506
+00:06:13,234 --> 00:06:15,248
 The problem is what was typed.
 
 97
-00:06:18,506 --> 00:06:21,326
+00:06:15,248 --> 00:06:18,068
 The message ends with it: five, in quotes.
 
 98
-00:06:21,326 --> 00:06:23,608
+00:06:18,068 --> 00:06:20,350
 Typed as the digit five, it works.
 
 99
-00:06:29,400 --> 00:06:30,960
+00:06:25,925 --> 00:06:27,485
 Here's a trickier one.
 
 100
-00:06:30,960 --> 00:06:34,150
+00:06:27,485 --> 00:06:30,675
 A price, typed as forty nine point nine nine.
 
 101
-00:06:36,000 --> 00:06:37,184
+00:06:32,442 --> 00:06:33,626
 ValueError again.
 
 102
-00:06:37,184 --> 00:06:39,344
+00:06:33,626 --> 00:06:35,785
 int only accepts whole numbers.
 
 103
-00:06:39,344 --> 00:06:44,150
+00:06:35,785 --> 00:06:40,592
 Text with a decimal point in it isn't a whole number, so int refuses.
 
 104
-00:06:44,467 --> 00:06:48,125
+00:06:40,858 --> 00:06:44,517
 If prices can have paisa, use float instead of int.
 
 105
-00:06:48,125 --> 00:06:51,067
+00:06:44,517 --> 00:06:47,458
 float accepts forty nine point nine nine.
 
 106
-00:06:57,800 --> 00:07:01,070
+00:06:53,925 --> 00:06:57,195
 One more error that happens while a program runs.
 
 107
-00:07:01,070 --> 00:07:03,406
+00:06:57,195 --> 00:06:59,531
 This program splits a bill equally.
 
 108
-00:07:03,406 --> 00:07:05,875
+00:06:59,531 --> 00:07:02,000
 Let's say the user types zero people.
 
 109
-00:07:09,733 --> 00:07:10,818
+00:07:05,625 --> 00:07:06,710
 Bottom up again.
 
 110
-00:07:10,818 --> 00:07:13,259
+00:07:06,710 --> 00:07:09,150
 ZeroDivisionError: division by zero.
 
 111
-00:07:13,259 --> 00:07:16,580
+00:07:09,150 --> 00:07:12,472
 Then the code: share gets bill divided by people.
 
 112
-00:07:16,580 --> 00:07:19,970
+00:07:12,472 --> 00:07:15,862
 Look at what is on the right of the slash: people.
 
 113
-00:07:19,970 --> 00:07:24,783
+00:07:15,862 --> 00:07:20,675
 The Memory panel shows people holds zero, and you can't divide by zero.
 
 114
-00:07:25,067 --> 00:07:29,517
+00:07:20,942 --> 00:07:25,392
 Later in the course, you'll learn to check a value with if, before you use it.
 
 115
-00:07:30,800 --> 00:07:34,574
+00:07:26,658 --> 00:07:30,433
 Every error so far happened while the program was running.
 
 116
-00:07:34,574 --> 00:07:38,023
+00:07:30,433 --> 00:07:33,881
 Lines before the error ran, and printed their output.
 
 117
-00:07:38,023 --> 00:07:39,650
+00:07:33,881 --> 00:07:35,508
 SyntaxError is different.
 
 118
-00:07:39,933 --> 00:07:45,309
+00:07:35,775 --> 00:07:41,151
 Before Python runs a file, it reads the whole thing, to check that it's valid Python.
 
 119
-00:07:45,309 --> 00:07:53,720
+00:07:41,151 --> 00:07:49,562
 If anything breaks the rules of the language, like a missing bracket, a missing quote, or a missing plus, Python won't run any of it.
 
 120
-00:07:53,720 --> 00:07:54,858
+00:07:49,562 --> 00:07:50,700
 Not even line one.
 
 121
-00:07:56,133 --> 00:07:58,851
+00:07:51,958 --> 00:07:54,676
 Here's a program with a missing bracket.
 
 122
-00:07:58,851 --> 00:08:01,433
+00:07:54,676 --> 00:07:57,258
 Watch what IDLE does when we press F5.
 
 123
-00:08:01,733 --> 00:08:05,719
+00:07:57,525 --> 00:08:01,511
 There's no RESTART line, and no traceback in the shell.
 
 124
-00:08:05,719 --> 00:08:07,603
+00:08:01,511 --> 00:08:03,395
 The program never started.
 
 125
-00:08:07,603 --> 00:08:13,908
+00:08:03,395 --> 00:08:09,700
 Instead, IDLE pops up a box titled SyntaxError, with the message: '(' was never closed.
 
 126
-00:08:14,200 --> 00:08:18,854
+00:08:09,958 --> 00:08:14,612
 And in the editor, IDLE marks a spot in red, and puts the cursor there.
 
 127
-00:08:18,854 --> 00:08:21,672
+00:08:14,612 --> 00:08:17,430
 Here, it's the opening bracket after print.
 
 128
-00:08:21,672 --> 00:08:24,425
+00:08:17,430 --> 00:08:20,183
 That bracket was opened, but never closed.
 
 129
-00:08:24,733 --> 00:08:30,231
+00:08:20,442 --> 00:08:25,939
 Click OK, add the missing bracket at the end of the line, and press F5 again.
 
 130
-00:08:30,231 --> 00:08:33,158
+00:08:25,939 --> 00:08:28,867
 Now the file is valid Python, so it runs.
 
 131
-00:08:39,933 --> 00:08:41,089
+00:08:35,358 --> 00:08:36,514
 Here's another one.
 
 132
-00:08:41,089 --> 00:08:43,583
+00:08:36,514 --> 00:08:39,008
 Can you see what's missing on line three?
 
 133
-00:08:43,867 --> 00:08:45,981
+00:08:39,275 --> 00:08:41,389
 The message says: invalid syntax.
 
 134
-00:08:45,981 --> 00:08:47,711
+00:08:41,389 --> 00:08:43,120
 Perhaps you forgot a comma?
 
 135
-00:08:47,711 --> 00:08:51,492
+00:08:43,120 --> 00:08:46,900
 And the red mark is on the quote, at the start of the text.
 
 136
-00:08:51,800 --> 00:08:57,725
+00:08:47,158 --> 00:08:53,083
 Python found two things side by side, the text, and str of total, with nothing joining them.
 
 137
-00:08:57,725 --> 00:08:59,078
+00:08:53,083 --> 00:08:54,436
 Its guess is a comma.
 
 138
-00:08:59,078 --> 00:09:00,623
+00:08:54,436 --> 00:08:55,982
 But that's only a guess.
 
 139
-00:09:00,623 --> 00:09:03,715
+00:08:55,982 --> 00:08:59,073
 In our class style, the missing piece is a plus.
 
 140
-00:09:03,715 --> 00:09:07,450
+00:08:59,073 --> 00:09:02,808
 Like Did you mean, read the hint, then think for yourself.
 
 141
-00:09:07,733 --> 00:09:08,267
+00:09:03,075 --> 00:09:03,609
 One tip.
 
 142
-00:09:08,267 --> 00:09:11,737
+00:09:03,609 --> 00:09:07,079
 The red mark shows where Python noticed the problem.
 
 143
-00:09:11,737 --> 00:09:17,208
+00:09:07,079 --> 00:09:12,550
 If that spot looks fine, look just before it, including the end of the line above.
 
 144
-00:09:18,533 --> 00:09:27,433
+00:09:13,808 --> 00:09:22,708
 And remember from video one point two: in the shell, a SyntaxError is shown as one red line, because there's only one line to check.
 
 145
-00:09:28,733 --> 00:09:30,288
+00:09:23,975 --> 00:09:25,530
 Here's a summary to keep.
 
 146
-00:09:30,288 --> 00:09:33,833
+00:09:25,530 --> 00:09:29,075
 For each error: what it usually means, and where to look.
 
 147
-00:09:34,133 --> 00:09:39,826
+00:09:29,342 --> 00:09:35,035
 NameError: a spelling or capital letter mismatch, or a variable used before it was stored.
 
 148
-00:09:39,826 --> 00:09:43,558
+00:09:35,035 --> 00:09:38,767
 Check the name in the message, and the line that stores it.
 
 149
-00:09:43,867 --> 00:09:48,114
+00:09:39,025 --> 00:09:43,273
 TypeError: two types that don't mix, usually text and a number.
 
 150
-00:09:48,114 --> 00:09:50,811
+00:09:43,273 --> 00:09:45,970
 Check the type on each side of the plus.
 
 151
-00:09:50,811 --> 00:09:54,992
+00:09:45,970 --> 00:09:50,150
 The cause is often an earlier line, like an input without int.
 
 152
-00:09:55,267 --> 00:09:58,896
+00:09:50,408 --> 00:09:54,038
 ValueError: int or float was given text it can't convert.
 
 153
-00:09:58,896 --> 00:10:02,017
+00:09:54,038 --> 00:09:57,158
 Check what was typed, and whether you need float.
 
 154
-00:10:02,333 --> 00:10:04,791
+00:09:57,425 --> 00:09:59,883
 ZeroDivisionError: dividing by zero.
 
 155
-00:10:04,791 --> 00:10:07,658
+00:09:59,883 --> 00:10:02,750
 Check the value on the right of the slash.
 
 156
-00:10:07,933 --> 00:10:11,209
+00:10:03,008 --> 00:10:06,284
 SyntaxError: a missing bracket, quote, or plus.
 
 157
-00:10:11,209 --> 00:10:12,115
+00:10:06,284 --> 00:10:07,190
 Nothing runs.
 
 158
-00:10:12,115 --> 00:10:15,808
+00:10:07,190 --> 00:10:10,883
 Check the red mark in the editor, and just before it.
 
 159
-00:10:18,133 --> 00:10:18,750
+00:10:13,142 --> 00:10:13,758
 Bug hunt.
 
 160
-00:10:18,750 --> 00:10:25,120
+00:10:13,758 --> 00:10:20,129
 This program should print an order line, like: Notebook, times three, equals Rs. three sixty.
 
 161
-00:10:25,120 --> 00:10:29,025
+00:10:20,129 --> 00:10:24,033
 Before we run it: which line will fail, with which error?
 
 162
-00:10:29,025 --> 00:10:30,737
+00:10:24,033 --> 00:10:25,746
 And how would you fix it?
 
 163
-00:10:30,737 --> 00:10:31,833
+00:10:25,746 --> 00:10:26,842
 Pause the video.
 
 164
-00:10:37,133 --> 00:10:39,676
+00:10:32,108 --> 00:10:34,651
 Let's run it, with a quantity of three.
 
 165
-00:10:39,676 --> 00:10:42,283
+00:10:34,651 --> 00:10:37,258
 Lines one to four run without a problem.
 
 166
-00:10:50,667 --> 00:10:51,820
+00:10:45,308 --> 00:10:46,462
 Line five stops.
 
 167
-00:10:51,820 --> 00:10:56,433
+00:10:46,462 --> 00:10:51,075
 Bottom up: TypeError, can only concatenate str, not int, to str.
 
 168
-00:10:56,433 --> 00:10:57,443
+00:10:51,075 --> 00:10:52,084
 Then the code.
 
 169
-00:10:57,443 --> 00:11:04,579
+00:10:52,084 --> 00:10:59,221
 Look for a plus that joins something that isn't text: the second plus, where quantity is joined on.
 
 170
-00:11:04,579 --> 00:11:06,742
+00:10:59,221 --> 00:11:01,383
 Then the File line: line five.
 
 171
-00:11:07,067 --> 00:11:09,384
+00:11:01,642 --> 00:11:03,959
 quantity holds the int three.
 
 172
-00:11:09,384 --> 00:11:12,181
+00:11:03,959 --> 00:11:06,756
 To join it onto text, it needs str.
 
 173
-00:11:12,181 --> 00:11:14,578
+00:11:06,756 --> 00:11:09,153
 So the fix is str of quantity.
 
 174
-00:11:14,578 --> 00:11:15,617
+00:11:09,153 --> 00:11:10,192
 Run it again.
 
 175
-00:11:15,933 --> 00:11:18,199
+00:11:10,458 --> 00:11:12,724
 Notebook x 3 = Rs. 360.
 
 176
-00:11:18,199 --> 00:11:22,533
+00:11:12,724 --> 00:11:17,058
 If you found it before we ran it, well done.
 
 177
-00:11:34,733 --> 00:11:35,527
+00:11:29,108 --> 00:11:29,902
 Let's recap.
 
 178
-00:11:35,527 --> 00:11:38,239
+00:11:29,902 --> 00:11:32,614
 When Python stops, it prints a traceback.
 
 179
-00:11:38,239 --> 00:11:43,333
+00:11:32,614 --> 00:11:37,708
 Lines before the error have already run, and their output stays in the shell.
 
 180
-00:11:43,617 --> 00:11:50,267
+00:11:37,975 --> 00:11:44,625
 Read it from the bottom up: the error type and message, then the code that failed, then the file and line number.
 
 181
-00:11:50,567 --> 00:11:53,362
+00:11:44,892 --> 00:11:47,687
 NameError: a name Python doesn't know.
 
 182
-00:11:53,362 --> 00:11:55,715
+00:11:47,687 --> 00:11:50,040
 TypeError: types that don't mix.
 
 183
-00:11:55,715 --> 00:11:59,319
+00:11:50,040 --> 00:11:53,644
 ValueError: text that int or float can't convert.
 
 184
-00:11:59,319 --> 00:12:01,967
+00:11:53,644 --> 00:11:56,292
 ZeroDivisionError: dividing by zero.
 
 185
-00:12:02,267 --> 00:12:05,759
+00:11:56,558 --> 00:12:00,051
 A SyntaxError stops the whole file before it starts.
 
 186
-00:12:05,759 --> 00:12:10,192
+00:12:00,051 --> 00:12:04,483
 IDLE shows a message box, and marks the spot in red in the editor.
 
 187
-00:12:10,467 --> 00:12:14,232
+00:12:04,742 --> 00:12:08,507
 The line in the message is where Python noticed the problem.
 
 188
-00:12:14,232 --> 00:12:16,492
+00:12:08,507 --> 00:12:10,767
 The cause can be on an earlier line.
 
 189
-00:12:16,800 --> 00:12:20,349
+00:12:11,025 --> 00:12:14,574
 But some bugs give no error at all, just a wrong answer.
 
 190
-00:12:20,349 --> 00:12:24,025
+00:12:14,574 --> 00:12:18,250
 In the next video, you'll learn to find those, with print.

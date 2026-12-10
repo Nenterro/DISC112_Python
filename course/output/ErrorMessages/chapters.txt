@@ -1,11 +1,11 @@
 0:00 Intro
 0:23 When Python stops
-1:11 Reading a traceback
-3:08 NameError
-4:25 TypeError
-5:43 ValueError
-6:57 ZeroDivisionError
-7:30 SyntaxError: nothing runs
-9:28 Error cheat sheet
-10:18 Bug hunt
-11:33 Recap
+1:10 Reading a traceback
+3:06 NameError
+4:23 TypeError
+5:40 ValueError
+6:53 ZeroDivisionError
+7:26 SyntaxError: nothing runs
+9:23 Error cheat sheet
+10:13 Bug hunt
+11:28 Recap
