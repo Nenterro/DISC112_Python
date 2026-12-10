@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.344
+In the last video, Python stopped, and told you what went wrong.
+
+00:00:04.344 --> 00:00:07.602
+In this video, we tackle a sneakier kind of bug.
+
+00:00:07.602 --> 00:00:12.625
+The program runs to the end, no red text appears, but the answer is wrong.
+
+00:00:12.883 --> 00:00:18.116
+You'll learn a four-step method to find these bugs, using a new tool: the debug print.
+
+00:00:18.116 --> 00:00:24.383
+And you'll learn the habit that stops them piling up in the first place: build a bit, run it, check it.
+
+00:00:25.633 --> 00:00:26.729
+Here's the task.
+
+00:00:26.729 --> 00:00:30.219
+An item's price is its cost plus the shop's profit.
+
+00:00:30.219 --> 00:00:33.231
+Sales tax is seventeen percent of the price.
+
+00:00:33.231 --> 00:00:35.627
+The bill is the price plus the tax.
+
+00:00:35.627 --> 00:00:38.433
+And members get ten percent off the bill.
+
+00:00:38.700 --> 00:00:41.274
+And here's a program someone wrote for it.
+
+00:00:41.274 --> 00:00:45.625
+Let's run it, with a cost of four hundred, and a profit of one hundred.
+
+00:00:45.883 --> 00:00:47.429
+Python starts at the top.
+
+00:00:47.429 --> 00:00:52.992
+The prompts appear, and we type four hundred for the cost, and one hundred for the profit.
+
+00:00:52.992 --> 00:00:58.308
+Then Python works through the calculations, one line at a time, and prints the answer.
+
+00:01:00.350 --> 00:01:05.025
+Total to pay, Rs. five hundred and sixty seven point nine.
+
+00:01:05.283 --> 00:01:06.499
+No error message.
+
+00:01:06.499 --> 00:01:07.357
+No red text.
+
+00:01:07.357 --> 00:01:09.859
+The program ran from top to bottom.
+
+00:01:09.859 --> 00:01:11.575
+But is the answer right?
+
+00:01:11.575 --> 00:01:13.148
+Python can't tell you.
+
+00:01:13.148 --> 00:01:18.152
+Every line is valid Python, and Python did exactly what the code says.
+
+00:01:18.152 --> 00:01:20.583
+It just isn't what the task meant.
+
+00:01:20.850 --> 00:01:25.502
+This is called a logic error: the program runs, but the logic is wrong.
+
+00:01:25.502 --> 00:01:27.599
+Python can't find these for you.
+
+00:01:27.599 --> 00:01:28.975
+So you need a method.
+
+00:01:31.733 --> 00:01:37.523
+Step one: work out the expected answer by hand, for one example, one step at a time.
+
+00:01:37.523 --> 00:01:41.658
+Use the same numbers: cost four hundred, profit one hundred.
+
+00:01:41.917 --> 00:01:45.342
+The price is cost plus profit: five hundred.
+
+00:01:45.600 --> 00:01:48.245
+Tax is seventeen percent of the price.
+
+00:01:48.245 --> 00:01:53.325
+One percent of five hundred is five, so seventeen percent is eighty five.
+
+00:01:53.583 --> 00:01:58.183
+The bill is five hundred plus eighty five: five hundred and eighty five.
+
+00:01:58.450 --> 00:01:59.896
+Then ten percent off.
+
+00:01:59.896 --> 00:02:03.890
+Ten percent of five eighty five is fifty eight point five.
+
+00:02:03.890 --> 00:02:09.950
+Five eighty five minus fifty eight point five is five hundred and twenty six point five.
+
+00:02:10.217 --> 00:02:16.684
+So the answer should be five twenty six point five, and the program said five sixty seven point nine.
+
+00:02:16.684 --> 00:02:17.900
+Something is wrong.
+
+00:02:17.900 --> 00:02:18.541
+But where?
+
+00:02:18.541 --> 00:02:22.767
+There are four calculations, and any of them could be the culprit.
+
+00:02:24.017 --> 00:02:27.178
+Step two: make the program show you its working.
+
+00:02:27.178 --> 00:02:30.142
+For that, we use a new tool: the debug print.
+
+00:02:30.400 --> 00:02:35.648
+A debug print is an extra print line that you add for yourself, not for the user.
+
+00:02:35.648 --> 00:02:39.600
+It shows what a variable holds at that moment in the program.
+
+00:02:39.850 --> 00:02:42.841
+Start the text with the word DEBUG, in capitals.
+
+00:02:42.841 --> 00:02:48.450
+It stands out in the output, and it makes the line easy to find later, when you delete it.
+
+00:02:48.700 --> 00:02:52.852
+Then the variable's name, so you know which value you're looking at.
+
+00:02:52.852 --> 00:02:56.150
+And then its value, joined on with str, the class way.
+
+00:02:57.400 --> 00:02:59.600
+Put one after each calculation.
+
+00:02:59.600 --> 00:03:04.850
+Now, when the program runs, it reports every value it works out, in order.
+
+00:03:05.100 --> 00:03:09.039
+In our walkthroughs, the Memory panel shows you the boxes.
+
+00:03:09.039 --> 00:03:11.076
+Real IDLE has no Memory panel.
+
+00:03:11.076 --> 00:03:15.150
+Debug prints are how you look inside the boxes in real IDLE.
+
+00:03:15.400 --> 00:03:16.787
+And they're temporary.
+
+00:03:16.787 --> 00:03:19.247
+When the bug is fixed, you delete them.
+
+00:03:19.247 --> 00:03:25.175
+The lab's checker compares your output exactly, so a leftover DEBUG line would cost you marks.
+
+00:03:26.433 --> 00:03:30.708
+Step three: run it, with the same numbers as the hand working.
+
+00:03:30.967 --> 00:03:33.516
+This time, the shell shows the working.
+
+00:03:33.516 --> 00:03:34.824
+Watch it as it runs.
+
+00:03:34.824 --> 00:03:38.419
+We type the same inputs: four hundred, and one hundred.
+
+00:03:38.419 --> 00:03:47.309
+Then, straight after each calculation, its debug print reports the value: the price, then the tax, then the bill, then the total to pay.
+
+00:03:47.309 --> 00:03:49.467
+And last, the normal output line.
+
+00:03:54.033 --> 00:03:58.683
+Now compare each DEBUG line with the hand working, starting from the top.
+
+00:03:58.933 --> 00:04:00.424
+Price: five hundred.
+
+00:04:00.424 --> 00:04:02.287
+We expected five hundred.
+
+00:04:02.287 --> 00:04:02.883
+A match.
+
+00:04:03.133 --> 00:04:05.054
+Tax: sixty eight point zero.
+
+00:04:05.054 --> 00:04:06.700
+We expected eighty five.
+
+00:04:06.700 --> 00:04:08.483
+That's the first mismatch.
+
+00:04:08.733 --> 00:04:11.501
+The bill and the total to pay are wrong too.
+
+00:04:11.501 --> 00:04:12.318
+But look why.
+
+00:04:12.318 --> 00:04:16.406
+The bill is worked out from the tax, and the total from the bill.
+
+00:04:16.406 --> 00:04:20.683
+Once one value is wrong, everything worked out from it is wrong too.
+
+00:04:20.933 --> 00:04:22.465
+So ignore those for now.
+
+00:04:22.465 --> 00:04:25.402
+The first wrong value is the one that matters.
+
+00:04:25.402 --> 00:04:28.083
+The bug is in the line that worked it out.
+
+00:04:29.350 --> 00:04:31.076
+So, look at the tax line.
+
+00:04:31.076 --> 00:04:33.216
+Tax equals cost times tax rate.
+
+00:04:33.216 --> 00:04:37.564
+But the task says seventeen percent of the price, not the cost.
+
+00:04:37.564 --> 00:04:39.842
+Python did exactly what we wrote.
+
+00:04:39.842 --> 00:04:41.775
+We wrote the wrong variable.
+
+00:04:42.033 --> 00:04:43.962
+The fix: price times tax rate.
+
+00:04:43.962 --> 00:04:48.333
+And run again, with the same numbers: four hundred, and one hundred.
+
+00:04:50.483 --> 00:04:51.905
+Price, five hundred.
+
+00:04:51.905 --> 00:04:53.896
+Tax, eighty five point zero.
+
+00:04:53.896 --> 00:04:56.313
+Bill, five eighty five point zero.
+
+00:04:56.313 --> 00:04:57.735
+All three match now.
+
+00:04:57.735 --> 00:05:02.286
+But the total to pay is five hundred and eighty four point nine.
+
+00:05:02.286 --> 00:05:05.058
+We expected five twenty six point five.
+
+00:05:05.317 --> 00:05:08.198
+Fixing one bug can uncover the next one.
+
+00:05:08.198 --> 00:05:11.295
+Now the first mismatch is the total to pay.
+
+00:05:11.295 --> 00:05:15.617
+Look at its line: bill times one, minus zero point one zero.
+
+00:05:15.883 --> 00:05:17.716
+Order of operations again.
+
+00:05:17.716 --> 00:05:19.408
+Python multiplies first.
+
+00:05:19.408 --> 00:05:24.414
+Bill times one is just the bill, and then it takes away zero point one.
+
+00:05:24.414 --> 00:05:27.728
+We meant: bill times, one minus zero point one.
+
+00:05:27.728 --> 00:05:29.208
+So it needs brackets.
+
+00:05:29.467 --> 00:05:34.971
+Fix it: brackets around one minus zero point one, so the subtraction happens first.
+
+00:05:34.971 --> 00:05:37.492
+Then run again, with the same numbers.
+
+00:05:39.033 --> 00:05:46.233
+Every DEBUG line matches the hand working, and the total to pay is five hundred and twenty six point five.
+
+00:05:46.500 --> 00:05:48.704
+Last step: delete the debug prints.
+
+00:05:48.704 --> 00:05:50.530
+They were only there for you.
+
+00:05:50.530 --> 00:05:53.175
+Then run once more, with the same numbers.
+
+00:05:53.433 --> 00:06:02.051
+Now the shell shows only what the task asks for: the two prompts, and the total to pay, five hundred and twenty six point five.
+
+00:06:02.051 --> 00:06:03.408
+No DEBUG lines left.
+
+00:06:04.667 --> 00:06:06.567
+Here's the whole method.
+
+00:06:06.833 --> 00:06:11.008
+One: work out the expected answer by hand, for one example.
+
+00:06:11.267 --> 00:06:14.167
+Two: add a debug print after each step.
+
+00:06:14.433 --> 00:06:19.383
+Three: run it, and find the first value that doesn't match your hand working.
+
+00:06:19.650 --> 00:06:22.077
+Four: fix that line, and run again.
+
+00:06:22.077 --> 00:06:25.475
+When everything matches, remove the debug prints.
+
+00:06:27.733 --> 00:06:32.339
+Even better than finding bugs is catching them the moment you make them.
+
+00:06:32.339 --> 00:06:34.833
+Your lab sheets say so, in these words.
+
+00:06:35.100 --> 00:06:40.786
+Write code bit by bit, and test run after each bit, to catch bugs as and when they occur.
+
+00:06:40.786 --> 00:06:47.175
+Print variables at every stage, to confirm that they contain the values they're supposed to contain.
+
+00:06:48.433 --> 00:06:50.207
+Here's what that looks like.
+
+00:06:50.207 --> 00:06:52.235
+Write the inputs, and the price.
+
+00:06:52.235 --> 00:06:53.375
+Add a debug print.
+
+00:06:53.375 --> 00:06:53.818
+Run it.
+
+00:06:53.818 --> 00:06:57.620
+We haven't written the tax or the bill yet, and that's fine.
+
+00:06:57.620 --> 00:07:00.470
+A program doesn't have to be finished to run.
+
+00:07:00.470 --> 00:07:04.208
+Python runs the lines that are there, and stops at the end.
+
+00:07:04.783 --> 00:07:06.281
+Price is five hundred.
+
+00:07:06.281 --> 00:07:09.683
+It matches the hand working, so this part is done.
+
+00:07:09.950 --> 00:07:13.205
+Now add the next bit: the tax, and its debug print.
+
+00:07:13.205 --> 00:07:15.248
+Run again, with the same inputs.
+
+00:07:15.248 --> 00:07:22.525
+This time there are two DEBUG lines to check: the price, which we already know is right, and the new one, the tax.
+
+00:07:26.567 --> 00:07:28.043
+Sixty eight point zero.
+
+00:07:28.043 --> 00:07:28.429
+Wrong.
+
+00:07:28.429 --> 00:07:32.281
+And you know exactly where to look: the line you just added.
+
+00:07:32.281 --> 00:07:35.042
+Fix it now, before you write anything else.
+
+00:07:35.300 --> 00:07:36.752
+Price times tax rate.
+
+00:07:36.752 --> 00:07:39.450
+And run it again, with the same inputs.
+
+00:07:41.520 --> 00:07:43.074
+Eighty five point zero.
+
+00:07:43.074 --> 00:07:46.520
+That matches the hand working, so this bit is done.
+
+00:07:46.770 --> 00:07:51.595
+When you only add a line or two at a time, a new bug can only be in those lines.
+
+00:07:51.595 --> 00:07:55.395
+When you write the whole program at once, it could be anywhere.
+
+00:07:56.653 --> 00:07:57.327
+Your turn.
+
+00:07:57.327 --> 00:08:04.063
+This program converts dollars to rupees, at two hundred and eighty point two five rupees per dollar.
+
+00:08:04.063 --> 00:08:06.084
+The user typed twenty dollars.
+
+00:08:06.084 --> 00:08:08.778
+Here's the output, with its debug lines.
+
+00:08:10.483 --> 00:08:16.018
+Work out the expected values by hand, and find the first DEBUG line that doesn't match.
+
+00:08:16.018 --> 00:08:17.990
+Which line of code has the bug?
+
+00:08:17.990 --> 00:08:19.008
+Pause the video.
+
+00:08:23.267 --> 00:08:27.332
+By hand, dollars should be twenty point zero, and that matches.
+
+00:08:27.332 --> 00:08:33.269
+Rupees should be twenty times two eighty point two five: five thousand six hundred and five.
+
+00:08:33.269 --> 00:08:36.689
+But the debug line says three hundred point two five.
+
+00:08:36.689 --> 00:08:38.367
+That's the first mismatch.
+
+00:08:38.617 --> 00:08:42.345
+So the bug is on line four, where rupees is worked out.
+
+00:08:42.345 --> 00:08:45.531
+It adds the rate, instead of multiplying by it.
+
+00:08:45.531 --> 00:08:47.293
+Per dollar means multiply.
+
+00:08:47.293 --> 00:08:51.767
+With a star, the output is Rs. five thousand six hundred and five.
+
+00:08:55.520 --> 00:08:56.312
+Let's recap.
+
+00:08:56.312 --> 00:09:00.605
+A logic error means the program runs, but gives the wrong answer.
+
+00:09:00.605 --> 00:09:05.095
+Python can't find it for you, because it did exactly what you wrote.
+
+00:09:05.345 --> 00:09:14.245
+To find it: work out the expected answer by hand, add debug prints after each step, run it, and find the first value that doesn't match.
+
+00:09:14.495 --> 00:09:18.230
+The bug is in the line that made the first wrong value.
+
+00:09:18.230 --> 00:09:22.645
+Fix it, run again, and remove the debug prints before you submit.
+
+00:09:22.895 --> 00:09:28.345
+And build a bit at a time: write a little, run it, check the values, then add the next bit.
+
+00:09:28.595 --> 00:09:34.020
+In the next video, we put it all together, with a routine for tackling any lab task.

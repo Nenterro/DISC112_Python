@@ -1,0 +1,33 @@
+# Private / not part of the course repo
+Past Material/
+Test Online folder/
+
+# Dependencies and builds
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Rendered media (videos live on the home server, not in git)
+*.mp4
+*.wav
+*.mp3
+course/media/
+course/final/
+course/videos/media/
+course/videos/media_runs/
+course/videos/old/
+portal/media-staging/
+
+# Logs and scratch
+*.log
+*.bak
+*.bak.py
+course/output/**/layout_issues.txt
+portal/tutor-server/state*.json

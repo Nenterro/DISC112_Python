@@ -1,0 +1,871 @@
+1
+00:00:00,000 --> 00:00:05,750
+Last video, your programs started asking the user for values: input, process, output.
+
+2
+00:00:05,750 --> 00:00:08,794
+This video is about the middle step, process.
+
+3
+00:00:08,794 --> 00:00:11,500
+That's where the business maths happens.
+
+4
+00:00:11,750 --> 00:00:24,025
+You'll learn to turn a sentence like 'add seventeen percent sales tax' into a line of Python, and the habit that catches most mistakes: work one example out by hand, before you trust the code.
+
+5
+00:00:25,283 --> 00:00:29,182
+Lab sheets describe calculations in words, like these.
+
+6
+00:00:29,182 --> 00:00:33,658
+Python only understands formulas, so your job is to translate.
+
+7
+00:00:34,917 --> 00:00:37,278
+A few words come up again and again.
+
+8
+00:00:37,278 --> 00:00:41,999
+Percent means out of a hundred, so a percentage is divided by a hundred.
+
+9
+00:00:41,999 --> 00:00:44,098
+And 'of' usually means multiply.
+
+10
+00:00:44,098 --> 00:00:49,017
+Eight percent of the price is the price, times eight, divided by a hundred.
+
+11
+00:00:49,283 --> 00:00:50,495
+Per means for each.
+
+12
+00:00:50,495 --> 00:00:56,108
+If one dollar costs two hundred and eighty rupees, you multiply the dollars by the rate.
+
+13
+00:00:56,367 --> 00:00:58,769
+Plus, and add, mean the plus sign.
+
+14
+00:00:58,769 --> 00:01:01,242
+Off, less, and minus mean subtract.
+
+15
+00:01:01,500 --> 00:01:07,950
+And 'as a percentage of' something means: divide by that something, then multiply by a hundred.
+
+16
+00:01:09,217 --> 00:01:14,157
+Translating words into a formula is our next pattern: Formula from words.
+
+17
+00:01:14,157 --> 00:01:18,692
+The idea: turn the words into a line of code, and check it by hand.
+
+18
+00:01:18,950 --> 00:01:20,923
+The skeleton has three steps.
+
+19
+00:01:20,923 --> 00:01:25,889
+First, work one example out by hand, on paper, and write down the answer.
+
+20
+00:01:25,889 --> 00:01:33,031
+Second, write the formula in Python: a box for the answer, then the values the words tell you to combine.
+
+21
+00:01:33,031 --> 00:01:34,936
+The star is only an example.
+
+22
+00:01:34,936 --> 00:01:37,725
+Use whichever operator the words ask for.
+
+23
+00:01:37,983 --> 00:01:43,972
+Third, run the code with the same numbers, and check it gives the same answer as your hand working.
+
+24
+00:01:43,972 --> 00:01:47,783
+If it doesn't, you've caught a mistake before your marker does.
+
+25
+00:01:48,050 --> 00:01:50,575
+The bottom line lists where you'll use it.
+
+26
+00:01:51,833 --> 00:01:55,268
+It fills the middle step of input, process, output.
+
+27
+00:01:55,268 --> 00:02:00,183
+The values come in, the formula processes them, and you print the result.
+
+28
+00:02:01,450 --> 00:02:06,650
+Let's start with percentages, because almost every business formula uses one.
+
+29
+00:02:06,917 --> 00:02:14,161
+There are two ways to write eight percent of a price: times zero point zero eight, or times eight, divided by a hundred.
+
+30
+00:02:14,161 --> 00:02:18,267
+Let's try both in the shell, with a price of four hundred and fifty.
+
+31
+00:02:18,517 --> 00:02:22,190
+By hand, eight percent of four fifty is thirty six.
+
+32
+00:02:22,190 --> 00:02:25,792
+Python agrees, but it shows thirty six point zero.
+
+33
+00:02:26,050 --> 00:02:33,623
+That's because zero point zero eight is a float, and when a float is part of a calculation, the answer is a float too.
+
+34
+00:02:33,623 --> 00:02:37,089
+And dividing with a single slash always gives a float.
+
+35
+00:02:37,089 --> 00:02:41,325
+So the point zero appears, even when the answer is a whole number.
+
+36
+00:02:42,583 --> 00:02:46,757
+To turn a percentage into a decimal, divide it by a hundred.
+
+37
+00:02:46,757 --> 00:02:50,374
+That moves the decimal point two places to the left.
+
+38
+00:02:50,374 --> 00:02:53,087
+Fifteen percent is zero point one five.
+
+39
+00:02:53,087 --> 00:02:56,008
+Seventeen percent is zero point one seven.
+
+40
+00:02:56,267 --> 00:02:58,277
+Careful with the small ones.
+
+41
+00:02:58,277 --> 00:03:02,441
+Five percent is zero point zero five, not zero point five.
+
+42
+00:03:02,441 --> 00:03:05,242
+Zero point five would be fifty percent.
+
+43
+00:03:07,000 --> 00:03:08,072
+Now a real job.
+
+44
+00:03:08,072 --> 00:03:14,220
+A shop sells an item for fifteen hundred rupees, and adds seventeen percent sales tax.
+
+45
+00:03:14,220 --> 00:03:16,150
+What does the customer pay?
+
+46
+00:03:16,400 --> 00:03:17,708
+Step one: by hand.
+
+47
+00:03:17,708 --> 00:03:18,943
+Draw the invoice.
+
+48
+00:03:18,943 --> 00:03:21,050
+The price is fifteen hundred.
+
+49
+00:03:21,300 --> 00:03:24,007
+Seventeen percent of fifteen hundred.
+
+50
+00:03:24,007 --> 00:03:31,325
+One percent is fifteen, so seventeen percent is seventeen times fifteen: two hundred and fifty five.
+
+51
+00:03:31,583 --> 00:03:38,008
+The total is fifteen hundred plus two fifty five: one thousand, seven hundred and fifty five.
+
+52
+00:03:39,267 --> 00:03:40,538
+Step two: the code.
+
+53
+00:03:40,538 --> 00:03:45,354
+The tax rate goes in its own variable, with a name that says what it is.
+
+54
+00:03:45,354 --> 00:03:48,632
+The price comes from the user, as a whole number.
+
+55
+00:03:48,632 --> 00:03:53,717
+Then tax is price times tax rate, total is price plus tax, and three prints.
+
+56
+00:03:53,967 --> 00:03:57,642
+Step three: run it, with the same price, fifteen hundred.
+
+57
+00:03:58,050 --> 00:04:01,616
+Line one: tax rate gets zero point one seven.
+
+58
+00:04:01,616 --> 00:04:02,250
+A float.
+
+59
+00:04:02,500 --> 00:04:09,000
+Line two: the prompt appears, the user types fifteen hundred, and int stores it as a whole number.
+
+60
+00:04:09,250 --> 00:04:12,134
+Line three: tax gets price times tax rate.
+
+61
+00:04:12,134 --> 00:04:13,782
+Look closely at the box.
+
+62
+00:04:13,782 --> 00:04:19,550
+Two hundred and fifty five, point, a long row of zeros, and a three at the very end.
+
+63
+00:04:19,800 --> 00:04:22,400
+Line four: total gets price plus tax.
+
+64
+00:04:22,400 --> 00:04:26,125
+One thousand seven hundred and fifty five point zero.
+
+65
+00:04:26,383 --> 00:04:28,583
+Line five prints the price.
+
+66
+00:04:30,933 --> 00:04:33,108
+Line six prints the tax.
+
+67
+00:04:35,483 --> 00:04:37,908
+And line seven prints the total.
+
+68
+00:04:41,333 --> 00:04:43,623
+Now compare with the hand working.
+
+69
+00:04:43,623 --> 00:04:45,643
+The price and the total match.
+
+70
+00:04:45,643 --> 00:04:49,683
+But the tax has that long tail: thirteen zeros, and a three.
+
+71
+00:04:51,450 --> 00:04:52,864
+Is the formula wrong?
+
+72
+00:04:52,864 --> 00:04:54,412
+No, it's exactly right.
+
+73
+00:04:54,412 --> 00:05:00,000
+The difference is a three in the fourteenth decimal place: far less than one paisa.
+
+74
+00:05:00,267 --> 00:05:08,636
+It happens because the computer stores numbers in binary, and most decimals, like zero point one seven, can't be stored exactly.
+
+75
+00:05:08,636 --> 00:05:15,371
+It's like writing one third as a decimal: zero point three three three, and you have to stop somewhere.
+
+76
+00:05:15,371 --> 00:05:18,117
+So Python stores the closest value it can.
+
+77
+00:05:19,383 --> 00:05:21,504
+You can see it in the shell too.
+
+78
+00:05:21,504 --> 00:05:27,533
+Zero point one plus zero point two gives zero point three, then a row of zeros, and a four.
+
+79
+00:05:27,800 --> 00:05:33,935
+So when an answer has a long tail like this, compare its first few digits with your hand working.
+
+80
+00:05:33,935 --> 00:05:36,275
+If they match, your formula is right.
+
+81
+00:05:36,533 --> 00:05:42,344
+If you want a tidier answer, there are three ways, and they don't all do the same thing.
+
+82
+00:05:42,344 --> 00:05:47,163
+One: multiply the price by seventeen first, and then divide by a hundred.
+
+83
+00:05:47,163 --> 00:05:50,663
+Here, Python gives exactly two fifty five point zero.
+
+84
+00:05:50,663 --> 00:05:57,133
+The order matters: seventeen divided by a hundred, on its own, is just zero point one seven again.
+
+85
+00:05:57,400 --> 00:06:02,252
+Two: round to the nearest rupee, with round, from video one point four.
+
+86
+00:06:02,252 --> 00:06:08,950
+Round of fifteen hundred times zero point one seven is two hundred and fifty five: a whole number.
+
+87
+00:06:09,217 --> 00:06:11,150
+But round does more than tidy.
+
+88
+00:06:11,150 --> 00:06:14,566
+It changes the value whenever the answer isn't whole.
+
+89
+00:06:14,566 --> 00:06:22,108
+If the tax were two hundred and fifty five point six, round would give two hundred and fifty six: a different amount.
+
+90
+00:06:22,108 --> 00:06:26,942
+So round only when the task asks for it, for example, to the nearest rupee.
+
+91
+00:06:27,200 --> 00:06:30,116
+Three: leave the answer as Python gives it.
+
+92
+00:06:30,116 --> 00:06:33,100
+The formula is right, so the value is right.
+
+93
+00:06:33,367 --> 00:06:34,995
+Which one should you use?
+
+94
+00:06:34,995 --> 00:06:38,709
+Match the form that your lab sheet's sample output shows.
+
+95
+00:06:38,709 --> 00:06:44,442
+If the sheet doesn't make the expected form clear, ask your TA or instructor in the lab.
+
+96
+00:06:45,700 --> 00:06:46,808
+Next, discounts.
+
+97
+00:06:46,808 --> 00:06:52,002
+A jacket costs twelve hundred rupees, and the tag says fifteen percent off.
+
+98
+00:06:52,002 --> 00:06:53,525
+What's the sale price?
+
+99
+00:06:53,783 --> 00:06:54,348
+By hand.
+
+100
+00:06:54,348 --> 00:06:58,162
+Ten percent of twelve hundred is a hundred and twenty.
+
+101
+00:06:58,162 --> 00:07:00,705
+Five percent is half of that, sixty.
+
+102
+00:07:00,705 --> 00:07:03,883
+So fifteen percent is one hundred and eighty.
+
+103
+00:07:04,150 --> 00:07:08,125
+Twelve hundred minus one eighty is one thousand and twenty.
+
+104
+00:07:09,383 --> 00:07:11,633
+In code, there are two correct ways.
+
+105
+00:07:11,633 --> 00:07:16,258
+Way one follows the hand working: work out the discount, then subtract it.
+
+106
+00:07:19,083 --> 00:07:21,391
+Way two thinks about what's left.
+
+107
+00:07:21,391 --> 00:07:27,405
+Fifteen percent off means you pay eighty five percent: one, minus zero point one five.
+
+108
+00:07:27,405 --> 00:07:33,908
+So the sale price is price times, open bracket, one minus zero point one five, close bracket.
+
+109
+00:07:34,167 --> 00:07:39,592
+Both ways give one thousand and twenty point zero, and both match the hand working.
+
+110
+00:07:39,850 --> 00:07:41,918
+The brackets in way two matter.
+
+111
+00:07:41,918 --> 00:07:48,655
+Without them, Python multiplies first, because of the order of operations from video one point three.
+
+112
+00:07:48,655 --> 00:07:55,525
+Price times one is twelve hundred, then it takes away zero point one five: a discount of fifteen paisa!
+
+113
+00:07:55,783 --> 00:07:58,463
+Use the way that matches the lab's steps.
+
+114
+00:07:58,463 --> 00:08:02,058
+If the lab asks you to store the discount, use way one.
+
+115
+00:08:03,317 --> 00:08:04,105
+Now, profit.
+
+116
+00:08:04,105 --> 00:08:07,783
+A shop buys a pair of shoes for nineteen hundred rupees.
+
+117
+00:08:07,783 --> 00:08:09,228
+That's the cost price.
+
+118
+00:08:09,228 --> 00:08:11,725
+It sells them for twenty five hundred.
+
+119
+00:08:11,725 --> 00:08:13,367
+That's the selling price.
+
+120
+00:08:13,633 --> 00:08:18,952
+Profit is what's left after paying for the item: selling price minus cost price.
+
+121
+00:08:18,952 --> 00:08:22,808
+Twenty five hundred minus nineteen hundred is six hundred.
+
+122
+00:08:23,067 --> 00:08:27,554
+The profit margin is the profit as a percentage of the selling price.
+
+123
+00:08:27,554 --> 00:08:33,017
+'As a percentage of' means: divide by the selling price, then multiply by a hundred.
+
+124
+00:08:33,283 --> 00:08:37,742
+Six hundred divided by twenty five hundred is zero point two four.
+
+125
+00:08:37,742 --> 00:08:40,174
+Times a hundred, that's twenty four.
+
+126
+00:08:40,174 --> 00:08:42,133
+A twenty four percent margin.
+
+127
+00:08:42,400 --> 00:08:43,979
+Read the words carefully.
+
+128
+00:08:43,979 --> 00:08:47,770
+'Of the selling price' puts the selling price on the bottom.
+
+129
+00:08:47,770 --> 00:08:54,025
+Dividing by the cost price gives about thirty one point six, and that's not what the task asks for.
+
+130
+00:08:55,283 --> 00:08:58,830
+Here's the program: two inputs, two formulas, two prints.
+
+131
+00:08:58,830 --> 00:09:01,008
+We'll run it with the same numbers.
+
+132
+00:09:01,417 --> 00:09:07,167
+Line one: the prompt, the user types twenty five hundred, and int stores it in selling.
+
+133
+00:09:07,433 --> 00:09:11,558
+Line two: the cost price, nineteen hundred, goes into cost.
+
+134
+00:09:12,050 --> 00:09:15,115
+Line three: profit gets selling minus cost.
+
+135
+00:09:15,115 --> 00:09:15,970
+Six hundred.
+
+136
+00:09:15,970 --> 00:09:18,750
+Both are ints, so the answer is an int.
+
+137
+00:09:19,017 --> 00:09:19,712
+Line four.
+
+138
+00:09:19,712 --> 00:09:25,413
+Division and multiplication have the same priority, so Python works left to right.
+
+139
+00:09:25,413 --> 00:09:28,819
+Profit divided by selling is zero point two four.
+
+140
+00:09:28,819 --> 00:09:31,947
+Then times a hundred: twenty four point zero.
+
+141
+00:09:31,947 --> 00:09:34,242
+A float, because of the division.
+
+142
+00:09:34,500 --> 00:09:36,800
+Line five prints the profit.
+
+143
+00:09:39,050 --> 00:09:45,100
+Line six joins three pieces: the label, the margin turned into text, and a percent sign.
+
+144
+00:09:46,667 --> 00:09:50,647
+Six hundred, and twenty four: both match the hand working.
+
+145
+00:09:50,647 --> 00:09:53,942
+The point zero is just how Python shows a float.
+
+146
+00:09:55,200 --> 00:09:57,678
+Last formula: currency conversion.
+
+147
+00:09:57,678 --> 00:10:02,706
+Say one US dollar costs two hundred and eighty point two five rupees.
+
+148
+00:10:02,706 --> 00:10:05,548
+A customer changes thirty five dollars.
+
+149
+00:10:05,548 --> 00:10:08,900
+How many rupees is that, to the nearest rupee?
+
+150
+00:10:09,167 --> 00:10:09,707
+By hand.
+
+151
+00:10:09,707 --> 00:10:14,569
+Thirty five times two hundred and eighty is nine thousand eight hundred.
+
+152
+00:10:14,569 --> 00:10:18,892
+Thirty five times zero point two five is eight point seven five.
+
+153
+00:10:19,150 --> 00:10:23,293
+Altogether, nine thousand eight hundred and eight point seven five.
+
+154
+00:10:23,293 --> 00:10:27,375
+To the nearest rupee, that's nine thousand eight hundred and nine.
+
+155
+00:10:28,633 --> 00:10:31,052
+In code, the rate goes in a variable.
+
+156
+00:10:31,052 --> 00:10:36,607
+The dollars come in with float, because a customer might change twelve dollars fifty.
+
+157
+00:10:36,607 --> 00:10:42,358
+And rupees is dollars times rate, rounded, because this task asks for the nearest rupee.
+
+158
+00:10:42,767 --> 00:10:46,792
+Line one: rate gets two hundred and eighty point two five.
+
+159
+00:10:47,050 --> 00:10:52,825
+Line two: the user types thirty five, and float stores it as thirty five point zero.
+
+160
+00:10:53,083 --> 00:10:53,804
+Line three.
+
+161
+00:10:53,804 --> 00:11:01,860
+Inside the brackets first: thirty five point zero times the rate is nine thousand eight hundred and eight point seven five.
+
+162
+00:11:01,860 --> 00:11:07,100
+Then round gives the nearest whole number: nine thousand eight hundred and nine.
+
+163
+00:11:07,100 --> 00:11:07,558
+An int.
+
+164
+00:11:07,817 --> 00:11:12,167
+Line four prints it: nine thousand eight hundred and nine rupees.
+
+165
+00:11:12,167 --> 00:11:14,042
+It matches the hand working.
+
+166
+00:11:16,300 --> 00:11:16,905
+Bug hunt.
+
+167
+00:11:16,905 --> 00:11:20,666
+Here's the invoice program again, with one small change.
+
+168
+00:11:20,666 --> 00:11:22,950
+Let's run it with fifteen hundred.
+
+169
+00:11:26,533 --> 00:11:27,723
+No error message.
+
+170
+00:11:27,723 --> 00:11:30,103
+But compare with the hand working.
+
+171
+00:11:30,103 --> 00:11:33,813
+We expected two hundred and fifty five rupees of tax.
+
+172
+00:11:33,813 --> 00:11:37,033
+Python says twenty five thousand five hundred.
+
+173
+00:11:37,300 --> 00:11:39,662
+A quick sense check makes it obvious.
+
+174
+00:11:39,662 --> 00:11:43,875
+A seventeen percent tax can never be bigger than the price itself.
+
+175
+00:11:44,133 --> 00:11:45,566
+Can you spot the bug?
+
+176
+00:11:45,566 --> 00:11:46,725
+It's on line one.
+
+177
+00:11:46,725 --> 00:11:53,477
+Seventeen percent is zero point one seven, or seventeen divided by a hundred, never just seventeen.
+
+178
+00:11:53,477 --> 00:11:57,433
+With the fix, we're back to the answer we checked earlier.
+
+179
+00:11:59,167 --> 00:12:00,389
+Here's another one.
+
+180
+00:12:00,389 --> 00:12:04,893
+Someone skipped the profit variable, and wrote the margin in one line.
+
+181
+00:12:04,893 --> 00:12:08,367
+Same inputs: twenty five hundred and nineteen hundred.
+
+182
+00:12:08,633 --> 00:12:12,887
+A profit margin of two thousand four hundred and twenty four percent?
+
+183
+00:12:12,887 --> 00:12:14,983
+The hand working says twenty four.
+
+184
+00:12:15,250 --> 00:12:21,061
+Python followed the order of operations: division and multiplication before subtraction.
+
+185
+00:12:21,061 --> 00:12:29,975
+So it divided the cost by the selling price first, multiplied by a hundred, and only then subtracted the result from the selling price.
+
+186
+00:12:30,233 --> 00:12:35,411
+The fix: brackets around selling minus cost, so the profit is worked out first.
+
+187
+00:12:35,411 --> 00:12:38,099
+Now the margin is twenty four point zero.
+
+188
+00:12:38,099 --> 00:12:40,458
+The hand check caught the bug again.
+
+189
+00:12:43,757 --> 00:12:44,412
+Your turn.
+
+190
+00:12:44,412 --> 00:12:47,429
+A shop has twenty five percent off everything.
+
+191
+00:12:47,429 --> 00:12:50,183
+Work out exactly what this program prints.
+
+192
+00:12:50,183 --> 00:12:51,232
+Watch the types.
+
+193
+00:12:51,482 --> 00:12:53,382
+Pause the video now.
+
+194
+00:12:58,782 --> 00:12:59,676
+Let's check.
+
+195
+00:12:59,676 --> 00:13:02,210
+Line one: price gets two thousand.
+
+196
+00:13:02,210 --> 00:13:02,732
+An int.
+
+197
+00:13:02,998 --> 00:13:07,458
+Line two: two thousand times zero point two five is five hundred.
+
+198
+00:13:07,458 --> 00:13:12,123
+A float is part of the calculation, so it's five hundred point zero.
+
+199
+00:13:12,382 --> 00:13:18,027
+Line three: two thousand minus five hundred point zero is fifteen hundred point zero.
+
+200
+00:13:18,027 --> 00:13:18,957
+Still a float.
+
+201
+00:13:19,215 --> 00:13:23,090
+Line four: You save Rs. five hundred point zero.
+
+202
+00:13:23,665 --> 00:13:27,740
+Line five: You pay Rs. fifteen hundred point zero.
+
+203
+00:13:28,115 --> 00:13:35,408
+If you wrote five hundred and fifteen hundred without the point zero, your maths was right, but the output wasn't.
+
+204
+00:13:35,408 --> 00:13:38,990
+Python shows a float with its decimal point, every time.
+
+205
+00:13:41,748 --> 00:13:42,538
+Let's recap.
+
+206
+00:13:42,538 --> 00:13:50,898
+Formula from words: work one example out by hand, write the formula, run it with the same numbers, and check the answers match.
+
+207
+00:13:51,148 --> 00:13:53,208
+Percent means out of a hundred.
+
+208
+00:13:53,208 --> 00:13:58,723
+Eight percent is times zero point zero eight, or times eight, divided by a hundred.
+
+209
+00:13:58,973 --> 00:14:00,852
+Tax is price times the rate.
+
+210
+00:14:00,852 --> 00:14:07,023
+A discount is subtracted from the price, or you multiply by one minus the rate, in brackets.
+
+211
+00:14:07,273 --> 00:14:10,092
+Profit is selling price minus cost price.
+
+212
+00:14:10,092 --> 00:14:14,698
+Margin is the profit divided by the selling price, times a hundred.
+
+213
+00:14:14,948 --> 00:14:16,875
+Currency: amount times rate.
+
+214
+00:14:16,875 --> 00:14:22,723
+Round only when the task asks for the nearest rupee, because round changes the value.
+
+215
+00:14:22,973 --> 00:14:24,989
+A float can be a tiny bit off.
+
+216
+00:14:24,989 --> 00:14:28,281
+Check its first digits against your hand working.
+
+217
+00:14:28,281 --> 00:14:33,723
+And if the sheet doesn't make the expected form clear, ask your TA or instructor.
+
+218
+00:14:33,973 --> 00:14:39,248
+In the next video: what to do when Python stops, and shows you an error message.

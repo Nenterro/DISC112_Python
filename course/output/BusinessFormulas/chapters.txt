@@ -1,0 +1,12 @@
+0:00 Intro
+0:25 Words into code
+1:09 Pattern: Formula from words
+2:01 Percentages
+3:07 Sales tax on an invoice
+4:51 When a float is a tiny bit off
+6:45 Discounts
+8:03 Profit and profit margin
+9:55 Currency conversion
+11:16 Bug hunt
+12:43 Predict the output
+13:40 Recap

@@ -1,0 +1,15 @@
+0:00 Intro
+0:38 The lab's rules
+2:05 Task 1: String Concatenation
+4:10 Task 1: build and check
+6:48 Task 1 bug hunt: missing spaces
+8:05 Task 2: Simple Calculator
+10:19 Task 2: build
+11:44 Task 2: check
+13:51 Task 2 bug hunt: a missing int()
+15:02 Task 3: Invoice Generator
+16:58 Task 3: build
+18:21 Task 3: Rs. 8.0 or Rs. 8?
+21:11 Task 3: check
+22:48 Task 3 bug hunt: tax on the wrong amount
+24:19 Recap

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:25.500
+Intro
+
+00:00:25.500 --> 00:01:07.300
+Why programs need to remember
+
+00:01:07.300 --> 00:01:52.633
+A variable is a labelled box
+
+00:01:52.633 --> 00:03:21.767
+Storing a value: =
+
+00:03:21.767 --> 00:03:41.817
+Using a variable
+
+00:03:41.817 --> 00:04:10.883
+Quotes or no quotes?
+
+00:04:10.883 --> 00:05:44.483
+Kinds of value: types
+
+00:05:44.483 --> 00:06:27.133
+Changing a variable
+
+00:06:27.133 --> 00:07:30.267
+Right side first
+
+00:07:30.267 --> 00:08:20.933
+Naming rules
+
+00:08:20.933 --> 00:09:39.117
+Bug hunt: NameError
+
+00:09:39.117 --> 00:10:33.300
+The dry run
+
+00:10:33.300 --> 00:11:22.300
+Predict the output
+
+00:11:22.300 --> 00:12:20.850
+Recap

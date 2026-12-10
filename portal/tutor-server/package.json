@@ -1,0 +1,25 @@
+{
+  "name": "disc112-tutor-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI tutor service for the DISC 112 course portal (Claude API, streamed to the browser).",
+  "scripts": {
+    "context": "node build-context.mjs",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/src/server.js",
+    "test": "tsc -p tsconfig.json && node --test dist/test/",
+    "count-tokens": "node --env-file-if-exists=.env dist/src/live.js count-tokens",
+    "smoke": "node --env-file-if-exists=.env dist/src/live.js smoke"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

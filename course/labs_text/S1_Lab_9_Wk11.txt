@@ -1,0 +1,116 @@
+DISC 112: Lab 9
+Section 1-4 (Fri 9:00 am – Sat 7:00 pm)
+Date: Friday, April 3, 2026
+
+Follow the instructions in the given order to complete the assignment:
+Go to the Documents folder and create a new folder within it named ‘DISC112 Labs’. 
+Download the lab file(s) from LMS and save them in this folder. When creating the python file, name it after the current lab number and your roll number (e.g. L9-2029-11-001).
+Once all lab tasks for the day are completed, submit your python (py) file(s) on LMS in the corresponding lab folder. 
+As a precautionary measure, you may also save a copy of the file in Dropbox on LMS. Normally we will not view this file unless the instructor deems otherwise.
+
+
+For this lab, you are to write code the way you were taught in class and not in other alternative forms. Full marks will only be given if you have followed the approaches and syntax options practiced in class. 
+e.g. for output we used – print(‘Hello’ +  myName). If you write it using alternative syntax options such as – print(f  “Hello {myName}”) or print(‘Hello’, myName) etc, you will receive partial marks only (1/3 of full marks).   
+
+Software: We'll be using IDLE, a Python development environment, to write and run our code.
+
+Assignment Tasks (43 Marks)
+Please make sure to write proper messages/prompts when asking input from the user or displaying other messages to them. Also make sure to name your variables appropriately. Marks may be deducted if proper and appropriate messages or variable names are not used.
+
+Task 1: While loops and if statements. Lead Scoring System [6]: Use a while loop [2] and if/elif/else statements to solve this problem. Ask the user to input a score 10 times (for 10 different leads). For each score apply the following criteria: 
+When score is
+80 and above, display ‘Hot lead’ [1]
+Between 50 and 80 (80 not included), display ‘Warm Lead’ [2]
+Less than 50, display the message ‘Cold Lead’ [1]
+________________________________________________________________________________________________________
+To add a new line: 
+Use the escape character  ‘\n’  with the prompt in the input() function to help add a new line. E.g. name = input(‘What is your name? \n’ ) <- this will print ‘What is your name?’ in one line and then take user input in the next line. 
+________________________________________________________________________________________________________ 
+Sample output: 
+Enter score 1
+10
+Cold Lead
+Enter score 2
+40
+Cold Lead
+.
+.
+.
+Enter a score 9
+67
+Warm Lead
+Enter score 10
+99
+Hot Lead
+Thank you
+
+
+Task 2: Doing more with the variables and logic with loops. Campaign Budget Allocation [12]: Ask the user how many campaigns they want to enter. Then for each campaign, input the campaign name and budget. After the loop, display: 
+The total budget
+The campaign name with the highest budget
+
+For this task:
+First ask the user for the number of campaigns. [1]
+Then create your while loop with that number as for number of loops to make. [2]
+Within the loop, ask for campaign name and budget. [2]
+Use a third variable to store the total budget for all campaigns combined and display that total after the loop is completed. [3]
+Also, use additional variables and if statements to build logic that will help determine out of all campaigns which one had max budget and display the name and budget of that campaign when done with the loop. [4]
+
+Sample output: 
+Number of campaigns: 3
+Campaign name: A
+Budget: 10000
+Campaign name: B
+Budget: 300
+Campaign name: C
+Budget: 25000
+Total budget: $35300
+Highest budget: C with $25000
+
+
+Task 3: Challenging logic creating with if statements. Product Approval Based on Category and Budget [11]
+Ask the user for a product category ('A', 'B', or 'C') [1] and its budget [1]. Use nested if statements to determine if the product is approved: (there are no loops in this question)
+If category is 'A': [1]
+Approve if budget >= 10000, otherwise not approved. [2]
+If category is 'B': [1]
+Approve if budget >= 7000, otherwise not approved. [2]
+If category is 'C': [1]
+Approve if budget >= 5000, otherwise not approved. [2]
+
+
+Task 4: Regional Bonus Program Evaluation [8]
+Use while loop [2] with if statements to solve this problem. A business is evaluating the performance of five regional offices. For each region, the manager inputs the name of the region and its reported profit. Based on this information:
+If profit exceeds $100,000: [1]
+If the region is 'North' or 'West', print "Bonus Approved" [2]
+Otherwise, print "Review Required" [2]
+If profit is $100,000 or less, print "No Bonus" [1]
+
+Sample output: 
+Enter region name: East
+Enter profit: 50000
+No Bonus
+Enter region name: North
+Enter profit: 670000
+Bonus Approved
+Enter region name: West
+Enter profit: 100000
+No Bonus
+Enter region name: West
+Enter profit: 500000
+Bonus Approved
+Enter region name: South
+Enter profit: 500000
+Review Required
+
+
+Task 5: Product Launch Countdown [6]
+Simulate a countdown using a while loop [2] from 10 to 1 and print "Launching product!" at the end. Add a small pause using time.sleep(1) between each second.
+For this task:
+At the very top of the editor file, write import time. This will enable you to use the time.sleep(1) function in your code. [2]
+import time <- write it at the very top of your .py file
+‘’’
+# Task 1
+Block of code
+Block of code
+‘’’    
+Tip: In this loop instead of incrementing counter, you will be decrementing it instead. [2]

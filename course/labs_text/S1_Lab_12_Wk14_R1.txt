@@ -1,0 +1,127 @@
+DISC 112: Lab 12
+Section 1-2 (Fri 9:30 am – 12:20 pm)
+Date: Friday, April 24, 2026
+
+Follow the instructions in the given order to complete the assignment:
+Go to the Documents folder and create a new folder within it named ‘DISC112 Labs’. 
+Download the lab file(s) from LMS and save them in this folder. When creating the python file, name it after the current lab number and your roll number 
+(e.g. L12-2029-11-001).
+Once all lab tasks for the day are completed, submit your python (py) file(s) on LMS in the corresponding lab folder. 
+As a precautionary measure, you may also save a copy of the file in Dropbox on LMS. Normally we will not view this file unless the instructor deems otherwise.
+
+
+Important:
+For this lab, you are to write code the way you were taught in class and not in other alternative forms. Full marks will only be given if you have followed the approaches and syntax options practiced in class. 
+Using or opening any other interpreters/editors such as VS Code, Jupyter or any other application apart from Python IDLE, will result in an automatic DC. 
+Using generative AI tool in any shape or form will also be considered as cheating and will result in an immediate DC as well. 
+Accessing any other files and folders on the computer or on LMS or any other website is also strictly not allowed. 
+
+
+
+Assignment Tasks (60 Marks)
+Please make sure to write proper messages/prompts when asking input from the user or displaying other messages to them. Also make sure to name your variables appropriately. Marks may be deducted if proper and appropriate messages or variable names are not used.
+
+Imp Notes: for each question below you are to define functions and then call them. When commenting out code and going from one task to another, leave the function definition uncommented and go to the next task. This is because some questions will use/call the functions you created in previous tasks:
+
+
+def function_Task1():
+….
+
+def function_Task2():
+….
+
+#task1
+‘’’
+num1= input(‘Enter num: ‘)
+function1(num1)
+‘’’
+
+#task2
+‘’’
+function2(204)
+‘’’
+
+From this lab onward, all major logic must be written inside functions. Writing code outside functions (except function calls) may result in partial marks.
+
+
+
+E-commerce Order Analytics System
+You are working as a junior analyst in an e-commerce company. Your task is to build a small analytics system that processes order data, generates insights, and produces a structured report. This lab will require you to use functions, lists, loops, and conditional logic together.
+
+Task 1: Collecting Order Data [8]
+Write a function called collect_orders() that collects order values from the user and stores them in a list.
+For this task:
+Ask the user how many orders they want to enter. [1] 
+Create an empty list. [1] 
+Use a loop to take input for each order value. [2] 
+Append each value to the list. [2] 
+Return and print the completed list. [2] 
+
+Imp: for task 2-4, use the list returned from task 1 as argument. 
+
+Task 2: Order Analysis (Total and Average) [8]
+Write a function called analyze_orders(order_list) that calculates key metrics.
+For this task:
+Take the list as a parameter. [1] 
+Calculate total order value. [2] 
+Calculate average order value. [2] 
+Return both values (total and average) from the function.(Instructor will demonstrate how multiple values can be returned.)[2]
+Print results clearly after function is called. [1] 
+
+Task 3: Order Classification [10]
+Write a function called classify_orders(order_list).
+For this task:
+Take the list as parameter. [1] 
+Create two new lists: 
+high_value_orders 
+low_value_orders [2] 
+Use a loop and conditions: 
+≥ 10000 → high value 
+otherwise → low value [3] 
+Append values into appropriate lists. [2] 
+Return and print both lists. [2] 
+
+Task 4: Advanced List Operations [14]
+Write a function called modify_orders(order_list).
+For this task:
+Sort and print the list in ascending order. [1] 
+Sort the list in descending order using sort(reverse=True). Print the list. [1] 
+Display the largest and smallest order using indexing (including negative index). [2] 
+Check if a value entered by user exists in list using in. [2] 
+Also, if value doesn’t exist in the list, ask user if they wish to add the value to the list (‘y/n’) and do accordingly.[2]
+Also, If value exists in list, ask user if they wish to remove the value from the list and then do accordingly.[2]
+Use enumerate() to display index and value of each order. [2]
+Shuffle and print the list using random.shuffle(). [2] 
+
+
+Task 5: Mini Game / Pattern System [12]
+Now we shift to a creative but structured problem.
+
+Write a function called build_pattern().
+For this task:
+Ask the user for a number. [1] 
+Create and print a pattern using loops such as: [2]
+**********
+Then create and print a reverse pattern: [2]
+**********
+Then modify your code to store each row in a list instead of printing directly (comment out the print statement). [2] 
+Use a while loop to print all rows from the list. [2] 
+Display total number of rows generated. [1] 
+Add a message at the end (e.g. “Pattern Complete!”). [2]
+
+
+
+Task 6: Category-wise Sales Matrix (Nested Loops) [8]
+Write a function called calculate_total() that calculates total sales of each category and displays the output. 
+
+For this task:
+Copy the list and comments below to your python file: You are given sales data for different product categories across multiple days. [1]
+
+#Each item represents sales of one category over 3 days.
+sales = [[12000, 15000, 10000],[8000, 9500, 7000],[5000, 6500, 7200]]
+
+Calculate total sales for each category using nested loops [2] and store the totals in a new list[3] 
+Display the totals of the categories with a similar output as shown below [2] 
+Total sales Category 1 : 37000
+Total sales Category 2 : 24500
+Total sales Category 3 : 18700

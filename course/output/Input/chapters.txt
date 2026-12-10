@@ -1,0 +1,12 @@
+0:00 Intro
+0:23 input(): show, wait, store
+1:27 IDLE's hint for input()
+2:45 Always a string
+3:18 The 532 bug
+4:34 The fix: int()
+6:09 float() for decimals
+7:05 Prompts on their own line: \n
+7:55 Good prompts
+8:24 Pattern: Input → process → output
+8:58 Predict the output
+10:06 Recap

@@ -1,0 +1,119 @@
+DISC 112 - Lab 10
+ 
+Follow the instructions in the given order to complete the assignment:
+Create a python file in python editor and name it like T1-L9-2027-11-001 where  T1 is the task number, L9 is the Lab number, followed by your roll number.
+At the very top of the python file add comments using the # sign and enter information about you and your group partner. (Name, ID)
+
+CREATE A SEPARATE FILE FOR EACH TASK AND UPLOAD IN SEPARATE QUESTIONS ON LMS.
+
+Software: You are allowed to use IDLE and only that, to write and run our code.
+Points to keep in mind: 
+Use the relevant functions where required. 
+As you keep writing code, you will see you can copy/paste previously written code, make slight edits to it where needed and speed up your code writing speed.
+CREATE A SEPARATE FILE FOR EACH TASK AND UPLOAD IN SEPARATE QUESTIONS. 
+Comment (#) your code with Question number before the start of each code.
+Good programming practice dictates that you write code bit by bit and test run after each bit, to catch bugs as and when they occur. Print variables at every stage to confirm that they contain the values they’re supposed to contain. 
+
+Python Lab Assignment - Business Applications
+ Total Marks = 42
+
+Discount Eligibility Checker: Write a Python program that determines if a customer qualifies for a discount based on their age and purchase amount.
+Define variables for minimum age for discount and set it to 65 years and minimum purchase amount and set it to 100. [2]
+Prompt the user to enter their age. [1]
+Enter age: 
+Prompt the user to enter their purchase amount. [1]
+Enter amount:
+Use an if statement to check if both conditions are met. [3]
+(age and amount)
+Display appropriate messages of whether customer qualifies for discount. [2]
+- "Congratulations, you qualify for a discount"
+ - "Sorry, you do not meet the criteria for a discount" 
+Example Output:
+Enter age:
+25
+Enter amount:
+250
+Congratulations, you qualify for a discount
+
+SCM (Supply Chain Management): Inventory Management is one important feature of SCM. Write a Python program that keeps track of your products’ quantity in stock. (Assume you have only two items – Tshirts and Jeans)
+Define variables for initial quantity of stocks for the two items and initialize them with values 300 and 400 respectively. [2]
+
+
+
+Allow the user to select an item by entering 1 or 2 and then enter quantity sold. You may show a menu to the user for choosing an item to avoid spelling mistakes. [1]
+- Prompt the user:
+Enter choice:
+1. T-Shirts
+2. Jeans
+- After which the user will either enter 1 or 2 to select the item in the next line
+- Then prompt the user:
+Enter quantity:
+-take input on the next line
+ 
+Use an if statement to check if the sold quantity is greater than the current stock. [4] 
+Depending on the result, display the appropriate message indicating stock sufficiency or insufficiency. 
+"Insufficient stock for Y! Only X units available." [2]
+Make sure Y is either T-Shirts or Jeans and X is the quantity left behind
+"Sale of Y successful! New stock level: X units". [3]
+      Make sure Y is either T-Shirts or Jeans and X is the quantity left behind
+In case it’s not an item from the two given [2]
+“Invalid Product” 
+
+Example Output:
+Enter choice:
+1. T-Shirts
+2. Jeans
+1
+Enter quantity:
+250
+Sale of T-Shirts successful! New stock level: 50 units
+
+
+Guess the Number Game: Make a game in which the computer thinks of a random number and the player guesses that number. 
+Let the computer pick a random number between 1-100 and keep it secret from the player. [2]
+Ask the player to guess that number. [1]
+- Prompt should be:
+“Your guess:”
+Input should be taken from the next line
+Display message if the player guessed correctly. [1]
+“You guessed the number correctly”
+Else display appropriate message if the guessed number is lower or higher than the secret number. [2]
+“Your guess is higher than the secret number”
+“Your guess is lower than the secret number”
+Allow six guesses to the player (hint: repeat steps 2-4 in a loop until ??). [1]
+If the 6th guess is wrong you lose.
+Display guess attempt number each time the player guesses. [1]
+-“Atempts left: X”
+-This statement should be printed at the end of each attempt meaning the prompts from step 2-4 should be before!
+Display “Better Luck Next Time” if the player fails to guess in six attempts along with the secret number. [1]
+Example Output: (assuming secret number = 40)
+Your guess:
+20
+Your guess is lower than the secret number
+Attempts left: 5
+Your guess: 
+41
+Your guess is higher than the secret number
+Attempts left: 4
+Your guess:
+40
+You guessed the number correctly
+
+Fishing For Digits: Write a program that takes a number from user and prints quantity of each digit appearing in that number. [10]
+Sample Input 
+502250
+Sample Output
+Digit 0: 2 times
+Digit 1: 0 times
+Digit 2: 2 times
+Digit 3: 0 times
+Digit 4: 0 times
+Digit 5: 2 times
+Digit 6: 0 times
+Digit 7: 0 times
+Digit 8: 0 times
+Digit 9: 0 times
+
+
+
+

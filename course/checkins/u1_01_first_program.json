@@ -1,0 +1,40 @@
+[
+  {
+    "t": 274.9,
+    "chapter": "The editor: write, save, run",
+    "kind": "mcq",
+    "question": "You have typed three print lines in the editor and saved the file. Nothing has appeared in the shell yet. Why not?",
+    "options": [
+      "The editor only runs the first line of a program.",
+      "Typing in the editor doesn't run anything. Python runs the program when you press F5 (Run, then Run Module).",
+      "The file has to be closed before it can run.",
+      "print only works when you type it in the shell."
+    ],
+    "answer": 1,
+    "explain": "The editor holds your instructions until you tell Python to carry them out. Save with Control S, then press F5 (or Run, then Run Module). IDLE switches to the shell, shows RESTART and the file name, and then runs your lines from the top."
+  },
+  {
+    "t": 354.5,
+    "chapter": "Exactly as written",
+    "kind": "predict",
+    "question": "You save this program and run it with F5. After the RESTART line, what does the shell show?",
+    "code": "print('Thank you for visiting')\nprint('Welcome to the shop')",
+    "options": [
+      "Welcome to the shop\nThank you for visiting",
+      "Thank you for visiting\nWelcome to the shop",
+      "Thank you for visitingWelcome to the shop",
+      "print('Thank you for visiting')\nprint('Welcome to the shop')"
+    ],
+    "answer": 1,
+    "explain": "Python runs the lines from the top down, in the order you wrote them. It has no idea that a goodbye belongs at the end, so Thank you for visiting comes first. Each print shows its text on a line of its own, and the quotes and the word print are not shown."
+  },
+  {
+    "t": 482.7,
+    "chapter": "Switching code off with '''",
+    "kind": "type",
+    "question": "You run this program with F5. Type exactly what it shows after the RESTART line.",
+    "code": "# Task 1\n'''\nprint('Welcome to the shop')\n'''\n\n# Task 2\nprint('Your order is ready')",
+    "answer": "Your order is ready",
+    "explain": "Lines 1 and 6 start with a hash, so they are comments and Python ignores them. Lines 2 to 4 are a block inside triple quotes: Python treats it as a piece of text, not as instructions, so the Task 1 print never runs. Only line 7 runs, and it shows Your order is ready. The quotes around the text are not part of the output, and capitals and spaces must match exactly."
+  }
+]

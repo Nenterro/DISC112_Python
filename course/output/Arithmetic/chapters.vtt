@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:28.433
+Intro
+
+00:00:28.433 --> 00:01:23.200
+Two kinds of number: int and float
+
+00:01:23.200 --> 00:02:19.400
+The four operators
+
+00:02:19.400 --> 00:02:57.467
+Division always gives a float
+
+00:02:57.467 --> 00:03:33.367
+Mixing int and float
+
+00:03:33.367 --> 00:04:33.550
+Storing a calculation
+
+00:04:33.550 --> 00:05:37.783
+Calculating with boxes
+
+00:05:37.783 --> 00:07:09.383
+Order of operations
+
+00:07:09.383 --> 00:07:54.883
+Brackets
+
+00:07:54.883 --> 00:08:33.283
+Float surprises
+
+00:08:33.283 --> 00:11:01.800
+Bug hunt: the wrong average
+
+00:11:01.800 --> 00:12:16.500
+Predict the output
+
+00:12:16.500 --> 00:13:09.550
+Recap

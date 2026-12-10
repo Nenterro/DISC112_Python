@@ -1,0 +1,10 @@
+0:00 Intro
+0:25 A wrong answer, no error
+1:30 Step 1: the answer by hand
+2:24 Step 2: debug prints
+3:26 Step 3: find the first mismatch
+4:29 Step 4: fix, run again, clean up
+6:04 The method
+6:27 Build a bit, run it, check it
+7:56 Your turn
+8:54 Recap

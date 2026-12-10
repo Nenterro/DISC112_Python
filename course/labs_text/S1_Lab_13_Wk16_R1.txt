@@ -1,0 +1,121 @@
+DISC 112: Lab 13
+Section 1&2 (9:30 am - 12:20 pm)
+Date: Wednesday, May 6, 2026
+Follow the instructions in the given order to complete the assignment:
+Go to the Documents folder and create a new folder within it named ‘DISC112 Labs’. 
+Download the lab file(s) from LMS and save them in this folder. When creating the python file, name it after the current lab number and your roll number 
+(e.g. L13-2029-11-001).
+Once all lab tasks for the day are completed, submit your python (py) file(s) on LMS in the corresponding lab folder. 
+As a precautionary measure, you may also save a copy of the file in Dropbox on LMS. Normally we will not view this file unless the instructor deems otherwise.
+
+Important:
+For this lab, you are to write code the way you were taught in class and not in other alternative forms. Full marks will only be given if you have followed the approaches and syntax options practiced in class. 
+Using or opening any other interpreters/editors such as VS Code, Jupyter or any other application apart from Python IDLE, will result in an automatic DC. 
+Using generative AI tool in any shape or form will also be considered as cheating and will result in an immediate DC as well. 
+Accessing any other files and folders on the computer or on LMS or any other website is also strictly not allowed. 
+
+
+Assignment Tasks (61 Marks)
+Important: To attain full marks, for each question/sub question, please print appropriate messages and make everything neat and proper to the best of your ability. 
+
+Excel Q1 – Product Profit and Inventory Analysis [16 Marks]
+You are assisting the inventory planning team at a consumer electronics company. The company wants to assess profitability and identify underperforming products in the inventory.
+
+Tasks: (use the sheets ‘Product Data’ and ‘Category Priority’)
+Calculate Total Revenue → Formula: Selling Price × Quantity Sold [1]
+Calculate Profit per Unit → Formula: Selling Price - Cost Price [1]
+Calculate Total Profit → Formula: Profit per Unit × Quantity Sold [1]
+Use XLOOKUP to display the Total Profit for a selected product entered in cell O2 [2]
+→ Example cell for input: O2; result in O3
+Apply Conditional Formatting to highlight products with:    → Negative profits (fill color: red) [1]    → Low stock (Units in Stock < 10; fill color: yellow) [1]
+Advanced:    → Create a formula to flag products with Profit Margin < 10% as “Low Margin” [3]    → Formula: (Profit per Unit ÷ Selling Price)
+Advanced:    → Use VLOOKUP to retrieve the Category Priority for each product from a separate table in sheet ‘category priority’ [2]    → In another column, with IF flag products for review if: [4]   • Priority is High    • AND Total Profit is less than 500→Label such products as "Review Urgently", others as "OK"
+
+
+
+
+
+
+
+
+Excel Q2 – Department Budget Summary [9 Marks]
+You are part of the finance team analyzing monthly department-wise spending. Your manager wants a clear summary that shows overall expenditure and highlights trends across departments.
+
+Tasks: (use sheet ‘Budget’)
+Create a Pivot Table [3]
+Rows: Department
+Values:
+Sum of Amount Spent
+Average of Amount Spent
+Create a Combo Chart [4]
+Column: Total Spend (Sum of Amount Spent)
+Line: Average Spend (Average of Amount Spent)
+Add proper chart titles, axis labels, and formatting
+Apply a Slicer [2]
+Use a slicer to filter the data by Quarter
+
+Excel Q3 – Profitability Forecast with Variable Costs [13 Marks]
+You are part of the financial analysis team for a manufacturing firm evaluating different pricing and cost strategies. Your supervisor wants to assess how changing unit price, variable cost, and marketing spend affects overall net profit.
+
+Net Profit = (Unit Price - Variable Cost) × Units Sold - Marketing Spend
+Tasks: (use a new sheet for this)
+Set up a Net Profit formula using the variables above in sheet ‘SM’. [1]
+Use Scenario Manager to define and analyze the following scenarios:
+Optimistic Case: [2]
+Unit Price = $30
+Variable Cost = $12
+Marketing Spend = $50,000
+Base Case: [2]
+Unit Price = $25
+Variable Cost = $15
+Marketing Spend = $70,000
+Pessimistic Case: [2]
+Unit Price = $20
+Variable Cost = $18
+Marketing Spend = $90,000
+
+Create a summary report from the Scenario Manager comparing the net profits for all three scenarios. [2]
+Add a Data Table to analyze Net Profit for a range of Unit Prices ($20 to $35) across different Units Sold (from 8,000 to 15,000). [4]
+
+Python Q1 – Nutrition Label Analyzer [23 Marks]
+You’re part of a startup that is developing an app for users to scan food products and analyze their nutritional contents. Your team wants a prototype that evaluates nutritional balance based on calories, protein, and fat.
+
+Tasks:
+Write a function that does all of the following: (Read all parts first and then determine how to set up your code)
+Asks the user how many products they want to scan (e.g., 4). [1]
+For each product, take the following input and store in separate lists for each: [4+4]
+Product name
+Calories (int)
+Protein (grams) (int)
+Fat (grams) (int)
+For each product: (store the info in a list called flag)[6]
+If calories > 500 → flag as "High Calorie"
+If protein >= 10 and fat <= 15 → flag as "Healthy"
+Otherwise → "Average"
+Once done with the above: 
+Print a formatted nutrition report [6]
+Show total and average calories across all products [2]
+
+Sample output: 
+--------------------Nutrition Report
+---------------------
+Product Name: P3
+Calories: 1000
+Proteins: 405
+Fats: 400
+Flag: High Calorie
+
+Product Name: P3
+Calories: 1000
+Proteins: 405
+Fats: 400
+Flag: High Calorie
+
+Product Name: P3
+Calories: 1000
+Proteins: 405
+Fats: 400
+Flag: High Calorie
+
+Total Calories: 1760
+Average Calories: 586.66

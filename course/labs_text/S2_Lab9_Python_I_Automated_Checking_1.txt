@@ -1,0 +1,84 @@
+DISC 112 - Lab 9
+ 
+Follow the instructions in the given order to complete the assignment:
+Create a python file in python editor and name it like T1-L9-2027-11-001) where  T1 is the task number, L9 is the Lab number, followed by your roll number.
+At the very top of the python file add comments using the # sign and enter information about you and your group partner. (Name, ID)
+
+CREATE A SEPARATE FILE FOR EACH TASK AND UPLOAD IN SEPARATE QUESTIONS ON LMS.
+
+Introduction: Welcome to your first Python programming lab! In this lab, you'll experience how programming works.
+
+Software: We'll be using IDLE, a Python development environment, to write and run our code.
+Points to keep in mind: 
+Use the relevant functions where required. 
+As you keep writing code, you will see you can copy/paste previously written code, make slight edits to it where needed and speed up your code writing speed.
+CREATE A SEPARATE FILE FOR EACH TASK AND UPLOAD IN SEPARATE QUESTIONS. 
+Comment (#) your code with Question number before the start of each code. 
+Good programming practice dictates that you write code bit by bit and test run after each bit, to catch bugs as and when they occur. Print variables at every stage to confirm that they contain the values they’re supposed to contain. 
+Python Lab - Basics
+ Total Marks = 30
+
+String Concatenation: Write a Python program that takes in five words from the user and prints their concatenation.
+Take five words from user and store them in separate variables [1]
+For each word give the following prompt: “Enter Word:”
+The input should be given in the next line
+Repeat this five times
+Concatenate all five words, with appropriate spaces and store it in a separate variable. [2]
+Print the concatenated variable. [1]
+Test Data: Test your program by entering the following words; 
+Suleman, Dawood, School, of, Business
+Salman, bin, Abdulaziz, Al, Saud
+
+Simple Calculator: Write a Python program that imitates a calculator.
+Take two numbers from user and store them separately. [1]
+Enter the following prompts “First Number:”
+Take the input on the next line for num 1
+Enter the following prompts “Second Number:”
+Take the input on the next line for num 2
+Add both numbers and store them in a variable with a meaningful name. [1]
+Subtract second number from first and store the difference in a variable with a meaningful name. [1]
+Multiply both numbers and store the product in a variable with a meaningful name. [1]
+Empower the first number with the second number, using exponent operator, and store the answer in a meaningful variable. [1]
+Divide the first number with second number and store the answer in a variable with a meaningful name. [1]
+Use integer division and modulus operator to divide first number with second number, store quotient and remainder separately. [2]
+ Print all answers appropriately as below. [6]
+Sample Input: 
+First Number: 
+9
+Second Number: 
+4
+Sample Output:
+The sum of 9 and 4 is 13
+The difference of 9 and 4 is 5
+The product of 9 and 4 is 36
+9 raised to the power of 4 is 6561
+9 divided by 4 is 2.25
+Where quotient is 2 with a remainder of 1
+Make sure your output matches the template exactly (watch out for spaces) !
+
+ 
+
+Invoice Generator: Write a Python program that generates item invoice after taking cost, profit margin and applying sales tax.
+Define and initialize a variable for the sales tax rate at 8%. [1]
+Prompt the user to enter the item cost. [1]
+“Item Cost:”
+Take input on the next line
+Prompt the user to enter his profit margin. [1]
+“Profit Margin:”
+Take input on the next line
+Calculate item price by adding profit to cost. [1]
+Calculate and store sales tax by multiplying price with tax rate [1] 
+Calculate the bill amount customer has to pay after adding the sales tax to price. [2]
+Display the entered price, calculated tax amount, and total cost with appropriate labels as below. [5]
+Sample Input:
+Item Cost: 
+80
+Profit Margin:
+20
+Sample Output:
+Item Cost = Rs. 80
+Profit Margin = Rs. 20
+Item Price = Rs. 100
+8% Sales Tax = Rs. 8
+Total Invoice = Rs. 108
+Make sure you follow the template exactly (watch out for spaces)!

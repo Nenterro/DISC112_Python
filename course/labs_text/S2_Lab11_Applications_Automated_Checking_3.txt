@@ -1,0 +1,56 @@
+DISC 112: Lab 10
+
+
+Follow the instructions in the given order to complete the assignment:
+Create a python file in IDLE and name it after the Assignment number and your roll number (e.g. L10-2027-11-001).
+At the very top of the python file add comments using the # sign and enter your Name and ID.
+You are allowed to use IDLE and only that, to write and test our code.
+Only your functions would be marked for functionality. Make sure you name them accurately, pass arguments in the exact same order and values are returned as instructed.
+Use Main (area / function) to call / test your functions. It will be treated as rough work and won’t be marked. 
+Good programming practice dictates that you write code bit by bit and test run after each bit, to catch bugs as and when they occur. Print variables at every stage to confirm that they contain the values they’re supposed to contain.
+Alternatively, use “debugging” functionality to fix logical bugs. You are responsible for the quality of your work. 
+
+Total: 30 Marks
+Task 1 – Age Bracket (3 Marks):
+Minor (0 – 17)
+Adult (18 – 65)
+Senior Citizen (65+)
+
+Write a function “ageBracket” that takes an age in years and returns 1 if the age is less than 18, 2 if the age is between 18 and 65 (inclusive), 3 if the age is greater than 65. Negative ages should return 0.
+Task 2 – Air Quality Index (4 Marks):
+Negative error
+0 – 50 ppmlow
+51 – 100 ppm medium
+100+ ppmhigh 
+
+Develop a Python function “AQI” that analyzes air quality levels based on the concentration of pollutants. The function should take the concentration of a pollutant in the air as a parameter. Depending on the entered value, the function should classify the air quality into one of three categories: 'low', 'medium', or 'high'. If the concentration of pollutants is within the range of 0 to 50 parts per million (ppm), it should return 'low'. Concentrations between 51 and 100 ppm should return 'medium', while concentrations exceeding 100 ppm should return 'high'. A negative concentration value should return ‘error’. Inputs can have decimal point values such as 51.5.
+Task 3 – Highest (3 Marks):
+Write a function “highest” that takes five positive numerical values and returns the biggest value. 
+Task 4 – Lowest (3 Marks):
+Write a function “lowest” that takes five numerical values (less than 1000) and returns the lowest value. Can include negative numbers, no lower bound. 
+Task 5 – Equals (3 Marks):
+Write a function ‘equals’ that takes three integers as arguments, determines how many of them are equal to each other and returns 3, 2, or 0. 3 (if all integers are the same), 2 (if only two of them are equal to each other) or 0 (if all numbers are different).
+You can test your code on the following test cases:
+equals(10, 20, 10) returns 2
+equals(10, 10, 20) returns 2
+equals(10, 20, 20) returns 2
+equals(20, 20, 20) returns 3
+equals(21, 20, 22) returns 0
+Task 6 – Factorial (3 Marks):
+Write a function “factorial” that takes in a positive number and returns its factorial. E.g. factorial(5) returns 120. (5x4x3x2x1 = 120)
+Task 7 – Prime Number (4 Marks):
+Write a function “prime” that takes in a positive number and returns True if it’s a prime number and False otherwise. Prime Numbers are numbers which can only be divided by themselves and 1. E.g. 3, 5, 7, 11, 13, 17, 19, 23
+Task 8 – ATM (7 Marks):
+Clear or comment your main (area / function) by using triple quotes ‘’’ in the start and end of the main area only. Do not comment your functions. And write the following program in the main area. 
+Develop a Python program for an ATM machine. Predefine the user’s account balance as Rs.20,500 and PIN as 0786.
+The program should prompt the user to enter their PIN. If PIN is incorrect, prompt the user “Incorrect PIN” and ask for PIN again. If PIN is correct, the program should then offer a choice of operations: 1. Withdraw, 2. Deposit, or 3. Check Balance. Depending on the user's choice, the program should prompt for additional inputs (amount to withdraw/deposit). Check if the user's account balance is sufficient for withdrawal. Prompt the user “Insufficient Balance” if withdraw amount is greater than available balance. Display the final resulting balance after each withdrawal / deposit. Check balance should simply display the account’s balance. Amounts will always be integers.
+After every transaction, ask the user whether he wants another transaction. Exit if no more transactions required.
+
+You can test your code on the following test cases:
+User enters incorrect PIN. (1 mark)
+User enters the correct PIN. (1 mark)
+Menu is displayed. (1 mark)
+User Checks Balance. (1 mark)
+User Withdraws 10,000, correct remaining Balance is displayed. (1 mark)
+User Deposits 3,000, correct remaining Balance is displayed. (1 mark)
+User Withdraws 30,000, “Insufficient Balance” is prompted. (1 mark)

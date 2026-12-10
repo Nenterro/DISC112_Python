@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.008
+input always gives you text.
+
+00:00:02.008 --> 00:00:07.600
+Or: why Python thinks five plus three plus two is five hundred and thirty two.
+
+00:00:08.800 --> 00:00:10.571
+This is Task 2 from Lab 8.
+
+00:00:10.571 --> 00:00:15.000
+Ask the user for three numbers, add them up, and print the total.
+
+00:00:15.200 --> 00:00:17.409
+We type five, three, and two.
+
+00:00:17.409 --> 00:00:18.475
+We expect ten.
+
+00:00:19.667 --> 00:00:22.692
+Python says five hundred and thirty two.
+
+00:00:22.867 --> 00:00:24.504
+Python isn't bad at maths.
+
+00:00:24.504 --> 00:00:26.834
+It did exactly what we told it to do.
+
+00:00:26.834 --> 00:00:32.692
+By the end of this video you'll know why, and you'll be able to spot this bug in two seconds.
+
+00:00:33.867 --> 00:00:35.915
+Think of input as a receptionist.
+
+00:00:35.915 --> 00:00:42.742
+Whatever the visitor says, the receptionist writes it on a slip of paper, and hands that slip to your program.
+
+00:00:42.933 --> 00:00:44.387
+The visitor says five.
+
+00:00:44.387 --> 00:00:47.361
+The receptionist writes down the symbol five.
+
+00:00:47.361 --> 00:00:48.683
+Not the amount five.
+
+00:00:48.683 --> 00:00:52.383
+A written character, exactly like the letters of a name.
+
+00:00:52.533 --> 00:00:56.728
+In Python, written text is called a string, s t r for short.
+
+00:00:56.728 --> 00:01:01.133
+You can always spot one, because Python shows it inside quotes.
+
+00:01:02.267 --> 00:01:03.822
+Here's why that matters.
+
+00:01:03.822 --> 00:01:06.803
+The number five is an amount, like five coins.
+
+00:01:06.803 --> 00:01:10.367
+The string five is a sticker with a five printed on it.
+
+00:01:10.533 --> 00:01:12.507
+For numbers, plus means add.
+
+00:01:12.507 --> 00:01:15.608
+Five coins and three coins make eight coins.
+
+00:01:15.800 --> 00:01:17.746
+For strings, plus means glue.
+
+00:01:17.746 --> 00:01:22.377
+The five sticker, stuck next to the three sticker, makes fifty three.
+
+00:01:22.377 --> 00:01:23.048
+Not a sum.
+
+00:01:23.048 --> 00:01:24.525
+Just a longer sticker.
+
+00:01:27.133 --> 00:01:30.111
+You can test this yourself in the IDLE shell.
+
+00:01:30.111 --> 00:01:31.633
+Five plus three: eight.
+
+00:01:31.633 --> 00:01:35.008
+The string five plus the string three: fifty three.
+
+00:01:35.200 --> 00:01:40.583
+And whenever you're not sure what a value is, ask Python with the type function.
+
+00:01:40.583 --> 00:01:41.659
+Quotes mean str.
+
+00:01:41.659 --> 00:01:45.225
+No quotes and no decimal point means int, an integer.
+
+00:01:46.867 --> 00:01:52.148
+Now let's dry run the lab program, one line at a time, exactly the way Python does.
+
+00:01:52.148 --> 00:01:58.067
+On the right is memory, where the variables live, and the shell, which is what the user sees.
+
+00:01:58.267 --> 00:01:59.888
+Line one is a comment.
+
+00:01:59.888 --> 00:02:01.068
+Python skips it.
+
+00:02:01.068 --> 00:02:05.343
+Lines two to four create three boxes and put zero in each.
+
+00:02:05.343 --> 00:02:06.817
+Notice the tag: int.
+
+00:02:09.267 --> 00:02:09.988
+Line five.
+
+00:02:09.988 --> 00:02:13.235
+Python always does the right hand side first.
+
+00:02:13.235 --> 00:02:15.615
+input shows the prompt and waits.
+
+00:02:15.615 --> 00:02:17.058
+The user types five.
+
+00:02:17.058 --> 00:02:21.892
+The receptionist hands back the string five, and it goes into num1.
+
+00:02:22.067 --> 00:02:23.204
+Look at the tag.
+
+00:02:23.204 --> 00:02:25.124
+It changed from int to str.
+
+00:02:25.124 --> 00:02:28.892
+Putting zero in first did not make num1 a number box.
+
+00:02:28.892 --> 00:02:30.811
+A variable is just a label.
+
+00:02:30.811 --> 00:02:33.442
+It holds whatever you put in it last.
+
+00:02:33.600 --> 00:02:35.951
+Lines six and seven do the same.
+
+00:02:35.951 --> 00:02:37.200
+Two more strings.
+
+00:02:41.000 --> 00:02:41.728
+Line eight.
+
+00:02:41.728 --> 00:02:43.781
+Three strings joined with plus.
+
+00:02:43.781 --> 00:02:45.503
+That's glue, not addition.
+
+00:02:45.503 --> 00:02:48.350
+So total becomes the string five three two.
+
+00:02:48.533 --> 00:02:50.487
+And line nine prints it.
+
+00:02:50.487 --> 00:02:51.708
+Mystery solved.
+
+00:02:54.000 --> 00:02:57.867
+The fix: convert the text into a number before storing it.
+
+00:02:57.867 --> 00:03:00.133
+That's what the int function does.
+
+00:03:00.133 --> 00:03:01.867
+Think of it as an adapter.
+
+00:03:01.867 --> 00:03:04.200
+Text goes in, an integer comes out.
+
+00:03:06.400 --> 00:03:08.275
+We wrap input inside int.
+
+00:03:08.275 --> 00:03:10.750
+Python works from the inside out.
+
+00:03:10.750 --> 00:03:13.075
+First, input collects the text.
+
+00:03:13.075 --> 00:03:14.650
+Then int converts it.
+
+00:03:14.650 --> 00:03:17.200
+Then the result goes into the box.
+
+00:03:18.867 --> 00:03:20.272
+Let's run it again.
+
+00:03:20.272 --> 00:03:22.492
+This time every tag stays int.
+
+00:03:38.267 --> 00:03:39.531
+Total is ten.
+
+00:03:39.531 --> 00:03:40.892
+Real addition.
+
+00:03:42.400 --> 00:03:43.964
+And then, an error.
+
+00:03:43.964 --> 00:03:48.325
+TypeError: can only concatenate str, not int, to str.
+
+00:03:48.467 --> 00:03:49.447
+Read it slowly.
+
+00:03:49.447 --> 00:03:51.472
+It's the same rule, in reverse.
+
+00:03:51.472 --> 00:03:56.306
+Plus can glue two strings, or add two numbers, but it refuses to mix them.
+
+00:03:56.306 --> 00:04:00.292
+Python won't guess what you meant, so it stops and tells you.
+
+00:04:00.467 --> 00:04:03.035
+For printing, we convert the other way.
+
+00:04:03.035 --> 00:04:07.842
+str turns the number back into text, so it can be glued onto the message.
+
+00:04:09.000 --> 00:04:10.729
+Run it one last time.
+
+00:04:10.729 --> 00:04:11.963
+The sum is ten.
+
+00:04:11.963 --> 00:04:12.375
+Done.
+
+00:04:36.333 --> 00:04:40.026
+One more adapter you'll need in Task 3: float.
+
+00:04:40.026 --> 00:04:48.133
+If the user types a decimal, like a budget of 2500.75, int can't handle it, and you get a ValueError.
+
+00:04:48.333 --> 00:04:49.011
+float can.
+
+00:04:49.011 --> 00:04:52.808
+Use float whenever the input might have a decimal point.
+
+00:04:54.400 --> 00:04:55.076
+Your turn.
+
+00:04:55.076 --> 00:04:58.183
+Pause the video and dry run this in your head.
+
+00:04:58.183 --> 00:04:59.534
+The user types four.
+
+00:04:59.534 --> 00:05:00.750
+What gets printed?
+
+00:05:06.933 --> 00:05:07.308
+Ready?
+
+00:05:07.308 --> 00:05:08.558
+It prints four four.
+
+00:05:08.558 --> 00:05:12.683
+price holds the string four, and times two on a string repeats it.
+
+00:05:12.683 --> 00:05:16.433
+If you said eight, go back and look at what input gives you.
+
+00:05:18.000 --> 00:05:19.148
+So, three rules.
+
+00:05:19.148 --> 00:05:23.883
+One: input always returns a string, even if the user types digits.
+
+00:05:23.883 --> 00:05:28.691
+Two: convert on the way in, with int or float wrapped around input.
+
+00:05:28.691 --> 00:05:34.000
+Three: convert on the way out, with str, when you join a number onto text.
+
+00:05:34.200 --> 00:05:39.189
+And a debugging habit for life: when a result looks strange, check its type.
+
+00:05:39.189 --> 00:05:43.850
+Next up: printing the class way, and matching the lab's output exactly.

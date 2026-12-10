@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --bg-dark: #09090b;
+  --bg-surface: #18181b;
+  --bg-surface-elevated: rgba(39, 39, 42, 0.6);
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --accent-color: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.3);
+  --accent-rgb: 16, 185, 129;
+
+  /* one colour per section, used for pills and tab underlines */
+  --c-concepts: 96, 165, 250;
+  --c-practice: 251, 191, 36;
+  --c-labs: 192, 132, 252;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(1200px 500px at 80% -10%, rgba(var(--accent-rgb), .07), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+code {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-size: .88em;
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--border-color);
+  padding: 1px 5px; border-radius: 5px;
+}
+:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+@keyframes pageFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.glass-panel {
+  background: rgba(30, 30, 40, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}

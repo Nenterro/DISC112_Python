@@ -1,0 +1,63 @@
+DISC 112 - Lab 10
+ 
+Follow the instructions in the given order to complete the assignment:
+Create a python file in python editor and name it after the Assignment number and your roll number (e.g. L10-2027-11-001).
+At the very top of the python file add comments using the # sign and enter information about you and your group partner. (Name, ID)
+
+Software: We'll be using IDLE, a Python development environment, to write and run our code.
+Points to keep in mind: 
+Use the relevant functions where required. 
+As you keep writing code, you will see you can copy/paste previously written code, make slight edits to it where needed and speed up your code writing speed.
+Write all your code in one file. Split the code by using comments (#) as a heading for each problem. 
+When done with one problem, use triple quotes (‘’’) at start and end of that problem’s block of code to comment it out, temporarily, while you work on the next problem code. This will be useful when running the code so that all previous code does not run too.
+Good programming practice dictates that you write code bit by bit and test run after each bit, to catch bugs as and when they occur. Print variables at every stage to confirm that they contain the values they’re supposed to contain. 
+
+Python Lab Assignment - Business Applications
+ Total Marks = 30
+
+Assignment 1 – Konnichiwa 
+Input firstName and secondName from user. [1]
+Ask the user for language preference.
+(to understand following example, assume user’s name is Suleman Dawood)
+If user enters French, then print “Bonjour Suleman Dawood.” [1]
+If user enters Spanish, then print “Hola Suleman Dawood.” [1]
+If user enters Japanese, then print “Konnichiwa Suleman Dawood.” [1]
+If user enters Arabic, then print “Marhaba Suleman Dawood.” [1]
+If user prefers any other language other than these, then default with English “Welcome Suleman Dawood”. [1] 
+
+Assignment 2 – Age Is Just A Number
+Ask user for his birth year and any year in the future. [1]
+Calculate user’s age today, assuming his birthday has passed this year. [1]
+Calculate user’s age in the future, assuming his birthday would have passed in that year. [1]
+E.g. Print “You are 23 years old now. You will be 75 years old in 2083” [1]
+Calculate which year did the user became a toddler, child, teen, adult, middle aged and a senior citizen. [3]
+Toddler1-5 years
+Child5-12 years
+Teen13-19 years
+Adult20-35 years
+Middle Age35-50 years
+Senior50+ years
+Print “You became a toddler in 20xx, child in 20xx, started teens in 20xx, turned adult in 20xx, will enter middle age in 20xx and a respected senior citizen in 20xx.” [1]
+
+Assignment 3 – Times Tables
+Input a number from user. E.g. 7
+Write times tables of that number upto 7x10 in the following format. [5]
+7 x 1 = 7
+7 x 2 = 14
+
+Assignment 4 – Currency Converter
+The USD to PKR rate today is 277.19. Hard-code this rate in a variable.
+Input $ from user and Output Rs. Amount rounded off to the nearest rupee. [4]
+
+Assignment 5 – Weekdays
+Ask the user what day of the week is it today? 1 means Monday, 2 means Tuesday, 5 means Friday etc.
+Ask the user to enter any number of days. E.g. 54 [1]
+Calculate which weekday would it be after 54 days from today. [4]
+Output: “It will be xth day of the week after 54 days from today” [1]
+
+Profit Margin Analyzer: Write a Python program that helps assess a product's profit margin.
+Prompt the user to enter the selling price.
+Prompt the user to enter the cost price.
+Calculate the profit by subtracting the cost price from the selling price. [1] 
+Calculate the profit margin as a percentage of the selling price. [2]
+Display the entered selling price, cost price, calculated profit, and profit margin percentage with appropriate labels. [2]

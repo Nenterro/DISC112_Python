@@ -1,0 +1,694 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.063
+In the last video, you used plus, minus, times and divide.
+
+00:00:04.063 --> 00:00:07.075
+In this video, four more tools for numbers.
+
+00:00:07.333 --> 00:00:14.649
+Whole number division and the remainder, which answer questions like 'how many full boxes, and how many left over?'.
+
+00:00:14.649 --> 00:00:15.090
+Powers.
+
+00:00:15.090 --> 00:00:17.298
+And rounding, to the nearest rupee.
+
+00:00:17.298 --> 00:00:19.883
+You'll also meet your first pattern card.
+
+00:00:21.133 --> 00:00:23.105
+Here's a problem from our shop.
+
+00:00:23.105 --> 00:00:26.729
+We have nine sweets, and we pack them into boxes of four.
+
+00:00:26.729 --> 00:00:28.446
+How many boxes can we fill?
+
+00:00:28.446 --> 00:00:30.608
+And how many sweets are left over?
+
+00:00:30.867 --> 00:00:31.973
+Let's pack them.
+
+00:00:31.973 --> 00:00:34.117
+Four sweets fill the first box.
+
+00:00:34.383 --> 00:00:36.658
+Four more fill the second box.
+
+00:00:37.233 --> 00:00:38.922
+Only one sweet is left.
+
+00:00:38.922 --> 00:00:41.418
+That's not enough for another box.
+
+00:00:41.418 --> 00:00:44.208
+So: two full boxes, and one left over.
+
+00:00:45.467 --> 00:00:48.093
+Ordinary division doesn't answer this.
+
+00:00:48.093 --> 00:00:51.065
+Nine divided by four is two point two five.
+
+00:00:51.065 --> 00:00:53.692
+But you can't sell a quarter of a box.
+
+00:00:53.950 --> 00:00:56.652
+Python has two operators made for this.
+
+00:00:56.652 --> 00:01:00.669
+Two slashes is called floor division, or integer division.
+
+00:01:00.669 --> 00:01:04.479
+It gives the number of whole times four fits into nine.
+
+00:01:04.479 --> 00:01:06.211
+That's the quotient: two.
+
+00:01:06.211 --> 00:01:07.250
+Two full boxes.
+
+00:01:07.517 --> 00:01:11.238
+The percent sign is called modulus, or mod for short.
+
+00:01:11.238 --> 00:01:15.592
+It gives the remainder: what's left over after the full boxes.
+
+00:01:15.592 --> 00:01:17.067
+Nine mod four is one.
+
+00:01:18.333 --> 00:01:23.042
+Careful: in Python, the percent sign has nothing to do with percentages.
+
+00:01:23.042 --> 00:01:27.293
+To work out eight percent, you multiply by zero point zero eight.
+
+00:01:27.293 --> 00:01:29.908
+You'll do that in video one point eight.
+
+00:01:31.167 --> 00:01:34.651
+This is exactly what your lab calculator asks for.
+
+00:01:34.651 --> 00:01:40.992
+With nine and four, the lab's sample output says: quotient is two, with a remainder of one.
+
+00:01:42.250 --> 00:01:43.699
+Here's a handy check.
+
+00:01:43.699 --> 00:01:49.704
+Full boxes times the box size, plus what's left over, gives back what you started with.
+
+00:01:49.704 --> 00:01:52.050
+Two times four, plus one, is nine.
+
+00:01:52.317 --> 00:01:57.967
+With two ints, both of these operators give an int, so there's no point zero to worry about.
+
+00:01:59.233 --> 00:02:00.527
+Now a bigger order.
+
+00:02:00.527 --> 00:02:04.750
+We have two hundred and fifty pens, and each box holds twelve.
+
+00:02:04.750 --> 00:02:05.908
+Let's dry run it.
+
+00:02:06.317 --> 00:02:09.517
+Line one: pens gets two hundred and fifty.
+
+00:02:10.467 --> 00:02:13.117
+Line two: per box gets twelve.
+
+00:02:14.617 --> 00:02:15.378
+Line three.
+
+00:02:15.378 --> 00:02:18.769
+Right side first: pens, floor divided by per box.
+
+00:02:18.769 --> 00:02:21.744
+Two hundred and fifty, two slashes, twelve.
+
+00:02:21.744 --> 00:02:27.557
+Twenty twelves make two hundred and forty, and twenty one twelves would be too many.
+
+00:02:27.557 --> 00:02:30.117
+So twelve fits in twenty whole times.
+
+00:02:30.117 --> 00:02:31.917
+The boxes box gets twenty.
+
+00:02:32.167 --> 00:02:34.289
+Line four: pens mod per box.
+
+00:02:34.289 --> 00:02:39.670
+Twenty full boxes use two hundred and forty pens, so ten are left over.
+
+00:02:39.670 --> 00:02:41.717
+The left over box gets ten.
+
+00:02:42.917 --> 00:02:45.117
+Line five prints twenty.
+
+00:02:48.167 --> 00:02:49.873
+And line six prints ten.
+
+00:02:49.873 --> 00:02:52.858
+Twenty full boxes, and ten pens left over.
+
+00:02:52.858 --> 00:02:59.042
+Check: twenty times twelve is two hundred and forty, plus ten is two hundred and fifty.
+
+00:03:00.300 --> 00:03:07.120
+The remainder has another very useful job: anything that goes round in a cycle, like the days of the week.
+
+00:03:07.120 --> 00:03:08.536
+It works like a clock.
+
+00:03:08.536 --> 00:03:12.075
+What matters is what's left over after the full rounds.
+
+00:03:12.333 --> 00:03:15.167
+Let's number the days, starting at zero.
+
+00:03:15.167 --> 00:03:20.125
+Monday is zero, Tuesday is one, and so on, up to Sunday, which is six.
+
+00:03:20.125 --> 00:03:22.958
+After six, it wraps round to zero again.
+
+00:03:23.217 --> 00:03:25.186
+Today is Thursday, day three.
+
+00:03:25.186 --> 00:03:28.242
+What day will it be fifty four days from now?
+
+00:03:28.500 --> 00:03:31.546
+Every seven days, we come back to the same day.
+
+00:03:31.546 --> 00:03:33.878
+So full weeks don't change anything.
+
+00:03:33.878 --> 00:03:41.525
+Fifty four, floor divided by seven, is seven: that's seven full weeks, and they bring us right back round to Thursday.
+
+00:03:41.783 --> 00:03:45.263
+Fifty four mod seven is five: five extra days.
+
+00:03:45.263 --> 00:03:50.483
+From Thursday, count five: Friday, Saturday, Sunday, Monday, Tuesday.
+
+00:03:51.733 --> 00:03:57.571
+In Python, we do it in one line: today plus days, in brackets, then mod seven.
+
+00:03:57.571 --> 00:04:00.340
+Three plus fifty four is fifty seven.
+
+00:04:00.340 --> 00:04:02.511
+Fifty seven mod seven is one.
+
+00:04:02.511 --> 00:04:03.783
+Day one: Tuesday.
+
+00:04:04.033 --> 00:04:12.458
+Mod seven takes away all the full weeks and keeps what's left over, so the answer is always from zero to six: always a real day.
+
+00:04:13.717 --> 00:04:15.025
+Notice the brackets.
+
+00:04:15.025 --> 00:04:19.537
+Mod is on the same level as times and divide, so it goes before plus.
+
+00:04:19.537 --> 00:04:26.993
+Without the brackets, Python works out fifty four mod seven first, which is five, then adds three, and gets eight.
+
+00:04:26.993 --> 00:04:28.367
+There's no day eight.
+
+00:04:28.633 --> 00:04:33.015
+Your lab numbers the days from one to seven, instead of zero to six.
+
+00:04:33.015 --> 00:04:38.233
+That needs one small extra step, and we'll work it out together in the lab guide.
+
+00:04:39.500 --> 00:04:45.059
+One more remainder trick: mod two tells you whether a whole number is even or odd.
+
+00:04:45.059 --> 00:04:50.415
+An even number splits into pairs with nothing left over, so mod two gives zero.
+
+00:04:50.415 --> 00:04:53.059
+An odd number always has one left over.
+
+00:04:53.059 --> 00:04:55.025
+You'll use this in unit four.
+
+00:04:56.283 --> 00:04:58.099
+Before we go on, a new tool.
+
+00:04:58.099 --> 00:05:06.013
+You've now seen the same small trick solve three different problems: sweets in boxes, pens in boxes, and days of the week.
+
+00:05:06.013 --> 00:05:07.958
+That's what we call a pattern.
+
+00:05:08.217 --> 00:05:12.300
+A pattern is a reusable way of solving a common kind of problem.
+
+00:05:12.300 --> 00:05:16.511
+Most lab tasks turn out to be a few patterns in different clothes.
+
+00:05:16.511 --> 00:05:21.042
+Once you recognise the pattern, you already know the shape of the code.
+
+00:05:22.300 --> 00:05:25.764
+In this course, each pattern gets a card like this one.
+
+00:05:25.764 --> 00:05:28.850
+At the top, the pattern's name: remainder tricks.
+
+00:05:29.117 --> 00:05:31.313
+Under it, the idea in one line.
+
+00:05:31.313 --> 00:05:34.004
+Floor division counts the full groups.
+
+00:05:34.004 --> 00:05:35.917
+Mod gives what's left over.
+
+00:05:36.183 --> 00:05:38.914
+Then a code skeleton: the shape of the code.
+
+00:05:38.914 --> 00:05:40.962
+The three underscores are blanks.
+
+00:05:40.962 --> 00:05:44.933
+You fill them in with the values or boxes from your own problem.
+
+00:05:45.200 --> 00:05:49.173
+Full boxes: something, floor divided by the group size.
+
+00:05:49.173 --> 00:05:51.629
+Left over: the same two, with mod.
+
+00:05:51.629 --> 00:05:55.169
+The day: today plus days, in brackets, mod seven.
+
+00:05:55.169 --> 00:05:56.975
+And even or odd: mod two.
+
+00:05:57.233 --> 00:05:59.505
+At the bottom: where you'll use it.
+
+00:05:59.505 --> 00:06:04.308
+Your lab calculator, the weekdays task, and odd and even numbers later on.
+
+00:06:04.567 --> 00:06:10.105
+Whenever a pattern comes back, in a lab guide or a later video, its card comes back too.
+
+00:06:10.105 --> 00:06:13.567
+By the end of the course, these cards are your toolbox.
+
+00:06:14.833 --> 00:06:15.752
+Next, powers.
+
+00:06:15.752 --> 00:06:18.155
+Two stars means 'to the power of'.
+
+00:06:18.155 --> 00:06:25.433
+Nine to the power of four means four nines, multiplied together: nine times nine times nine times nine.
+
+00:06:25.700 --> 00:06:28.833
+That's six thousand five hundred and sixty one.
+
+00:06:28.833 --> 00:06:35.300
+It's the exact line in your lab calculator: nine raised to the power of four is six five six one.
+
+00:06:35.567 --> 00:06:40.248
+If you use Excel, you might reach for the caret, the little hat symbol.
+
+00:06:40.248 --> 00:06:40.643
+Don't.
+
+00:06:40.643 --> 00:06:44.467
+In Python, the caret means something completely different.
+
+00:06:44.467 --> 00:06:46.511
+Nine caret four gives thirteen.
+
+00:06:46.511 --> 00:06:49.016
+No error message, just a wrong answer.
+
+00:06:49.016 --> 00:06:51.192
+For powers, always use two stars.
+
+00:06:52.450 --> 00:06:55.033
+Powers come before times and divide.
+
+00:06:55.033 --> 00:06:58.693
+That's the O in BODMAS: orders, which means powers.
+
+00:06:58.693 --> 00:07:03.500
+So two times three to the power of two is two times nine: eighteen.
+
+00:07:04.767 --> 00:07:08.522
+Last video, you saw that floats can show tiny surprises.
+
+00:07:08.522 --> 00:07:12.680
+Here's one from a real lab task: converting dollars to rupees.
+
+00:07:12.680 --> 00:07:20.392
+The rate is two hundred and seventy seven point one nine rupees to the dollar, and the customer has twelve dollars.
+
+00:07:20.650 --> 00:07:26.316
+Three thousand three hundred and twenty six point two seven nine nine nine, and so on.
+
+00:07:26.316 --> 00:07:28.359
+That's the tiny float surprise.
+
+00:07:28.359 --> 00:07:30.730
+The exact answer is point two eight.
+
+00:07:30.730 --> 00:07:33.300
+And nobody pays in such tiny fractions.
+
+00:07:33.567 --> 00:07:38.351
+round, with one number in its brackets, rounds to the nearest whole number.
+
+00:07:38.351 --> 00:07:42.752
+Here, the nearest rupee: three thousand three hundred and twenty six.
+
+00:07:42.752 --> 00:07:44.092
+The answer is an int.
+
+00:07:44.350 --> 00:07:49.570
+round can take a second number, after a comma: how many decimal places to keep.
+
+00:07:49.570 --> 00:07:57.102
+round of rupees, comma, two keeps two decimal places: three thousand three hundred and twenty six point two eight.
+
+00:07:57.102 --> 00:07:58.225
+Rupees and paisa.
+
+00:07:58.483 --> 00:08:00.392
+round gives you a new value.
+
+00:08:00.392 --> 00:08:02.164
+It doesn't change the box.
+
+00:08:02.164 --> 00:08:05.096
+The rupees box still holds the long number.
+
+00:08:05.096 --> 00:08:10.208
+To keep the rounded value, store it in a box: rounded gets round of rupees.
+
+00:08:11.467 --> 00:08:14.686
+How do you remember what goes inside round's brackets?
+
+00:08:14.686 --> 00:08:16.475
+You don't have to memorise it.
+
+00:08:16.475 --> 00:08:18.860
+IDLE gives you two hints while you type.
+
+00:08:18.860 --> 00:08:23.034
+They're real IDLE features, so you'll see them on your own screen too.
+
+00:08:23.034 --> 00:08:25.717
+Here's a new shell, with rupees stored again.
+
+00:08:25.983 --> 00:08:28.244
+The first hint is the Tab key.
+
+00:08:28.244 --> 00:08:31.635
+Type the start of a name, rou, and press Tab.
+
+00:08:31.635 --> 00:08:36.458
+Only one name starts with rou, so IDLE fills in the rest: round.
+
+00:08:36.717 --> 00:08:40.250
+The second hint appears when you type the open bracket.
+
+00:08:40.250 --> 00:08:43.269
+IDLE pops up a small yellow box under the line.
+
+00:08:43.269 --> 00:08:44.683
+It's called a calltip.
+
+00:08:44.683 --> 00:08:47.317
+It reminds you what goes in the brackets.
+
+00:08:47.583 --> 00:08:49.525
+Read it like a reminder card.
+
+00:08:49.525 --> 00:08:53.208
+The first word, number, is the value you want to round.
+
+00:08:53.467 --> 00:08:57.807
+Then, after a comma, ndigits: how many decimal places to keep.
+
+00:08:57.807 --> 00:09:00.817
+=None means you're allowed to leave it out.
+
+00:09:00.817 --> 00:09:03.967
+That's why round(rupees), on its own, worked.
+
+00:09:04.233 --> 00:09:08.483
+Under that is the first line of Python's own description of round.
+
+00:09:09.750 --> 00:09:11.260
+Now the value to round.
+
+00:09:11.260 --> 00:09:12.705
+Type r, and press Tab.
+
+00:09:12.705 --> 00:09:22.425
+More than one name starts with r, so IDLE opens a list of every name it knows, in alphabetical order, and jumps to the first one that starts with r.
+
+00:09:22.683 --> 00:09:25.057
+Type u, and the list jumps to rupees.
+
+00:09:25.057 --> 00:09:30.124
+Your own names are in the list too, once they've been stored, like rupees here.
+
+00:09:30.124 --> 00:09:32.946
+Press Enter, and IDLE writes rupees in full.
+
+00:09:32.946 --> 00:09:35.383
+You can also pick with the arrow keys.
+
+00:09:35.650 --> 00:09:38.877
+Now a comma, and one decimal place.
+
+00:09:38.877 --> 00:09:43.856
+When you type the closing bracket, the calltip closes.
+
+00:09:43.856 --> 00:09:45.700
+Press Enter: 3326.3.
+
+00:09:45.967 --> 00:09:49.247
+So you never need to memorise how round is written.
+
+00:09:49.247 --> 00:09:54.392
+The calltip reminds you what goes in the brackets, and Tab spells names exactly.
+
+00:09:55.650 --> 00:09:57.129
+One more thing to know.
+
+00:09:57.129 --> 00:10:02.981
+When a number is exactly halfway, like two point five, Python rounds to the even neighbour.
+
+00:10:02.981 --> 00:10:07.869
+round of two point five gives two, and round of three point five gives four.
+
+00:10:07.869 --> 00:10:12.371
+It only happens at exactly point five, and it rarely matters in a lab.
+
+00:10:12.371 --> 00:10:14.300
+But now it won't surprise you.
+
+00:10:15.567 --> 00:10:16.166
+Bug hunt.
+
+00:10:16.166 --> 00:10:22.356
+This program should print how many full boxes the pens fill, and how many pens are left over.
+
+00:10:22.356 --> 00:10:25.285
+We already know the answers: twenty and ten.
+
+00:10:25.285 --> 00:10:26.417
+Let's dry run it.
+
+00:10:27.833 --> 00:10:31.033
+Line one: pens gets two hundred and fifty.
+
+00:10:31.983 --> 00:10:34.633
+Line two: per box gets twelve.
+
+00:10:36.133 --> 00:10:36.915
+Line three.
+
+00:10:36.915 --> 00:10:38.621
+Pens divided by per box.
+
+00:10:38.621 --> 00:10:44.664
+Two hundred and fifty divided by twelve is twenty point eight three three, and so on.
+
+00:10:44.664 --> 00:10:46.583
+The boxes box gets a float.
+
+00:10:46.883 --> 00:10:47.859
+That's the clue.
+
+00:10:47.859 --> 00:10:50.787
+A number of full boxes should be a whole number.
+
+00:10:50.787 --> 00:10:52.983
+You can't fill point eight of a box.
+
+00:10:53.250 --> 00:10:56.600
+Line four: the remainder is ten, which is right.
+
+00:10:57.400 --> 00:10:59.674
+Line five prints the long float.
+
+00:10:59.674 --> 00:11:02.375
+No error message, just a wrong answer.
+
+00:11:02.650 --> 00:11:04.725
+And line six prints ten.
+
+00:11:07.900 --> 00:11:13.466
+The bug is on line three: one slash, ordinary division, which always gives a float.
+
+00:11:13.466 --> 00:11:18.026
+The fix is two slashes, floor division, which counts the full boxes.
+
+00:11:18.026 --> 00:11:19.300
+Let's run it again.
+
+00:11:19.567 --> 00:11:20.636
+Twenty, and ten.
+
+00:11:20.636 --> 00:11:24.510
+One slash when you want the exact answer, like an average.
+
+00:11:24.510 --> 00:11:27.717
+Two slashes when you want to count whole things.
+
+00:11:38.867 --> 00:11:39.529
+Your turn.
+
+00:11:39.529 --> 00:11:43.039
+A delivery takes one hundred and thirty five minutes.
+
+00:11:43.039 --> 00:11:48.006
+Dry run this program on paper, and write down exactly what the shell shows.
+
+00:11:48.006 --> 00:11:50.192
+Watch out for one slash, and two.
+
+00:11:50.450 --> 00:11:52.350
+Pause the video now.
+
+00:11:57.767 --> 00:11:58.610
+Let's check.
+
+00:11:58.610 --> 00:12:02.192
+Line one: minutes gets one hundred and thirty five.
+
+00:12:02.450 --> 00:12:04.603
+Line two prints a calculation.
+
+00:12:04.603 --> 00:12:10.200
+One slash: one hundred and thirty five divided by sixty is two point two five.
+
+00:12:10.200 --> 00:12:12.425
+That's two and a quarter hours.
+
+00:12:12.683 --> 00:12:16.576
+Line three: hours gets minutes floor divided by sixty.
+
+00:12:16.576 --> 00:12:20.902
+Sixty fits into one hundred and thirty five two whole times.
+
+00:12:20.902 --> 00:12:21.983
+Two full hours.
+
+00:12:22.250 --> 00:12:25.070
+Line four: extra gets minutes mod sixty.
+
+00:12:25.070 --> 00:12:30.075
+Two hours use one hundred and twenty minutes, so fifteen are left over.
+
+00:12:31.600 --> 00:12:33.600
+Line five prints two.
+
+00:12:36.850 --> 00:12:38.975
+Line six prints fifteen.
+
+00:12:42.350 --> 00:12:45.194
+Two point two five, then two, then fifteen.
+
+00:12:45.194 --> 00:12:48.434
+The delivery takes two hours and fifteen minutes.
+
+00:12:48.434 --> 00:12:50.550
+If you got all three, well done.
+
+00:12:53.417 --> 00:12:54.250
+Let's recap.
+
+00:12:54.250 --> 00:13:00.155
+Two slashes, floor division, gives how many whole times one number fits into another.
+
+00:13:00.155 --> 00:13:02.517
+Nine floor divided by four is two.
+
+00:13:02.783 --> 00:13:06.918
+The percent sign, mod, gives the remainder: what's left over.
+
+00:13:06.918 --> 00:13:08.342
+Nine mod four is one.
+
+00:13:08.342 --> 00:13:09.833
+It's not a percentage.
+
+00:13:10.100 --> 00:13:11.932
+Mod is perfect for cycles.
+
+00:13:11.932 --> 00:13:16.654
+Today plus days, in brackets, mod seven, gives the day of the week.
+
+00:13:16.654 --> 00:13:19.050
+And mod two tells you even or odd.
+
+00:13:19.317 --> 00:13:20.768
+Two stars is a power.
+
+00:13:20.768 --> 00:13:25.536
+Nine to the power of four is six thousand five hundred and sixty one.
+
+00:13:25.536 --> 00:13:26.642
+Never the caret.
+
+00:13:26.900 --> 00:13:34.015
+round of a number gives the nearest whole number, and round with a comma and two keeps two decimal places.
+
+00:13:34.015 --> 00:13:36.700
+Exactly halfway goes to the even number.
+
+00:13:36.967 --> 00:13:42.887
+And IDLE's hints: after a function's open bracket, the calltip shows what goes inside.
+
+00:13:42.887 --> 00:13:46.467
+Tab finishes a name, or opens a list to choose from.
+
+00:13:46.733 --> 00:13:50.333
+And you met your first pattern card: remainder tricks.
+
+00:13:50.600 --> 00:13:54.750
+In the next video, we turn from numbers to text, with strings.

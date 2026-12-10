@@ -1,0 +1,1090 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.251
+This is the lab guide for Section 2, Lab 9A.
+
+00:00:03.251 --> 00:00:11.600
+Four business tasks: an age calculator, a currency converter, a weekday calculator, and a profit margin analyzer.
+
+00:00:11.850 --> 00:00:18.115
+As always, try the lab yourself first, then use this guide to check your work, or to get unstuck.
+
+00:00:18.115 --> 00:00:24.250
+Each task has its own chapters, and each one follows the six steps, with a bug hunt at the end.
+
+00:00:24.500 --> 00:00:26.526
+Lab 9A has six problems.
+
+00:00:26.526 --> 00:00:28.975
+Unit one covers four of them.
+
+00:00:29.233 --> 00:00:34.772
+Assignment one, Konnichiwa, chooses a greeting based on the language the user types.
+
+00:00:34.772 --> 00:00:38.333
+That needs if and elif, so it's in the unit two guide.
+
+00:00:38.600 --> 00:00:42.329
+Assignment three, times tables, repeats a line ten times.
+
+00:00:42.329 --> 00:00:45.600
+That needs a loop, so it's in the unit four guide.
+
+00:00:45.867 --> 00:00:51.023
+That leaves assignments two, four and five, and the profit margin analyzer.
+
+00:00:51.023 --> 00:00:52.467
+Those are this video.
+
+00:00:53.733 --> 00:00:56.074
+This lab uses one file for everything.
+
+00:00:56.074 --> 00:00:57.860
+At the top, your name and ID.
+
+00:00:57.860 --> 00:01:00.323
+Then a heading comment for each problem.
+
+00:01:00.323 --> 00:01:08.883
+When a problem is finished, switch it off with three quotes before it and three after it, so it doesn't run while you work on the next one.
+
+00:01:09.150 --> 00:01:12.762
+One thing on this sheet is unclear: the file name.
+
+00:01:12.762 --> 00:01:18.180
+The sheet's heading says Lab 10, and its example file name starts with L10.
+
+00:01:18.180 --> 00:01:20.275
+But this is the Lab 9A sheet.
+
+00:01:20.533 --> 00:01:22.569
+So there are two options.
+
+00:01:22.569 --> 00:01:26.477
+L10-<roll number>, as the sheet's example shows.
+
+00:01:26.477 --> 00:01:29.977
+Or L9A-<roll number>, after the lab's name.
+
+00:01:29.977 --> 00:01:33.478
+Ask your TA or instructor which one to use.
+
+00:01:33.478 --> 00:01:36.083
+In this video, we call ours L9A.
+
+00:01:38.850 --> 00:01:41.417
+Assignment two: age is just a number.
+
+00:01:41.417 --> 00:01:42.874
+Step one: understand.
+
+00:01:42.874 --> 00:01:47.800
+The program asks for the user's birth year, and any year in the future.
+
+00:01:48.067 --> 00:01:53.199
+Then it prints how old the user is now, and how old they'll be in that future year.
+
+00:01:53.199 --> 00:01:57.589
+The sheet says to assume the birthday has already passed in both years.
+
+00:01:57.589 --> 00:02:00.867
+That keeps the maths simple: just subtract the years.
+
+00:02:01.133 --> 00:02:10.608
+Then it works out the year the user became a toddler, a child, a teen, an adult, middle aged, and a senior citizen, and prints them in one sentence.
+
+00:02:11.867 --> 00:02:14.573
+Two things need a decision before we start.
+
+00:02:14.573 --> 00:02:16.272
+First: what year is it now?
+
+00:02:16.272 --> 00:02:19.985
+We haven't learnt how to ask the computer for today's date.
+
+00:02:19.985 --> 00:02:24.516
+So we store the current year in a box: this year gets twenty twenty six.
+
+00:02:24.516 --> 00:02:26.467
+Next year, you change one line.
+
+00:02:27.717 --> 00:02:29.779
+Second: look at the age bands.
+
+00:02:29.779 --> 00:02:30.673
+They overlap.
+
+00:02:30.673 --> 00:02:34.248
+Toddler is one to five, and child is five to twelve.
+
+00:02:34.248 --> 00:02:35.348
+Five is in both.
+
+00:02:35.348 --> 00:02:38.854
+Adult ends at thirty five, where middle age starts.
+
+00:02:38.854 --> 00:02:42.292
+And middle age ends at fifty, where senior starts.
+
+00:02:42.550 --> 00:02:46.022
+So when do you become a child: at five, or at six?
+
+00:02:46.022 --> 00:02:48.106
+The sheet allows two readings.
+
+00:02:48.106 --> 00:02:52.064
+Option A: each stage starts at the first age in its band.
+
+00:02:52.064 --> 00:02:55.675
+One, five, thirteen, twenty, thirty five, and fifty.
+
+00:02:55.933 --> 00:02:59.221
+Option B: a shared age stays in the earlier band.
+
+00:02:59.221 --> 00:03:04.320
+Then child starts at six, middle age at thirty six, and senior at fifty one.
+
+00:03:04.320 --> 00:03:13.108
+For someone born in two thousand and three, option A says child in two thousand and eight, and option B says two thousand and nine.
+
+00:03:13.367 --> 00:03:18.746
+The sheet doesn't say which one it means, so ask your TA or instructor in the lab.
+
+00:03:18.746 --> 00:03:20.780
+In this video, we use option A.
+
+00:03:20.780 --> 00:03:24.192
+For option B, you'd change just those three numbers.
+
+00:03:25.450 --> 00:03:29.900
+Let's draw it as a timeline, for someone born in two thousand and three.
+
+00:03:30.150 --> 00:03:31.849
+Now is twenty twenty six.
+
+00:03:31.849 --> 00:03:36.675
+Twenty twenty six minus two thousand and three: twenty three years old.
+
+00:03:36.933 --> 00:03:42.503
+In twenty eighty three, they'll be twenty eighty three minus two thousand and three: eighty.
+
+00:03:42.503 --> 00:03:45.652
+The sheet's example sentence just shows the wording.
+
+00:03:45.652 --> 00:03:50.858
+Its two ages don't come from the same birth year, so don't try to match those numbers.
+
+00:03:51.117 --> 00:03:55.582
+And each stage starts at the birth year plus the stage's first age.
+
+00:03:55.582 --> 00:03:58.314
+Toddler: plus one, two thousand and four.
+
+00:03:58.314 --> 00:04:01.046
+Child: plus five, two thousand and eight.
+
+00:04:01.046 --> 00:04:03.445
+Teen: plus thirteen, twenty sixteen.
+
+00:04:03.445 --> 00:04:06.111
+Adult: plus twenty, twenty twenty three.
+
+00:04:06.111 --> 00:04:09.443
+Middle age: plus thirty five, twenty thirty eight.
+
+00:04:09.443 --> 00:04:12.042
+Senior: plus fifty, twenty fifty three.
+
+00:04:14.400 --> 00:04:15.930
+Step two: break it down.
+
+00:04:15.930 --> 00:04:17.078
+Get the two years.
+
+00:04:17.078 --> 00:04:19.437
+Work out the two ages and print them.
+
+00:04:19.437 --> 00:04:22.625
+Then work out the six stage years, and print them.
+
+00:04:23.883 --> 00:04:25.593
+Step three: the patterns.
+
+00:04:25.593 --> 00:04:27.919
+Input, process, output, of course.
+
+00:04:27.919 --> 00:04:34.555
+And every calculation is a sentence turned into a formula: age is this year minus the birth year.
+
+00:04:34.555 --> 00:04:36.333
+That's Formula from words.
+
+00:04:38.200 --> 00:04:39.226
+Step four: plan.
+
+00:04:39.226 --> 00:04:41.534
+Under the heading, the current year.
+
+00:04:41.534 --> 00:04:49.100
+Then three comments: get the birth year and a future year; ages now and in the future; and the year each stage starts.
+
+00:04:51.867 --> 00:04:52.967
+Step five: build.
+
+00:04:52.967 --> 00:04:57.821
+The two inputs, each wrapped in int, because we need to do maths with them.
+
+00:04:57.821 --> 00:05:02.417
+The sheet doesn't give the prompts' words, so any clear prompt is fine.
+
+00:05:02.683 --> 00:05:05.358
+Then the two ages, as subtractions.
+
+00:05:07.550 --> 00:05:12.737
+The message is long, so we build it in pieces, each stored in its own variable.
+
+00:05:12.737 --> 00:05:17.398
+sentence1 is You are, the age now, and years old now, with a full stop.
+
+00:05:17.398 --> 00:05:21.075
+sentence2 is You will be, the future age, and years old.
+
+00:05:21.333 --> 00:05:23.489
+Then the print joins the pieces.
+
+00:05:23.489 --> 00:05:28.473
+sentence1, a space, sentence2, then space, in, space, and the future year.
+
+00:05:28.473 --> 00:05:32.783
+Run it now, with two thousand and three and twenty eighty three.
+
+00:05:47.217 --> 00:05:49.315
+You are twenty three years old now.
+
+00:05:49.315 --> 00:05:52.433
+You will be eighty years old in twenty eighty three.
+
+00:05:52.433 --> 00:05:53.992
+That matches our timeline.
+
+00:05:55.250 --> 00:06:00.175
+Now the six stage years, each one the birth year plus that stage's first age.
+
+00:06:03.067 --> 00:06:05.022
+And the sentence, in four parts.
+
+00:06:05.022 --> 00:06:08.139
+Parts two and three start with a comma and a space.
+
+00:06:08.139 --> 00:06:14.617
+Part four starts with a space and the word and, like the sheet's sentence, and it ends with the full stop.
+
+00:06:16.983 --> 00:06:17.985
+Step six: check.
+
+00:06:17.985 --> 00:06:24.558
+Run the finished program with two thousand and three and twenty eighty three, and follow it line by line.
+
+00:06:24.967 --> 00:06:25.685
+Line six.
+
+00:06:25.685 --> 00:06:28.317
+this year gets twenty twenty six.
+
+00:06:28.583 --> 00:06:29.265
+Line eight.
+
+00:06:29.265 --> 00:06:34.908
+The prompt appears, the user types two thousand and three, and int stores it in birth year.
+
+00:06:35.167 --> 00:06:35.902
+Line nine.
+
+00:06:35.902 --> 00:06:38.992
+Twenty eighty three goes into future year.
+
+00:06:39.683 --> 00:06:40.550
+Line eleven.
+
+00:06:40.550 --> 00:06:44.594
+Age now: twenty twenty six minus two thousand and three.
+
+00:06:44.594 --> 00:06:45.533
+Twenty three.
+
+00:06:45.800 --> 00:06:46.640
+Line twelve.
+
+00:06:46.640 --> 00:06:50.910
+Age future: twenty eighty three minus two thousand and three.
+
+00:06:50.910 --> 00:06:51.400
+Eighty.
+
+00:06:51.667 --> 00:06:52.655
+Line thirteen.
+
+00:06:52.655 --> 00:06:57.172
+str turns twenty three into a string, and plus joins the pieces.
+
+00:06:57.172 --> 00:07:00.842
+sentence1 holds: You are twenty three years old now.
+
+00:07:01.100 --> 00:07:02.150
+Line fourteen.
+
+00:07:02.150 --> 00:07:05.600
+sentence2 holds: You will be eighty years old.
+
+00:07:05.867 --> 00:07:08.792
+Line fifteen prints the whole first sentence.
+
+00:07:12.017 --> 00:07:14.180
+Now the lower part of the file.
+
+00:07:14.180 --> 00:07:20.042
+Memory only shows the boxes this part uses: the birth year, and the six stage years.
+
+00:07:22.383 --> 00:07:23.422
+Line seventeen.
+
+00:07:23.422 --> 00:07:28.133
+toddler gets two thousand and three plus one: two thousand and four.
+
+00:07:28.400 --> 00:07:29.437
+Line eighteen.
+
+00:07:29.437 --> 00:07:32.475
+child: plus five, two thousand and eight.
+
+00:07:33.750 --> 00:07:34.905
+Line nineteen.
+
+00:07:34.905 --> 00:07:37.875
+teen: plus thirteen, twenty sixteen.
+
+00:07:39.100 --> 00:07:40.035
+Line twenty.
+
+00:07:40.035 --> 00:07:43.150
+adult: plus twenty, twenty twenty three.
+
+00:07:44.450 --> 00:07:45.608
+Line twenty one.
+
+00:07:45.608 --> 00:07:49.225
+middle age: plus thirty five, twenty thirty eight.
+
+00:07:49.800 --> 00:07:51.065
+Line twenty two.
+
+00:07:51.065 --> 00:07:54.150
+senior: plus fifty, twenty fifty three.
+
+00:07:55.150 --> 00:07:59.497
+Lines twenty three to twenty six build the four parts of the sentence.
+
+00:07:59.497 --> 00:08:02.850
+They're long strings, so we haven't drawn their boxes.
+
+00:08:03.117 --> 00:08:06.772
+Line twenty seven joins the four parts and prints them.
+
+00:08:06.772 --> 00:08:08.035
+It's one long line.
+
+00:08:08.035 --> 00:08:11.492
+The shell window wraps it, so it fits on the screen.
+
+00:08:11.750 --> 00:08:14.063
+Every year matches our timeline.
+
+00:08:14.063 --> 00:08:15.725
+Assignment two is done.
+
+00:08:17.583 --> 00:08:18.293
+Bug hunt.
+
+00:08:18.293 --> 00:08:21.133
+In this version, one str is missing.
+
+00:08:21.133 --> 00:08:22.158
+Let's run it.
+
+00:08:35.067 --> 00:08:38.974
+TypeError: can only concatenate str (not "int") to str.
+
+00:08:38.974 --> 00:08:46.292
+In plain words: plus can join a string to a string, but here it was asked to join an int onto a string.
+
+00:08:46.550 --> 00:08:53.219
+The line above shows where: line thirteen, and the marks underneath point at the plus, next to age now.
+
+00:08:53.219 --> 00:08:56.650
+Memory shows that age now holds twenty three, an int.
+
+00:08:56.917 --> 00:08:58.620
+The fix: str of age now.
+
+00:08:58.620 --> 00:09:01.742
+Run it again, and the first sentence prints.
+
+00:09:23.317 --> 00:09:25.958
+Assignment four: a currency converter.
+
+00:09:25.958 --> 00:09:27.417
+Step one: understand.
+
+00:09:27.417 --> 00:09:36.592
+The sheet says one US dollar is two hundred and seventy seven point one nine rupees today, and to hard-code that rate in a variable.
+
+00:09:36.850 --> 00:09:44.375
+The user enters an amount in dollars, and the program shows the amount in rupees, rounded to the nearest rupee.
+
+00:09:45.633 --> 00:09:48.217
+Before the code, switch off assignment two.
+
+00:09:48.217 --> 00:09:53.025
+Three quotes on the line before its heading, and three more after its last line.
+
+00:09:53.025 --> 00:09:55.008
+Now it's green, and it won't run.
+
+00:09:56.267 --> 00:09:58.558
+Let's work out an example by hand.
+
+00:09:58.558 --> 00:10:04.017
+Twenty five dollars, at two hundred and seventy seven point one nine rupees each.
+
+00:10:04.283 --> 00:10:10.424
+Twenty five times two hundred and seventy seven is six thousand nine hundred and twenty five.
+
+00:10:10.424 --> 00:10:14.583
+Twenty five times zero point one nine is four point seven five.
+
+00:10:14.583 --> 00:10:19.733
+Altogether, six thousand nine hundred and twenty nine point seven five rupees.
+
+00:10:20.000 --> 00:10:24.125
+To the nearest rupee, that's six thousand nine hundred and thirty.
+
+00:10:25.983 --> 00:10:27.305
+Steps two and three.
+
+00:10:27.305 --> 00:10:31.139
+Store the rate, get the dollars, convert and round, print.
+
+00:10:31.139 --> 00:10:37.483
+Input, process, output, and the formula comes from the words: rupees are dollars times the rate.
+
+00:10:39.750 --> 00:10:42.095
+Steps four and five: plan and build.
+
+00:10:42.095 --> 00:10:45.677
+rate gets two hundred and seventy seven point one nine.
+
+00:10:45.677 --> 00:10:51.800
+The dollars come from input, with float, because a customer might change twelve dollars fifty.
+
+00:10:52.067 --> 00:10:54.936
+rupees gets round of dollars times rate.
+
+00:10:54.936 --> 00:10:57.662
+Inside the brackets first, then round.
+
+00:10:57.662 --> 00:11:01.392
+And the print joins a label to the rupees, with str.
+
+00:11:02.650 --> 00:11:05.800
+Step six: check, with twenty five dollars.
+
+00:11:06.067 --> 00:11:07.188
+Line thirty two.
+
+00:11:07.188 --> 00:11:11.042
+rate gets two hundred and seventy seven point one nine.
+
+00:11:11.300 --> 00:11:12.497
+Line thirty three.
+
+00:11:12.497 --> 00:11:17.750
+The user types twenty five, and float stores twenty five point zero in dollars.
+
+00:11:18.017 --> 00:11:19.139
+Line thirty four.
+
+00:11:19.139 --> 00:11:25.743
+Twenty five point zero times the rate is six thousand nine hundred and twenty nine point seven five.
+
+00:11:25.743 --> 00:11:28.979
+round gives six thousand nine hundred and thirty.
+
+00:11:28.979 --> 00:11:29.442
+An int.
+
+00:11:29.700 --> 00:11:31.664
+Line thirty five prints it.
+
+00:11:31.664 --> 00:11:33.700
+It matches the hand working.
+
+00:11:35.150 --> 00:11:38.130
+One detail about round, from video one point four.
+
+00:11:38.130 --> 00:11:42.480
+When an amount lands exactly on a half, round goes to the even neighbour.
+
+00:11:42.480 --> 00:11:53.566
+One hundred and fifty dollars is forty one thousand five hundred and seventy eight point five rupees, and round gives forty one thousand five hundred and seventy eight, not seventy nine.
+
+00:11:53.566 --> 00:11:55.532
+It only happens on an exact half.
+
+00:11:55.532 --> 00:12:00.300
+The sheet doesn't say which way a half should go, so if it matters, ask your TA.
+
+00:12:02.667 --> 00:12:03.280
+Bug hunt.
+
+00:12:03.280 --> 00:12:07.093
+Here, someone used int instead of float for the dollars.
+
+00:12:07.093 --> 00:12:08.795
+It works for twenty five.
+
+00:12:08.795 --> 00:12:11.792
+But a customer changes twelve dollars fifty.
+
+00:12:12.050 --> 00:12:16.855
+ValueError: invalid literal for int() with base 10: '12.5'.
+
+00:12:16.855 --> 00:12:22.475
+int only understands whole numbers, so the text '12.5' makes it stop.
+
+00:12:22.733 --> 00:12:26.186
+The fix is float, which understands a decimal point.
+
+00:12:26.186 --> 00:12:31.033
+Now twelve fifty gives three thousand four hundred and sixty five rupees.
+
+00:12:43.983 --> 00:12:45.845
+Assignment five: weekdays.
+
+00:12:45.845 --> 00:12:47.348
+Step one: understand.
+
+00:12:47.348 --> 00:12:51.858
+The program asks what day of the week it is today, as a number.
+
+00:12:51.858 --> 00:12:56.583
+One means Monday, two means Tuesday, five means Friday, and so on.
+
+00:12:56.850 --> 00:13:04.544
+Then it asks for a number of days, like 54, and says which day of the week it will be after that many days.
+
+00:13:04.544 --> 00:13:09.650
+The output is: It will be xth day of the week after 54 days from today.
+
+00:13:09.917 --> 00:13:12.433
+That 'xth' can be read two ways.
+
+00:13:12.433 --> 00:13:18.173
+Option A: print the number with 'th' after it, exactly like the template.
+
+00:13:18.173 --> 00:13:23.677
+That gives 6th, but also 1th, 2th and 3th, which isn't proper English.
+
+00:13:23.677 --> 00:13:27.136
+Option B: the proper endings, 1st, 2nd, 3rd.
+
+00:13:27.136 --> 00:13:29.417
+That needs if, from unit two.
+
+00:13:29.683 --> 00:13:33.238
+Ask your TA or instructor which one they expect.
+
+00:13:33.238 --> 00:13:35.533
+In this video, we use option A.
+
+00:13:36.800 --> 00:13:41.461
+Picture the week as a ring, like the clock from video one point four.
+
+00:13:41.461 --> 00:13:47.000
+Seven days, numbered one to seven, and after Sunday it goes round to Monday again.
+
+00:13:47.267 --> 00:13:51.379
+Say today is Monday, day one, and we jump fifty four days.
+
+00:13:51.379 --> 00:13:54.357
+Every seven days brings us back to Monday.
+
+00:13:54.357 --> 00:13:59.817
+Fifty four floor divided by seven is seven: seven full weeks, back to Monday.
+
+00:14:00.083 --> 00:14:03.693
+Fifty four mod seven is five: five extra days.
+
+00:14:03.693 --> 00:14:07.381
+Tuesday, Wednesday, Thursday, Friday, Saturday.
+
+00:14:07.381 --> 00:14:08.008
+Day six.
+
+00:14:09.867 --> 00:14:11.165
+Steps two and three.
+
+00:14:11.165 --> 00:14:15.384
+Get today and the number of days, work out the new day, print it.
+
+00:14:15.384 --> 00:14:16.877
+Input, process, output.
+
+00:14:16.877 --> 00:14:20.578
+And going round the week is the Remainder tricks pattern.
+
+00:14:20.578 --> 00:14:24.992
+The card's weekday line is: today plus days, in brackets, mod seven.
+
+00:14:27.250 --> 00:14:29.862
+Steps four and five: plan, and build.
+
+00:14:29.862 --> 00:14:31.345
+Two inputs, with int.
+
+00:14:31.345 --> 00:14:36.711
+Then the card's formula: later gets today plus days, in brackets, mod seven.
+
+00:14:36.711 --> 00:14:37.700
+And the print.
+
+00:14:37.967 --> 00:14:41.442
+Run it with Monday, day one, and fifty four days.
+
+00:14:51.150 --> 00:14:55.194
+It will be 6th day of the week after 54 days from today.
+
+00:14:55.194 --> 00:14:55.844
+Saturday.
+
+00:14:55.844 --> 00:14:57.433
+That matches the ring.
+
+00:14:57.433 --> 00:14:58.300
+Are we done?
+
+00:14:59.567 --> 00:15:02.895
+Step six says: check, with more than one example.
+
+00:15:02.895 --> 00:15:03.846
+Try the edges.
+
+00:15:03.846 --> 00:15:06.428
+What about a day that lands on Sunday?
+
+00:15:06.428 --> 00:15:10.028
+Today is Tuesday, day two, and again fifty four days.
+
+00:15:10.028 --> 00:15:16.074
+Seven weeks, plus five days, from Tuesday: Wednesday, Thursday, Friday, Saturday, Sunday.
+
+00:15:16.074 --> 00:15:18.792
+If Sunday is day seven, we expect seven.
+
+00:15:19.050 --> 00:15:19.733
+Day zero.
+
+00:15:19.733 --> 00:15:23.150
+If Sunday is day seven, there is no day zero.
+
+00:15:25.017 --> 00:15:25.700
+Bug hunt.
+
+00:15:25.700 --> 00:15:29.038
+Let's dry run the formula by hand, on paper.
+
+00:15:29.038 --> 00:15:31.542
+Today is two, days is fifty four.
+
+00:15:31.800 --> 00:15:34.374
+Two plus fifty four is fifty six.
+
+00:15:34.374 --> 00:15:40.535
+Fifty six mod seven: fifty six is exactly eight weeks, so nothing is left over.
+
+00:15:40.535 --> 00:15:40.925
+Zero.
+
+00:15:41.183 --> 00:15:42.476
+That's the problem.
+
+00:15:42.476 --> 00:15:45.878
+Mod seven always gives an answer from zero to six.
+
+00:15:45.878 --> 00:15:47.511
+It can never give seven.
+
+00:15:47.511 --> 00:15:51.048
+So Sunday, which should be seven, comes out as zero.
+
+00:15:51.048 --> 00:15:56.695
+The card's formula works for days numbered zero to six, as in video one point four.
+
+00:15:56.695 --> 00:15:59.008
+Our lab numbers them one to seven.
+
+00:16:00.267 --> 00:16:01.914
+But is zero really wrong?
+
+00:16:01.914 --> 00:16:03.495
+Look at the sheet again.
+
+00:16:03.495 --> 00:16:08.042
+It says one means Monday, but it never says which number Sunday gets.
+
+00:16:08.300 --> 00:16:12.242
+Option A: Sunday is 7, so the days run from 1 to 7.
+
+00:16:12.242 --> 00:16:15.721
+Then 0 is a bug, and the formula needs a fix.
+
+00:16:15.721 --> 00:16:19.663
+Option B: Sunday is 0, so the days run from 0 to 6.
+
+00:16:19.663 --> 00:16:25.925
+Then the card's formula already works, and this run prints '0th day of the week'.
+
+00:16:26.183 --> 00:16:30.008
+Ask your TA or instructor which numbering they expect.
+
+00:16:30.008 --> 00:16:33.408
+In this video, we use option A, so let's fix it.
+
+00:16:34.667 --> 00:16:36.790
+The fix has three small steps.
+
+00:16:36.790 --> 00:16:38.631
+First, take one off today.
+
+00:16:38.631 --> 00:16:44.649
+Monday becomes zero, Tuesday becomes one, and so on, up to Sunday, which becomes six.
+
+00:16:44.649 --> 00:16:49.817
+Now the days are numbered zero to six, just like in video one point four.
+
+00:16:50.083 --> 00:16:54.695
+Second, add the days, and take mod seven, exactly as the card does.
+
+00:16:54.695 --> 00:17:00.133
+With days numbered zero to six, that works, and the answer is from zero to six.
+
+00:17:00.400 --> 00:17:04.209
+Third, add one back, to return to the lab's numbering.
+
+00:17:04.209 --> 00:17:08.158
+Zero becomes one, Monday, and six becomes seven, Sunday.
+
+00:17:08.158 --> 00:17:11.050
+So the answer is from one to seven again.
+
+00:17:11.317 --> 00:17:18.394
+In one line: later gets, open bracket, today minus one plus days, close bracket, mod seven, plus one.
+
+00:17:18.394 --> 00:17:25.542
+The brackets matter: mod goes before plus and minus, so the brackets make Python finish the sum first.
+
+00:17:25.800 --> 00:17:26.936
+Check by hand.
+
+00:17:26.936 --> 00:17:31.237
+Tuesday: two minus one plus fifty four is fifty five.
+
+00:17:31.237 --> 00:17:33.509
+Fifty five mod seven is six.
+
+00:17:33.509 --> 00:17:34.807
+Plus one: seven.
+
+00:17:34.807 --> 00:17:35.375
+Sunday.
+
+00:17:35.633 --> 00:17:39.969
+And Monday: one minus one plus fifty four is fifty four.
+
+00:17:39.969 --> 00:17:41.363
+Mod seven is five.
+
+00:17:41.363 --> 00:17:42.447
+Plus one: six.
+
+00:17:42.447 --> 00:17:43.608
+Still Saturday.
+
+00:17:46.367 --> 00:17:48.822
+Now the full check, in the program.
+
+00:17:48.822 --> 00:17:50.717
+Today two, fifty four days.
+
+00:17:50.983 --> 00:17:51.796
+Line forty.
+
+00:17:51.796 --> 00:17:54.159
+The user types two, for Tuesday.
+
+00:17:54.159 --> 00:17:55.858
+int stores it in today.
+
+00:17:56.117 --> 00:17:57.388
+Line forty one.
+
+00:17:57.388 --> 00:17:59.592
+Fifty four goes into days.
+
+00:18:00.250 --> 00:18:01.571
+Line forty three.
+
+00:18:01.571 --> 00:18:06.466
+Inside the brackets: two minus one plus fifty four, fifty five.
+
+00:18:06.466 --> 00:18:07.632
+Mod seven: six.
+
+00:18:07.632 --> 00:18:08.875
+Plus one: seven.
+
+00:18:09.133 --> 00:18:10.407
+Line forty five.
+
+00:18:10.407 --> 00:18:14.864
+It will be 7th day of the week after 54 days from today.
+
+00:18:14.864 --> 00:18:15.422
+Sunday.
+
+00:18:15.422 --> 00:18:16.058
+Correct.
+
+00:18:16.317 --> 00:18:17.912
+Assignment five is done.
+
+00:18:17.912 --> 00:18:22.567
+And this is why step six asks you to test more than the first example.
+
+00:18:24.433 --> 00:18:27.204
+Last task: the profit margin analyzer.
+
+00:18:27.204 --> 00:18:28.734
+Step one: understand.
+
+00:18:28.734 --> 00:18:33.108
+The program asks for the selling price, then the cost price.
+
+00:18:33.367 --> 00:18:38.074
+It works out the profit, which is the selling price minus the cost price.
+
+00:18:38.074 --> 00:18:41.944
+And the profit margin, as a percentage of the selling price.
+
+00:18:41.944 --> 00:18:44.717
+Then it shows all four values, with labels.
+
+00:18:44.983 --> 00:18:51.947
+There's no sample output on the sheet, so we choose labels in the same style as the invoice in Lab 9.
+
+00:18:51.947 --> 00:18:53.740
+Any clear labels are fine.
+
+00:18:53.740 --> 00:18:55.808
+If you're unsure, ask your TA.
+
+00:18:57.067 --> 00:18:58.073
+By hand first.
+
+00:18:58.073 --> 00:19:01.165
+A shop sells a bag for five hundred rupees.
+
+00:19:01.165 --> 00:19:03.322
+It cost the shop four hundred.
+
+00:19:03.322 --> 00:19:05.192
+The profit is one hundred.
+
+00:19:05.450 --> 00:19:10.042
+As a percentage of the selling price: one hundred out of five hundred.
+
+00:19:10.042 --> 00:19:13.716
+Divide by the selling price, then multiply by a hundred.
+
+00:19:13.716 --> 00:19:14.700
+Twenty percent.
+
+00:19:16.967 --> 00:19:18.321
+Steps two and three.
+
+00:19:18.321 --> 00:19:22.995
+Get two prices, work out the profit and the margin, print four lines.
+
+00:19:22.995 --> 00:19:26.517
+Input, process, output, and two formulas from words.
+
+00:19:28.783 --> 00:19:31.334
+Steps four and five: plan and build.
+
+00:19:31.334 --> 00:19:34.026
+Two inputs with int, for whole rupees.
+
+00:19:34.026 --> 00:19:37.498
+If your prices can have paisa, use float instead.
+
+00:19:37.498 --> 00:19:40.403
+profit is selling price minus cost price.
+
+00:19:40.403 --> 00:19:44.583
+margin is profit divided by selling price, times a hundred.
+
+00:19:44.850 --> 00:19:46.276
+And four print lines.
+
+00:19:46.276 --> 00:19:50.624
+The margin line ends with a percent sign, joined on as a string.
+
+00:19:50.624 --> 00:19:54.767
+Inside quotes, the percent sign is just a character to print.
+
+00:19:54.767 --> 00:19:55.650
+It isn't mod.
+
+00:19:56.917 --> 00:20:00.567
+Step six: check, with five hundred and four hundred.
+
+00:20:00.833 --> 00:20:01.663
+Line fifty.
+
+00:20:01.663 --> 00:20:05.208
+The user types five hundred: the selling price.
+
+00:20:05.467 --> 00:20:06.626
+Line fifty one.
+
+00:20:06.626 --> 00:20:08.867
+Four hundred: the cost price.
+
+00:20:09.750 --> 00:20:10.945
+Line fifty three.
+
+00:20:10.945 --> 00:20:14.950
+profit gets five hundred minus four hundred: one hundred.
+
+00:20:15.217 --> 00:20:16.340
+Line fifty four.
+
+00:20:16.340 --> 00:20:19.779
+Divide and multiply are worked out left to right.
+
+00:20:19.779 --> 00:20:23.569
+One hundred divided by five hundred is zero point two.
+
+00:20:23.569 --> 00:20:26.025
+Times a hundred: twenty point zero.
+
+00:20:26.025 --> 00:20:28.342
+A float, because of the division.
+
+00:20:28.600 --> 00:20:30.398
+Line fifty six.
+
+00:20:30.398 --> 00:20:33.275
+Selling Price = Rs. 500.
+
+00:20:33.533 --> 00:20:35.513
+Line fifty seven.
+
+00:20:35.513 --> 00:20:37.958
+Cost Price = Rs. 400.
+
+00:20:38.217 --> 00:20:40.229
+Line fifty eight.
+
+00:20:40.229 --> 00:20:42.242
+Profit = Rs. 100.
+
+00:20:42.567 --> 00:20:44.051
+Line fifty nine.
+
+00:20:44.051 --> 00:20:46.093
+Profit Margin = 20.0%.
+
+00:20:46.093 --> 00:20:49.805
+The .0 is just how Python shows a float.
+
+00:20:49.805 --> 00:20:52.867
+Twenty, as we worked out by hand.
+
+00:20:56.233 --> 00:20:57.169
+Last bug hunt.
+
+00:20:57.169 --> 00:20:59.775
+This version runs, and prints a margin.
+
+00:20:59.775 --> 00:21:02.983
+Let's run it with five hundred and four hundred.
+
+00:21:19.100 --> 00:21:20.384
+Twenty five percent.
+
+00:21:20.384 --> 00:21:22.246
+Our hand working said twenty.
+
+00:21:22.246 --> 00:21:27.575
+No error message, so we compare with the hand working, and look at the margin line.
+
+00:21:27.833 --> 00:21:31.030
+It divides by the cost price, not the selling price.
+
+00:21:31.030 --> 00:21:34.289
+The sheet says: as a percentage of the selling price.
+
+00:21:34.289 --> 00:21:37.670
+One hundred out of four hundred is twenty five percent.
+
+00:21:37.670 --> 00:21:42.158
+That's a real number in business, but it isn't the one the task asks for.
+
+00:21:42.417 --> 00:21:44.828
+The fix: divide by selling price.
+
+00:21:44.828 --> 00:21:47.167
+Twenty point zero percent again.
+
+00:22:12.017 --> 00:22:13.192
+Let's recap Lab 9A.
+
+00:22:13.192 --> 00:22:19.317
+One file, with a heading for each problem, and three quotes to switch off the ones you've finished.
+
+00:22:19.583 --> 00:22:28.058
+When a value can't come from the user, like the current year or the exchange rate, store it in a variable at the top, so it's easy to change.
+
+00:22:28.317 --> 00:22:34.367
+A long message can be built in pieces, each in its own variable, then joined in one print.
+
+00:22:34.633 --> 00:22:39.883
+round gives the nearest whole rupee, and an exact half goes to the even neighbour.
+
+00:22:40.150 --> 00:22:46.750
+For days numbered one to seven: today minus one plus days, in brackets, mod seven, plus one.
+
+00:22:47.017 --> 00:22:51.483
+Margin is the profit divided by the selling price, times a hundred.
+
+00:22:51.483 --> 00:22:54.017
+And always test more than one example.
+
+00:22:54.283 --> 00:23:00.783
+And when the sheet can be read in more than one way, know the options, then ask your TA or instructor.
+
+00:23:01.050 --> 00:23:03.135
+That's the end of unit one.
+
+00:23:03.135 --> 00:23:06.300
+Next: unit two, comparisons, if and else.

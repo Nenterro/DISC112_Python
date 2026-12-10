@@ -1,0 +1,88 @@
+DISC 112: Lab 8
+Section 1-4 (Fri 10:00 am – Sat 7:00 pm)
+Date: Friday, March 27, 2026
+
+Follow the instructions in the given order to complete the assignment:
+Go to the Documents folder and create a new folder within it named ‘DISC112 Labs’. 
+Download the lab file(s) from LMS and save them in this folder. When creating the python file, name it after the current lab number and your roll number (e.g. L8-2029-11-001).
+Once all lab tasks for the day are completed, submit your python (py) file(s) on LMS in the corresponding lab folder. 
+As a precautionary measure, you may also save a copy of the file in Dropbox on LMS. Normally we will not view this file unless the instructor deems otherwise.
+
+
+For this lab, you are to write code the way you were taught in class and not in other alternative forms. Full marks will only be given if you have followed the approaches and syntax options practiced in class. 
+e.g. for output we used – print(‘Hello’ +  myName). If you write it using alternative syntax options such as – print(f  “Hello {myName}”) or print(‘Hello’, myName) etc, you will receive partial marks only (1/3 of full marks).   
+
+Introduction: Welcome to your first Python programming lab! In this lab, you'll experience how programming works.
+Software: We'll be using IDLE, a Python development environment, to write and run our code.
+
+
+Assignment Tasks (46 Marks)
+For each of the questions below, you will likely have to ask the user for some input and store them in variables, then apply other actions to them and perhaps display some output. Please make sure to write proper messages/prompts when asking input from the user or displaying other messages to them. Also make sure to name your variables appropriately. Marks may be deducted if proper and appropriate messages or variable names are not used.
+
+Task 1: User Input and Output [8]
+Write a program that asks the user for their name and LUMS ID and then print this information with appropriate messages.
+Use the print() function to ask the user for their name. [1]
+Use the input() function to get input from the user and place it in a variable with an appropriate name. [2]
+Remember: Variable names must obey the following three rules:
+• It can be only one word with no spaces.
+• It can use only letters, numbers, and the underscore (_) character.
+• It can’t begin with a number.
+Use the print() function to ask the user for their LUMS ID. [1]
+Use the input() function to the ID and place it in a variable with an appropriate and meaningful name. [2]
+Once you have both the name and ID concatenate the two and display to user as follows: [2]
+‘Your name is X and your ID is Y’
+__________________________________________________________________________________________________
+Important note:
+Once you are done with Task 1, and want to go to Task 2, you can temporarily comment out code for Task 1 by placing it in between 3 single quotes as follows: 
+‘’’
+# Task 1
+Block of code
+Block of code
+‘’’    <- this will comment out the code temporarily so you may work on the next task
+#Task 2
+Block of code
+Block of code
+When you go to the next task, you can comment out each previous task in the same way. When checking we will uncomment the task to run them. 
+______________________________________________________________________________________________________
+
+
+Task 2: Data Types and Variables [10]
+Write a Python program that takes 3 numbers from the user and prints their total.  
+For this task you will create three separate variables to store the 3 numbers. Name them appropriately. Initialize the variables with the value 0. [3]
+Use the input() function to get the 3 numbers separately from the user one by one and save them into the different variables. Use appropriate prompts/messages to ask the user to enter each number. (e.g. ‘Enter first number: ’ etc). [3] 
+Don’t forget the input() function returns input in the form of string value. In order to add the numbers, you will first have to convert them into integers using the int() function (like we did in class in one of the examples)
+You will then add the numbers using the arithmetic operators for adding (+) numbers and print() the output to the user with appropriate messages (e.g. ‘The sum of the numbers is : ‘ ). [2]
+At the end, print the 3 numbers in a final message to the user by concatenating them together, with appropriate spaces. [2]
+
+Task 3: Conditional Statement [8]
+Now let’s make things a little more interesting. Write a Python program to check if a company's ad budget qualifies as high, medium, or low:
+High: More than $50,000 
+Medium: $20,000 to $50,000
+Low: Less than $20,000
+
+For this task:
+You will use if, elif, and else statements to solve the problem.
+First, ask the user to give you the budget. Store this value in a variable as a float (not integer).  Hint: use the float() function to convert the string value returned from input() function into data type float. [2]
+Then use the if-elif-else conditions along with comparison operators etc to create the appropriate logic and display messages accordingly. [2+2+2] . You just need to display whether the entered budget is ‘High’, ‘Medium’ or ‘Low’. Use comparison operators where needed. 
+
+
+Task 4: Days of the week with conditions [9]
+Now that you have some practice with if-elif-else, let’s expand on it some more. Write a program to accept a number from 1 to 7 and display name of the day like 1 for Sunday, 2 for Monday, etc. Do this for all 7 days.
+
+For this task:
+Use if, elif, and else statements to solve the problem. However, this time you will have multiple elif statements in between. 
+Take input from the user as a number. Make sure to use appropriate prompts [1]. Ofcourse you will store that number in a variable. 
+Then use if-elif-else statements to cover for all 7 days and display appropriate messages with each option. [7]
+The else statement should cover for the case when the user enters a number that is not 1-7 and display the message ‘You did not enter a number between 1-7’. [1]
+
+
+Task 5: Discount Calculation [11]
+A digital marketing agency offers clients the following discount based on their total ad spend:
+If the spend is $10,000 or more, they get a 25% discount [3]
+If the spend is between $5,000 and $9,999, they get a 15% discount [3]
+If the spend is between $2,000 and $4,999, they get a 10% discount [3]
+Otherwise, there is no discount [2]
+
+Write a Python program that takes the total ad spend as input, applies the correct discount, and prints the final amount after discount. Again you will be using if-elif-else statements and comparison operators in the code. 
+
+

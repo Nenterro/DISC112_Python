@@ -1,0 +1,137 @@
+DISC 112: Lab 11
+Section 1-2 (Fri 9:30 am – 12:20 pm)
+Date: Friday, April 17, 2026
+
+Follow the instructions in the given order to complete the assignment:
+Go to the Documents folder and create a new folder within it named ‘DISC112 Labs’. 
+Download the lab file(s) from LMS and save them in this folder. When creating the python file, name it after the current lab number and your roll number 
+(e.g. L11-2029-11-001).
+Once all lab tasks for the day are completed, submit your python (py) file(s) on LMS in the corresponding lab folder. 
+As a precautionary measure, you may also save a copy of the file in Dropbox on LMS. Normally we will not view this file unless the instructor deems otherwise.
+
+
+Important:
+For this lab, you are to write code the way you were taught in class and not in other alternative forms. Full marks will only be given if you have followed the approaches and syntax options practiced in class. 
+Using or opening any other interpreters/editors such as VS Code, Jupyter or any other application apart from Python IDLE, will result in an automatic DC. 
+Using generative AI tool in any shape or form will also be considered as cheating and will result in an immediate DC as well. 
+Accessing any other files and folders on the computer or on LMS or any other website is also strictly not allowed. 
+
+Assignment Tasks (50 Marks)
+Please make sure to write proper messages/prompts when asking input from the user or displaying other messages to them. Also make sure to name your variables appropriately. Marks may be deducted if proper and appropriate messages or variable names are not used.
+
+E-commerce Order Processing & Pricing
+You are working as a junior analyst in an e-commerce company that processes customer orders daily. Your task is to build small functional components of an order processing system, including calculating order values, applying discounts, and generating a final summary. This lab will help you understand how functions can be used to organize code and manage data efficiently.
+
+Imp Note: for each question below you are to define functions and then call them. When commenting out code and going from one task to another, leave the function definition uncommented and go to the next task. This is because some questions will use/call the functions you created in previous tasks:
+
+#task1
+def function1():
+….
+‘’’
+num1= input(‘Enter num: ‘)
+function1(num1)
+‘’’
+#task2
+def function2():
+….
+‘’’
+function2(204)
+‘’’
+
+
+Task 1: Basic Function Creation and Calling [6]
+Write a function called display_store_message() that prints:
+“Welcome to the Online Store”
+Requirements:
+Define the function [2] 
+Call the function [2] 
+Use proper print message [2]
+
+Task 2: Function with Parameters [8]
+Create a function called calculate_total_price() that:
+takes unit price and quantity as parameters 
+calculates total price 
+prints the result 
+
+Requirements:
+Define function with parameters [2] 
+Correct calculation [2] 
+Proper print message [2] 
+Call function with user input. Pass those user inputs as arguments to the function. [2] 
+
+Task 3: Function with Return Value [10]
+Create a function called apply_discount() that:
+takes total price as input 
+applies discount: 
+≥ 10,000 → 20% 
+5,000–9,999 → 10% 
+otherwise → no discount 
+returns final price 
+Then:
+Call this function from main code. Pass it a hardcoded price as an argument, in this instance. 
+Print final price outside the function 
+
+Requirements:
+Correct logic [4] 
+Proper use of return [2] 
+Function call and output [2] 
+Clear messages [2] 
+Task 4: Function Calling Another Function [10]
+Now build a system using two functions:
+Step 1:
+Use your previous function:
+calculate_total_price() 
+Step 2:
+Use your previous function:
+apply_discount() 
+Step 3:
+Create a new function: process_order() that:
+asks user for price and quantity 
+calls calculate_total_price() <- for this you will have to create a second version of this function with a slight tweak to the original. Just mark it as #version2 and use that one. The original can be commented out in #task2
+passes result to apply_discount() 
+prints final amount 
+
+Requirements:
+Proper function calls [4] 
+Correct flow of data [3] 
+Output clarity [3] 
+
+Task 5: Local vs Global Variables [6]
+Create a global variable:
+tax_rate = 0.05
+Then create a function:
+calculate_tax(amount)
+calculates tax using global variable 
+prints tax amount 
+Requirements:
+Correct use of global variable [2] 
+Function definition [2] 
+Correct output [2] 
+
+
+Task 6: Scope Challenge (Important Concept) [5]
+Write the following code:
+def test_scope():    x = 10test_scope()print(x)
+
+Questions:
+What happens when you run this code? [2] 
+Why does this happen? [3] 
+
+Write your answer as a comment in your code.
+
+Task 7: Integrated Mini-System (Stretch Task) [5]
+Create a function: order_summary()
+
+This function should:
+call: 
+calculate_total_price() 
+apply_discount() 
+calculate_tax() 
+display: 
+----- Order Summary -----Total Price: ______Discounted Price: ______Tax: ______Final Amount: ______
+
+Requirements:
+Proper function chaining [3] 
+Clean output format [2] 
+
+

@@ -1,0 +1,9 @@
+0:00 Intro
+0:20 What is a program?
+1:06 Meet IDLE: the shell
+2:32 The editor: write, save, run
+4:35 Exactly as written
+5:55 Comments
+6:47 Switching code off with '''
+8:03 Predict the output
+8:50 Recap

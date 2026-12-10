@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:25.083
+Intro
+
+00:00:25.083 --> 00:00:56.683
+str(): a number as text
+
+00:00:56.683 --> 00:01:47.917
+Joining a number onto a message
+
+00:01:47.917 --> 00:03:05.367
+Building a full message
+
+00:03:05.367 --> 00:04:00.600
+str() of a float keeps the .0
+
+00:04:00.600 --> 00:05:20.850
+Matching the lab's output exactly
+
+00:05:20.850 --> 00:06:09.633
+The class rule: + and str()
+
+00:06:09.633 --> 00:07:58.867
+print's hints: sep and end
+
+00:07:58.867 --> 00:09:33.867
+Bug hunt
+
+00:09:33.867 --> 00:10:51.733
+Predict the output
+
+00:10:51.733 --> 00:11:39.383
+Recap

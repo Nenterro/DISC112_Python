@@ -1,0 +1,13 @@
+0:00 Intro
+0:28 Two kinds of number: int and float
+1:23 The four operators
+2:19 Division always gives a float
+2:57 Mixing int and float
+3:33 Storing a calculation
+4:33 Calculating with boxes
+5:37 Order of operations
+7:09 Brackets
+7:54 Float surprises
+8:33 Bug hunt: the wrong average
+11:01 Predict the output
+12:16 Recap

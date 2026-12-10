@@ -1,0 +1,11 @@
+0:00 Intro
+0:25 str(): a number as text
+0:56 Joining a number onto a message
+1:47 Building a full message
+3:05 str() of a float keeps the .0
+4:00 Matching the lab's output exactly
+5:20 The class rule: + and str()
+6:09 print's hints: sep and end
+7:58 Bug hunt
+9:33 Predict the output
+10:51 Recap

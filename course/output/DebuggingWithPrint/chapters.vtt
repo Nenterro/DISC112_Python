@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:25.633
+Intro
+
+00:00:25.633 --> 00:01:30.733
+A wrong answer, no error
+
+00:01:30.733 --> 00:02:24.017
+Step 1: the answer by hand
+
+00:02:24.017 --> 00:03:26.433
+Step 2: debug prints
+
+00:03:26.433 --> 00:04:29.350
+Step 3: find the first mismatch
+
+00:04:29.350 --> 00:06:04.667
+Step 4: fix, run again, clean up
+
+00:06:04.667 --> 00:06:27.733
+The method
+
+00:06:27.733 --> 00:07:56.653
+Build a bit, run it, check it
+
+00:07:56.653 --> 00:08:54.520
+Your turn
+
+00:08:54.520 --> 00:09:36.770
+Recap

@@ -1,0 +1,65 @@
+DISC 112: Lab 10
+Section 1-2 (Fri 9:30 am – 12:20 pm)
+Date: Friday, April 10, 2026
+
+Follow the instructions in the given order to complete the assignment:
+Go to the Documents folder and create a new folder within it named ‘DISC112 Labs’. 
+Download the lab file(s) from LMS and save them in this folder. When creating the python file, name it after the current lab number and your roll number (e.g. L10-2029-11-001).
+Once all lab tasks for the day are completed, submit your python (py) file(s) on LMS in the corresponding lab folder. 
+As a precautionary measure, you may also save a copy of the file in Dropbox on LMS. Normally we will not view this file unless the instructor deems otherwise.
+
+
+Important:
+For this lab, you are to write code the way you were taught in class and not in other alternative forms. Full marks will only be given if you have followed the approaches and syntax options practiced in class. 
+Using or opening any other interpreters/editors such as VS Code, Jupyter or any other application apart from Python IDLE, will result in an automatic DC. 
+Using generative AI tool in any shape or form will also be considered as cheating and will result in an immediate DC as well. 
+Accessing any other files and folders on the computer or on LMS or any other website is also strictly not allowed. 
+
+Assignment Tasks (45 Marks)
+Please make sure to write proper messages/prompts when asking input from the user or displaying other messages to them. Also make sure to name your variables appropriately. Marks may be deducted if proper and appropriate messages or variable names are not used.
+
+
+Task 1: Random Order Simulation [7]
+Create a for loop that simulates receiving 15 orders. For each order, assign a random quantity between 1 and 10 (using randint() by importing the random library). 
+If any order is more than 8 units, display: "High Volume Order: Attention Needed"
+At the end, print the total number of items ordered
+
+Task 2: Name the City [12]
+Write a program that accepts a city name from the user and displays the monument in that city as given below. [7]
+
+City
+Monument
+Lahore
+Badshahi mosque
+Karachi
+Mazar Quaid e Azam
+Islamabad
+Shah Faisal Mosque
+
+Tip: Use the lower() method with input function to keep input from user in lower case. This will help in covering for different cases in your code. So if the user enters Lahore, lahore, LAHORE, lAHore, it will convert all of them to lahore. 
+Use a while loop to run the code. The condition should be such that only when the user writes ‘Quit’ do you exit the loop. Otherwise, keep running the program. 
+If they enter a city name not in the list, respond with a prompt, ‘Monument information not available for this city’
+
+Task 3: Sales Simulation [6]
+Using randint(), simulate daily sales for a single product until total sales cross 500 units. Sales per day can range from 20 to 50 units. Display daily sales using a while loop and count how many days it took. Once done print the Total days at the end as well.
+
+
+
+
+
+Task 4: Compliance Check Logger [6]
+Use a for loop to ask the user for 9 compliance audit scores (0–160). For each, print "Alert" if less than 85, otherwise print "Satisfactory" using an if statement inside a for loop.
+
+Task 5: List and Loops [6]
+Write a function to accept 10 numbers from the user. If the number enter is odd, add it to the list oddLst. If even, then add to evenLst. Then display the lists.
+Initialize the list variables like this -> e.g.  list1 = [] (empty square brackets)
+Also to add an item to the list use the append method -> e.g. list1.append(x). This is also a way to add items to a list.
+
+Task 6: Service Review Categorizer [8]
+Use a for loop and if/elif/else statements to solve this problem. Ask for service ratings (0–10) for 5 departments. Print category based on the following:
+9–10: "Excellent"
+6–8: "Good"
+0–5: "Needs Improvement"
+
+
+

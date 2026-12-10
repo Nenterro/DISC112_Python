@@ -1,0 +1,550 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.230
+You now know enough Python to solve real lab tasks.
+
+00:00:03.230 --> 00:00:07.284
+But knowing the pieces isn't the same as knowing where to start.
+
+00:00:07.284 --> 00:00:12.225
+In this video, you'll learn a routine for tackling any lab task, in six steps.
+
+00:00:12.475 --> 00:00:15.772
+We'll use it on one small task, from start to finish.
+
+00:00:15.772 --> 00:00:20.375
+And you'll see the same six steps again in every lab guide in this course.
+
+00:00:21.625 --> 00:00:26.522
+When you first read a lab task, it's tempting to start typing straight away.
+
+00:00:26.522 --> 00:00:27.875
+Sometimes that works.
+
+00:00:27.875 --> 00:00:34.575
+But when it doesn't, you end up with a page of code, a wrong answer, and no idea which line is to blame.
+
+00:00:35.825 --> 00:00:38.255
+The routine stops that from happening.
+
+00:00:38.255 --> 00:00:39.725
+Here are the six steps.
+
+00:00:39.975 --> 00:00:41.061
+One: understand.
+
+00:00:41.061 --> 00:00:42.691
+Read the task carefully.
+
+00:00:42.691 --> 00:00:47.375
+What goes in, what must come out, and what exact wording is required?
+
+00:00:47.625 --> 00:00:48.914
+Two: break it down.
+
+00:00:48.914 --> 00:00:54.000
+Split the task into small pieces that you can build and test one at a time.
+
+00:00:54.258 --> 00:00:55.767
+Three: spot the patterns.
+
+00:00:55.767 --> 00:00:59.509
+For each piece, ask: have I solved something like this before?
+
+00:00:59.509 --> 00:01:01.983
+Name the pattern, and bring out its card.
+
+00:01:02.242 --> 00:01:02.995
+Four: plan.
+
+00:01:02.995 --> 00:01:07.992
+Write the steps in plain English, as comments, before you write any code.
+
+00:01:08.242 --> 00:01:09.043
+Five: build.
+
+00:01:09.043 --> 00:01:12.048
+Write a little, run it, and check the values.
+
+00:01:12.048 --> 00:01:13.517
+Then add the next bit.
+
+00:01:13.775 --> 00:01:14.491
+Six: check.
+
+00:01:14.491 --> 00:01:18.396
+Compare your output with the sample, character by character.
+
+00:01:18.396 --> 00:01:25.100
+Then test the finished program with an example you've worked out by hand, and with some unusual inputs.
+
+00:01:25.358 --> 00:01:30.458
+We'll keep the six steps at the top of the screen, and light up each step as we reach it.
+
+00:01:30.725 --> 00:01:32.499
+Step one: understand.
+
+00:01:32.499 --> 00:01:33.850
+Here's our task.
+
+00:01:34.108 --> 00:01:39.910
+A tea shop sells tea bags in packs of six, for one hundred and fifty rupees a pack.
+
+00:01:39.910 --> 00:01:44.733
+It also sells single bags, called loose bags, for thirty rupees each.
+
+00:01:44.992 --> 00:01:48.440
+The program asks how many tea bags the customer wants.
+
+00:01:48.440 --> 00:01:53.867
+Then it prints how many full packs they get, how many loose bags, and the total cost.
+
+00:01:54.125 --> 00:01:56.498
+The task comes with a sample run.
+
+00:01:56.498 --> 00:01:58.800
+Here, the customer types twenty.
+
+00:01:59.055 --> 00:02:01.010
+Now ask the three questions.
+
+00:02:01.010 --> 00:02:01.917
+What goes in?
+
+00:02:01.917 --> 00:02:04.430
+One whole number: how many tea bags.
+
+00:02:04.688 --> 00:02:05.896
+What must come out?
+
+00:02:05.896 --> 00:02:09.963
+Three lines: the full packs, the loose bags, and the total cost.
+
+00:02:10.222 --> 00:02:12.274
+And what's the exact wording?
+
+00:02:12.274 --> 00:02:16.166
+The prompt is: How many tea bags, question mark, space.
+
+00:02:16.166 --> 00:02:17.794
+Then Full packs, colon.
+
+00:02:17.794 --> 00:02:19.068
+Loose bags, colon.
+
+00:02:19.068 --> 00:02:24.447
+And Total cost, colon, Rs. Your output should match these letter for letter.
+
+00:02:24.705 --> 00:02:30.478
+If the sheet is unclear, or its sample doesn't match what Python gives, don't just guess.
+
+00:02:30.478 --> 00:02:34.305
+Note the options, and ask your TA or instructor in the lab.
+
+00:02:36.055 --> 00:02:39.172
+Before any code, draw the problem as a picture.
+
+00:02:39.172 --> 00:02:40.830
+Here are twenty tea bags.
+
+00:02:41.088 --> 00:02:42.993
+Put them into packs of six.
+
+00:02:42.993 --> 00:02:45.320
+One pack, two packs, three packs.
+
+00:02:45.320 --> 00:02:47.013
+That uses eighteen bags.
+
+00:02:47.538 --> 00:02:48.976
+Two bags are left over.
+
+00:02:48.976 --> 00:02:52.413
+That's too few for another pack, so they're sold loose.
+
+00:02:52.672 --> 00:02:56.927
+So for twenty bags, the answer is three packs and two loose bags.
+
+00:02:56.927 --> 00:03:00.397
+Now we know exactly what the program has to work out.
+
+00:03:02.155 --> 00:03:03.780
+Step two: break it down.
+
+00:03:03.780 --> 00:03:06.555
+What are the small jobs inside this task?
+
+00:03:06.822 --> 00:03:10.247
+First, get the number of tea bags from the customer.
+
+00:03:10.505 --> 00:03:13.830
+Second, split it into full packs and loose bags.
+
+00:03:14.088 --> 00:03:16.488
+Third, work out the total cost.
+
+00:03:16.738 --> 00:03:19.188
+And fourth, show the three results.
+
+00:03:19.455 --> 00:03:24.255
+Each piece is small enough to write in a line or two, and to test on its own.
+
+00:03:24.505 --> 00:03:26.442
+Step three: spot the patterns.
+
+00:03:26.442 --> 00:03:30.380
+For each piece, ask: have I seen this kind of problem before?
+
+00:03:30.638 --> 00:03:37.146
+The whole task has a familiar shape: get a value from the user, calculate, then show the result.
+
+00:03:37.146 --> 00:03:41.892
+That's the Input, process, output pattern, from video one point seven.
+
+00:03:41.892 --> 00:03:45.213
+Pieces one and four are its first and last lines.
+
+00:03:45.472 --> 00:03:51.155
+Piece two is a grouping problem: how many full groups of six, and how many are left over.
+
+00:03:51.155 --> 00:03:55.178
+That's the Remainder tricks pattern, from video one point four.
+
+00:03:55.178 --> 00:03:58.817
+Floor division, with two slashes, counts the full groups.
+
+00:03:58.817 --> 00:04:01.372
+The percent sign gives what's left over.
+
+00:04:01.638 --> 00:04:08.402
+Piece three is a sentence in words: one hundred and fifty rupees a pack, and thirty rupees a loose bag.
+
+00:04:08.402 --> 00:04:15.363
+Turning words like that into a line of code is the Formula from words pattern, from video one point eight.
+
+00:04:15.622 --> 00:04:18.978
+Every piece now has a pattern you've already used.
+
+00:04:18.978 --> 00:04:20.320
+Nothing here is new.
+
+00:04:20.320 --> 00:04:23.072
+It's familiar code, in a new combination.
+
+00:04:24.322 --> 00:04:25.491
+Step four: plan.
+
+00:04:25.491 --> 00:04:32.797
+Open a new file, tea_packs.py, and write the plan as comments: one comment for each piece, in order.
+
+00:04:33.647 --> 00:04:37.286
+Python ignores comments, so the plan can't break anything.
+
+00:04:37.286 --> 00:04:38.730
+But it gives you a map.
+
+00:04:38.730 --> 00:04:42.872
+Each comment marks the spot where the code for that piece will go.
+
+00:04:43.130 --> 00:04:48.020
+If you can't write a step in plain English, you're not ready to write its code.
+
+00:04:48.020 --> 00:04:50.805
+Go back to step one, and read the task again.
+
+00:04:51.063 --> 00:04:52.217
+Step five: build.
+
+00:04:52.217 --> 00:04:53.642
+Start with piece one.
+
+00:04:53.642 --> 00:04:58.663
+Under its comment, ask how many tea bags, and turn the answer into an int.
+
+00:04:58.663 --> 00:05:03.413
+The prompt matches the sample exactly, including the space at the end.
+
+00:05:03.673 --> 00:05:06.191
+Run it now, before writing anything else.
+
+00:05:06.191 --> 00:05:09.998
+Then, if something goes wrong, you know it's in this one line.
+
+00:05:10.256 --> 00:05:12.249
+It asks, and we type twenty.
+
+00:05:12.249 --> 00:05:12.890
+No error.
+
+00:05:12.890 --> 00:05:16.307
+But nothing shows us what's in the tea bags box.
+
+00:05:16.307 --> 00:05:20.506
+So, just like in video one point ten, we add a debug print.
+
+00:05:20.765 --> 00:05:21.763
+Run it again.
+
+00:05:21.763 --> 00:05:23.912
+The debug line shows twenty.
+
+00:05:23.912 --> 00:05:25.140
+Piece one works.
+
+00:05:25.395 --> 00:05:28.637
+Piece one is done, so its debug print can go.
+
+00:05:28.637 --> 00:05:29.646
+Now piece two.
+
+00:05:29.646 --> 00:05:32.673
+packs gets tea bags, floor divided by six.
+
+00:05:32.673 --> 00:05:35.411
+loose bags gets tea bags, percent six.
+
+00:05:35.411 --> 00:05:37.645
+And a debug print for each one.
+
+00:05:37.911 --> 00:05:39.182
+Run it with twenty.
+
+00:05:39.182 --> 00:05:41.321
+Three packs, and two loose bags.
+
+00:05:41.321 --> 00:05:42.992
+That matches our picture.
+
+00:05:42.992 --> 00:05:44.061
+Piece two works.
+
+00:05:44.325 --> 00:05:46.352
+Those debug prints can go too.
+
+00:05:46.352 --> 00:05:52.230
+Piece three: cost gets packs times one hundred and fifty, plus loose bags times thirty.
+
+00:05:52.230 --> 00:05:59.461
+Multiplication happens before addition, as you learned in video one point three, so no brackets are needed.
+
+00:05:59.461 --> 00:06:01.150
+And one more debug print.
+
+00:06:01.408 --> 00:06:01.909
+Run it.
+
+00:06:01.909 --> 00:06:03.413
+Five hundred and ten.
+
+00:06:03.413 --> 00:06:04.416
+Is that right?
+
+00:06:04.416 --> 00:06:08.068
+Three packs at one fifty is four hundred and fifty.
+
+00:06:08.068 --> 00:06:10.503
+Two loose bags at thirty is sixty.
+
+00:06:10.503 --> 00:06:13.797
+Four fifty plus sixty is five hundred and ten.
+
+00:06:13.797 --> 00:06:14.083
+Yes.
+
+00:06:15.338 --> 00:06:20.098
+Last piece: the three results, with the exact wording from the sample.
+
+00:06:20.098 --> 00:06:24.313
+Each number goes through str, and plus joins it onto the text.
+
+00:06:24.566 --> 00:06:27.737
+The debug print has done its job, so delete it.
+
+00:06:27.737 --> 00:06:30.841
+It isn't part of the output the task asks for.
+
+00:06:31.099 --> 00:06:33.439
+Run it one more time, with twenty.
+
+00:06:33.439 --> 00:06:37.224
+Every line matches the sample, character for character.
+
+00:06:38.979 --> 00:06:40.338
+Step six: check.
+
+00:06:40.338 --> 00:06:46.026
+First, compare your output with the sample, character by character.
+
+00:06:46.026 --> 00:06:47.808
+Lab checks are exact.
+
+00:06:47.808 --> 00:06:51.034
+A missing space is a different output.
+
+00:06:51.034 --> 00:06:55.279
+So is an extra .0: 510 and 510.0 are not the same.
+
+00:06:55.546 --> 00:06:59.296
+Ours matched the sample exactly, back in step five.
+
+00:07:00.546 --> 00:07:03.013
+But matching one sample isn't enough.
+
+00:07:03.013 --> 00:07:05.946
+A program can get one example right by luck.
+
+00:07:05.946 --> 00:07:07.546
+So we test it some more.
+
+00:07:07.796 --> 00:07:12.438
+First, a new example, worked out by hand before we run anything.
+
+00:07:12.438 --> 00:07:13.671
+Fifteen tea bags.
+
+00:07:13.929 --> 00:07:18.779
+Fifteen floor divided by six is two, because two sixes make twelve.
+
+00:07:19.029 --> 00:07:21.115
+Fifteen percent six is three.
+
+00:07:21.115 --> 00:07:23.129
+That's fifteen minus twelve.
+
+00:07:23.379 --> 00:07:26.525
+The cost: two times one fifty is three hundred.
+
+00:07:26.525 --> 00:07:28.465
+Three times thirty is ninety.
+
+00:07:28.465 --> 00:07:32.079
+Three hundred plus ninety is three hundred and ninety.
+
+00:07:32.329 --> 00:07:37.454
+Now let's dry run the program with fifteen, and see if it agrees with our paper.
+
+00:07:37.863 --> 00:07:41.827
+Line two asks the question, and the customer types fifteen.
+
+00:07:41.827 --> 00:07:43.775
+input gives the text fifteen.
+
+00:07:43.775 --> 00:07:48.613
+int turns it into the whole number fifteen, and it's stored in tea bags.
+
+00:07:48.876 --> 00:07:52.515
+Line four: fifteen floor divided by six is two.
+
+00:07:52.515 --> 00:07:53.676
+packs gets two.
+
+00:07:55.326 --> 00:07:58.277
+Line five: fifteen percent six is three.
+
+00:07:58.277 --> 00:07:59.901
+loose bags gets three.
+
+00:08:01.776 --> 00:08:05.069
+Line seven: two times one fifty is three hundred.
+
+00:08:05.069 --> 00:08:07.019
+Three times thirty is ninety.
+
+00:08:07.019 --> 00:08:10.648
+Three hundred plus ninety is three hundred and ninety.
+
+00:08:10.648 --> 00:08:13.001
+cost gets three hundred and ninety.
+
+00:08:13.259 --> 00:08:17.710
+Line nine: str turns two into text, and plus joins it on.
+
+00:08:17.710 --> 00:08:18.959
+Full packs, two.
+
+00:08:19.209 --> 00:08:21.734
+Line ten: Loose bags, three.
+
+00:08:21.984 --> 00:08:26.257
+Line eleven: Total cost, Rs., three hundred and ninety.
+
+00:08:26.257 --> 00:08:28.509
+Everything matches our paper.
+
+00:08:33.259 --> 00:08:34.375
+Next, the edges.
+
+00:08:34.375 --> 00:08:37.443
+What if the customer wants exactly six bags?
+
+00:08:37.443 --> 00:08:42.184
+We expect one pack, no loose bags, and one hundred and fifty rupees.
+
+00:08:42.434 --> 00:08:42.964
+Correct.
+
+00:08:42.964 --> 00:08:44.884
+And fewer than six, say four?
+
+00:08:44.884 --> 00:08:49.584
+We expect no packs, four loose bags, and one hundred and twenty rupees.
+
+00:08:49.834 --> 00:08:51.409
+Correct again.
+
+00:08:53.659 --> 00:08:55.166
+Finally, an odd input.
+
+00:08:55.166 --> 00:08:58.934
+What if the customer types the word twenty, in letters?
+
+00:08:59.184 --> 00:09:02.391
+A ValueError, like the ones in video 1.9.
+
+00:09:02.391 --> 00:09:08.336
+Read the last line: int can't turn the letters 'twenty' into a whole number.
+
+00:09:08.336 --> 00:09:11.934
+And the File line above shows where: line two.
+
+00:09:12.184 --> 00:09:13.366
+That's fine for now.
+
+00:09:13.366 --> 00:09:17.857
+The labs in this unit expect the user to type a number when you ask for one.
+
+00:09:17.857 --> 00:09:23.884
+But it's good to know what your program does with an odd input, before someone else finds out for you.
+
+00:09:24.134 --> 00:09:26.181
+Our program passed every check.
+
+00:09:26.181 --> 00:09:29.284
+That's the whole routine, from start to finish.
+
+00:09:31.534 --> 00:09:32.355
+Let's recap.
+
+00:09:32.355 --> 00:09:37.006
+Understand: what goes in, what must come out, and the exact wording.
+
+00:09:37.006 --> 00:09:38.784
+Then draw it as a picture.
+
+00:09:39.051 --> 00:09:43.651
+Break it down into small pieces, and spot the pattern each piece uses.
+
+00:09:43.918 --> 00:09:45.067
+Plan in comments.
+
+00:09:45.067 --> 00:09:50.343
+Build a bit at a time, running as you go, with debug prints to see the values.
+
+00:09:50.601 --> 00:09:51.269
+And check.
+
+00:09:51.269 --> 00:09:58.551
+Match the sample character by character, then try an example worked out by hand, the edges, and an odd input.
+
+00:09:58.818 --> 00:10:04.468
+In the next video, we'll use this routine on a real lab: Lab eight, tasks one and two.

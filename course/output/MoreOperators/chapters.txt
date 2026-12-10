@@ -1,0 +1,10 @@
+0:00 Intro
+0:21 Sharing out: // and %
+1:59 A dry run with // and %
+3:00 % and the week: what day will it be?
+4:56 Patterns: the pattern card
+6:14 Powers: **
+7:04 Rounding: round()
+10:15 Bug hunt: / instead of //
+11:38 Predict the output
+12:52 Recap

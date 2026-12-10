@@ -1,0 +1,10 @@
+0:00 Intro
+0:08 The 532 bug
+0:33 What input() gives you
+1:02 Text vs numbers
+1:26 Checking in the shell
+1:46 Dry run: finding the bug
+2:53 The fix: int() and str()
+4:35 float() for decimals
+4:54 Predict the output
+5:17 Recap

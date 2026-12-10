@@ -1,0 +1,14 @@
+0:00 Intro
+0:25 Why programs need to remember
+1:07 A variable is a labelled box
+1:52 Storing a value: =
+3:21 Using a variable
+3:41 Quotes or no quotes?
+4:10 Kinds of value: types
+5:44 Changing a variable
+6:27 Right side first
+7:30 Naming rules
+8:20 Bug hunt: NameError
+9:39 The dry run
+10:33 Predict the output
+11:22 Recap

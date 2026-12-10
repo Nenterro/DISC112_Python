@@ -1,0 +1,62 @@
+.start { max-width: 900px; }
+.stepper { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; counter-reset: s; }
+.stepper-step {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: 12px; border-radius: 12px; text-align: left; cursor: pointer;
+  background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary); font: inherit; font-size: 13px;
+  transition: border-color .15s ease;
+}
+.stepper-step:hover { border-color: rgba(255,255,255,.16); }
+.stepper-step.on { border-color: rgba(var(--accent-rgb), .55); color: var(--text-primary); background: rgba(var(--accent-rgb), .06); }
+.stepper-dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.07); font-weight: 600; font-size: 12.5px; color: var(--text-secondary); }
+.stepper-step.on .stepper-dot { background: rgba(var(--accent-rgb), .2); color: var(--accent-color); }
+.stepper-step--done .stepper-dot { background: var(--accent-color); color: #04130d; }
+.stepper-title { font-weight: 500; line-height: 1.35; }
+.stepper-count { margin: 10px 0 16px; font-size: 13px; color: var(--text-muted); }
+
+.start-step { padding: clamp(18px, 3vw, 28px); }
+.start-title { font-size: 22px !important; justify-content: flex-start !important; gap: 12px; margin-bottom: 16px !important; letter-spacing: -.01em; }
+.start-title span { font-size: 12px !important; font-weight: 600 !important; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-color) !important; }
+.start-body { color: #d4d4d8; font-size: 15px; line-height: 1.65; display: flex; flex-direction: column; gap: 12px; }
+.start-body h3 { font-size: 16px; color: var(--text-primary); margin-top: 10px; }
+.start-body ul, .start-body ol { margin-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.start-body ul ul { margin-top: 6px; }
+.start-steps li::marker { color: var(--accent-color); font-weight: 600; }
+.start-note { font-size: 14px; color: var(--text-secondary); padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--border-color); }
+.c-concepts { color: rgb(var(--c-concepts)); }
+.c-practice { color: rgb(var(--c-practice)); }
+.c-labs { color: rgb(var(--c-labs)); }
+
+.os-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; color: var(--text-secondary); }
+.os-switch button { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+
+.shot {
+  display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; padding: 18px 16px;
+  border: 1.5px dashed rgba(251,191,36,.45); border-radius: 12px; background: rgba(251,191,36,.04);
+  color: #fde68a; font-size: 13px; line-height: 1.45;
+}
+.shot svg { flex: none; color: #fbbf24; }
+
+.start-trouble { border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 14px; background: rgba(255,255,255,.02); }
+.start-trouble summary { cursor: pointer; font-weight: 500; color: var(--text-primary); }
+.start-trouble[open] summary { margin-bottom: 8px; }
+.start-trouble p + p { margin-top: 8px; }
+.start-inline { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.start-connect { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.start-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-color); font-size: 14px; }
+.start-ok strong { color: var(--text-primary); }
+.start-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+.start-actions .btn--primary { margin-left: auto; }
+.start-skip { margin-top: 16px; color: var(--text-muted); font-size: 13.5px; }
+
+/* Start here banner on Home */
+.start-banner { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-top: 28px; flex-wrap: wrap; }
+.start-banner > div { flex: 1; min-width: 240px; }
+.start-banner strong { display: block; }
+.start-banner span { color: var(--text-secondary); font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  .stepper { grid-template-columns: 1fr; }
+  .stepper-step { flex-direction: row; align-items: center; }
+}

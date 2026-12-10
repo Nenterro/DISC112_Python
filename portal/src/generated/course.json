@@ -1,0 +1,1598 @@
+{
+  "title": "DISC 112 · Python",
+  "subtitle": "Programming for business, from your first print() to lists",
+  "book": "Automate the Boring Stuff with Python, 2nd ed.",
+  "generatedAt": "2026-12-10T13:10:44.864Z",
+  "units": [
+    {
+      "number": 1,
+      "title": "Python Basics",
+      "book": "Book Ch 1",
+      "prepares": "Lab 8 T1–T2, S2 Lab 9 (Concatenation, Calculator, Invoice), S2 Lab 9A (A2 Age, A4 Currency, A5 Weekdays, Profit Margin)",
+      "videos": [
+        {
+          "id": "1.1",
+          "slug": "1-1",
+          "title": "Your first program, IDLE & comments",
+          "kind": "concept",
+          "teaches": "A program is instructions run top to bottom, exactly as written. The editor vs the shell; save and run (F5). `print()` with text in quotes. **Segment: organising your lab file**: `#` comments, the name/ID header, task headings, `'''` to switch off a finished task, file naming",
+          "buildsOn": "nothing",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 20.767,
+              "title": "Intro"
+            },
+            {
+              "start": 20.767,
+              "end": 66.05,
+              "title": "What is a program?"
+            },
+            {
+              "start": 66.05,
+              "end": 152.367,
+              "title": "Meet IDLE: the shell"
+            },
+            {
+              "start": 152.367,
+              "end": 275.4,
+              "title": "The editor: write, save, run"
+            },
+            {
+              "start": 275.4,
+              "end": 355.033,
+              "title": "Exactly as written"
+            },
+            {
+              "start": 355.033,
+              "end": 407.933,
+              "title": "Comments"
+            },
+            {
+              "start": 407.933,
+              "end": 483.233,
+              "title": "Switching code off with '''"
+            },
+            {
+              "start": 483.233,
+              "end": 530.717,
+              "title": "Predict the output"
+            },
+            {
+              "start": 530.717,
+              "end": 568.283,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 568.283,
+          "checkins": [
+            {
+              "t": 274.9,
+              "chapter": "The editor: write, save, run",
+              "kind": "mcq",
+              "question": "You have typed three print lines in the editor and saved the file. Nothing has appeared in the shell yet. Why not?",
+              "options": [
+                "The editor only runs the first line of a program.",
+                "Typing in the editor doesn't run anything. Python runs the program when you press F5 (Run, then Run Module).",
+                "The file has to be closed before it can run.",
+                "print only works when you type it in the shell."
+              ],
+              "answer": 1,
+              "explain": "The editor holds your instructions until you tell Python to carry them out. Save with Control S, then press F5 (or Run, then Run Module). IDLE switches to the shell, shows RESTART and the file name, and then runs your lines from the top."
+            },
+            {
+              "t": 354.5,
+              "chapter": "Exactly as written",
+              "kind": "predict",
+              "question": "You save this program and run it with F5. After the RESTART line, what does the shell show?",
+              "code": "print('Thank you for visiting')\nprint('Welcome to the shop')",
+              "options": [
+                "Welcome to the shop\nThank you for visiting",
+                "Thank you for visiting\nWelcome to the shop",
+                "Thank you for visitingWelcome to the shop",
+                "print('Thank you for visiting')\nprint('Welcome to the shop')"
+              ],
+              "answer": 1,
+              "explain": "Python runs the lines from the top down, in the order you wrote them. It has no idea that a goodbye belongs at the end, so Thank you for visiting comes first. Each print shows its text on a line of its own, and the quotes and the word print are not shown."
+            },
+            {
+              "t": 482.7,
+              "chapter": "Switching code off with '''",
+              "kind": "type",
+              "question": "You run this program with F5. Type exactly what it shows after the RESTART line.",
+              "code": "# Task 1\n'''\nprint('Welcome to the shop')\n'''\n\n# Task 2\nprint('Your order is ready')",
+              "answer": "Your order is ready",
+              "explain": "Lines 1 and 6 start with a hash, so they are comments and Python ignores them. Lines 2 to 4 are a block inside triple quotes: Python treats it as a piece of text, not as instructions, so the Task 1 print never runs. Only line 7 runs, and it shows Your order is ready. The quotes around the text are not part of the output, and capitals and spaces must match exactly."
+            }
+          ],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.2",
+          "slug": "1-2",
+          "title": "Variables & the dry run",
+          "kind": "concept",
+          "teaches": "`=` stores a value in a named box, right side first. Reassigning replaces the old value. Naming rules. Printing a variable. **First look at types**: str, int, float, bool, list (what each looks like, which unit uses it), `'50'` vs `50.0` vs `50`, `type()` in the shell. **Dry run**: following code line by line with the memory panel",
+          "buildsOn": "1.1",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 25.5,
+              "title": "Intro"
+            },
+            {
+              "start": 25.5,
+              "end": 67.3,
+              "title": "Why programs need to remember"
+            },
+            {
+              "start": 67.3,
+              "end": 112.63300000000001,
+              "title": "A variable is a labelled box"
+            },
+            {
+              "start": 112.63300000000001,
+              "end": 201.767,
+              "title": "Storing a value: ="
+            },
+            {
+              "start": 201.767,
+              "end": 221.817,
+              "title": "Using a variable"
+            },
+            {
+              "start": 221.817,
+              "end": 250.883,
+              "title": "Quotes or no quotes?"
+            },
+            {
+              "start": 250.883,
+              "end": 344.483,
+              "title": "Kinds of value: types"
+            },
+            {
+              "start": 344.483,
+              "end": 387.133,
+              "title": "Changing a variable"
+            },
+            {
+              "start": 387.133,
+              "end": 450.267,
+              "title": "Right side first"
+            },
+            {
+              "start": 450.267,
+              "end": 500.933,
+              "title": "Naming rules"
+            },
+            {
+              "start": 500.933,
+              "end": 579.117,
+              "title": "Bug hunt: NameError"
+            },
+            {
+              "start": 579.117,
+              "end": 633.3,
+              "title": "The dry run"
+            },
+            {
+              "start": 633.3,
+              "end": 682.3,
+              "title": "Predict the output"
+            },
+            {
+              "start": 682.3,
+              "end": 740.85,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 740.85,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.3",
+          "slug": "1-3",
+          "title": "Arithmetic: + − * / and order of operations",
+          "kind": "concept",
+          "teaches": "Back to the types from 1.2, now in depth: whole numbers (int) vs decimals (float); `/` always gives a float; Python follows BODMAS; brackets to force the order you mean",
+          "buildsOn": "1.2",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 28.433,
+              "title": "Intro"
+            },
+            {
+              "start": 28.433,
+              "end": 83.2,
+              "title": "Two kinds of number: int and float"
+            },
+            {
+              "start": 83.2,
+              "end": 139.4,
+              "title": "The four operators"
+            },
+            {
+              "start": 139.4,
+              "end": 177.46699999999998,
+              "title": "Division always gives a float"
+            },
+            {
+              "start": 177.46699999999998,
+              "end": 213.367,
+              "title": "Mixing int and float"
+            },
+            {
+              "start": 213.367,
+              "end": 273.55,
+              "title": "Storing a calculation"
+            },
+            {
+              "start": 273.55,
+              "end": 337.783,
+              "title": "Calculating with boxes"
+            },
+            {
+              "start": 337.783,
+              "end": 429.383,
+              "title": "Order of operations"
+            },
+            {
+              "start": 429.383,
+              "end": 474.883,
+              "title": "Brackets"
+            },
+            {
+              "start": 474.883,
+              "end": 513.283,
+              "title": "Float surprises"
+            },
+            {
+              "start": 513.283,
+              "end": 661.8,
+              "title": "Bug hunt: the wrong average"
+            },
+            {
+              "start": 661.8,
+              "end": 736.5,
+              "title": "Predict the output"
+            },
+            {
+              "start": 736.5,
+              "end": 789.55,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 789.55,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.4",
+          "slug": "1-4",
+          "title": "More operators: // % ** and round()",
+          "kind": "concept",
+          "teaches": "Quotient and remainder (S2 Lab 9 calculator); `%` for \"what day after 54 days\"; powers; rounding to the nearest rupee",
+          "buildsOn": "1.3",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 21.133,
+              "title": "Intro"
+            },
+            {
+              "start": 21.133,
+              "end": 119.233,
+              "title": "Sharing out: // and %"
+            },
+            {
+              "start": 119.233,
+              "end": 180.3,
+              "title": "A dry run with // and %"
+            },
+            {
+              "start": 180.3,
+              "end": 296.283,
+              "title": "% and the week: what day will it be?"
+            },
+            {
+              "start": 296.283,
+              "end": 374.833,
+              "title": "Patterns: the pattern card"
+            },
+            {
+              "start": 374.833,
+              "end": 424.767,
+              "title": "Powers: **"
+            },
+            {
+              "start": 424.767,
+              "end": 615.567,
+              "title": "Rounding: round()"
+            },
+            {
+              "start": 615.567,
+              "end": 698.867,
+              "title": "Bug hunt: / instead of //"
+            },
+            {
+              "start": 698.867,
+              "end": 772.417,
+              "title": "Predict the output"
+            },
+            {
+              "start": 772.417,
+              "end": 837.517,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 837.517,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.5",
+          "slug": "1-5",
+          "title": "Strings: text vs numbers",
+          "kind": "concept",
+          "teaches": "str in depth (first seen in 1.2): `'5'` is text and `5` is a number. `+` on two strings joins them; adding the spaces yourself; `type()` to check",
+          "buildsOn": "1.4",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 22.617,
+              "title": "Intro"
+            },
+            {
+              "start": 22.617,
+              "end": 79.9,
+              "title": "Text in quotes"
+            },
+            {
+              "start": 79.9,
+              "end": 159.35,
+              "title": "'5' or 5? The quotes decide"
+            },
+            {
+              "start": 159.35,
+              "end": 278.317,
+              "title": "Joining strings with +"
+            },
+            {
+              "start": 278.317,
+              "end": 328.183,
+              "title": "'5' + '5' is not 10"
+            },
+            {
+              "start": 328.183,
+              "end": 359.5,
+              "title": "Repeating a string with *"
+            },
+            {
+              "start": 359.5,
+              "end": 382,
+              "title": "Checking with type()"
+            },
+            {
+              "start": 382,
+              "end": 446.91700000000003,
+              "title": "Text + a number: TypeError"
+            },
+            {
+              "start": 446.91700000000003,
+              "end": 510.717,
+              "title": "Predict the output"
+            },
+            {
+              "start": 510.717,
+              "end": 554.65,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 554.65,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.6",
+          "slug": "1-6",
+          "title": "Printing results the class way",
+          "kind": "concept",
+          "teaches": "`str()` to join a number onto text. Building a full message. Matching the lab's output character for character, and why f-strings or commas lose marks",
+          "buildsOn": "1.5",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 25.083,
+              "title": "Intro"
+            },
+            {
+              "start": 25.083,
+              "end": 56.683,
+              "title": "str(): a number as text"
+            },
+            {
+              "start": 56.683,
+              "end": 107.917,
+              "title": "Joining a number onto a message"
+            },
+            {
+              "start": 107.917,
+              "end": 185.367,
+              "title": "Building a full message"
+            },
+            {
+              "start": 185.367,
+              "end": 240.6,
+              "title": "str() of a float keeps the .0"
+            },
+            {
+              "start": 240.6,
+              "end": 320.85,
+              "title": "Matching the lab's output exactly"
+            },
+            {
+              "start": 320.85,
+              "end": 369.633,
+              "title": "The class rule: + and str()"
+            },
+            {
+              "start": 369.633,
+              "end": 478.867,
+              "title": "print's hints: sep and end"
+            },
+            {
+              "start": 478.867,
+              "end": 573.867,
+              "title": "Bug hunt"
+            },
+            {
+              "start": 573.867,
+              "end": 651.733,
+              "title": "Predict the output"
+            },
+            {
+              "start": 651.733,
+              "end": 699.383,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 699.383,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.7",
+          "slug": "1-7",
+          "title": "Asking the user: input()",
+          "kind": "concept",
+          "teaches": "`input('prompt')` shows the prompt, waits, and saves exactly what was typed into a variable. It is always a string: Python can't know you meant a number, so you tell it with `int()` or `float()`. `\\n` in prompts. Dry run of Lab 8 Task 2 (the 532 bug)",
+          "buildsOn": "1.6",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 23.85,
+              "title": "Intro"
+            },
+            {
+              "start": 23.85,
+              "end": 87.133,
+              "title": "input(): show, wait, store"
+            },
+            {
+              "start": 87.133,
+              "end": 165.333,
+              "title": "IDLE's hint for input()"
+            },
+            {
+              "start": 165.333,
+              "end": 198.9,
+              "title": "Always a string"
+            },
+            {
+              "start": 198.9,
+              "end": 274.867,
+              "title": "The 532 bug"
+            },
+            {
+              "start": 274.867,
+              "end": 369.6,
+              "title": "The fix: int()"
+            },
+            {
+              "start": 369.6,
+              "end": 425.067,
+              "title": "float() for decimals"
+            },
+            {
+              "start": 425.067,
+              "end": 475.067,
+              "title": "Prompts on their own line: \\n"
+            },
+            {
+              "start": 475.067,
+              "end": 504.383,
+              "title": "Good prompts"
+            },
+            {
+              "start": 504.383,
+              "end": 538.617,
+              "title": "Pattern: Input → process → output"
+            },
+            {
+              "start": 538.617,
+              "end": 606.967,
+              "title": "Predict the output"
+            },
+            {
+              "start": 606.967,
+              "end": 653.017,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 653.017,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.8",
+          "slug": "1-8",
+          "title": "Business formulas in code",
+          "kind": "pattern",
+          "teaches": "Turning a word problem into a formula: percentages, tax, profit margin, discount, currency conversion. Check one example by hand first",
+          "buildsOn": "1.7",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 25.283,
+              "title": "Intro"
+            },
+            {
+              "start": 25.283,
+              "end": 69.217,
+              "title": "Words into code"
+            },
+            {
+              "start": 69.217,
+              "end": 121.45,
+              "title": "Pattern: Formula from words"
+            },
+            {
+              "start": 121.45,
+              "end": 187,
+              "title": "Percentages"
+            },
+            {
+              "start": 187,
+              "end": 291.45,
+              "title": "Sales tax on an invoice"
+            },
+            {
+              "start": 291.45,
+              "end": 405.7,
+              "title": "When a float is a tiny bit off"
+            },
+            {
+              "start": 405.7,
+              "end": 483.317,
+              "title": "Discounts"
+            },
+            {
+              "start": 483.317,
+              "end": 595.2,
+              "title": "Profit and profit margin"
+            },
+            {
+              "start": 595.2,
+              "end": 676.3,
+              "title": "Currency conversion"
+            },
+            {
+              "start": 676.3,
+              "end": 763.757,
+              "title": "Bug hunt"
+            },
+            {
+              "start": 763.757,
+              "end": 820.748,
+              "title": "Predict the output"
+            },
+            {
+              "start": 820.748,
+              "end": 881.998,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 881.998,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.9",
+          "slug": "1-9",
+          "title": "Reading error messages",
+          "kind": "concept",
+          "teaches": "When Python stops: NameError, TypeError, ValueError, SyntaxError. What each means and how to find the line",
+          "buildsOn": "1.7",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 22.783,
+              "title": "Intro"
+            },
+            {
+              "start": 22.783,
+              "end": 70.633,
+              "title": "When Python stops"
+            },
+            {
+              "start": 70.633,
+              "end": 176.433,
+              "title": "Reading a traceback"
+            },
+            {
+              "start": 176.433,
+              "end": 251.5,
+              "title": "NameError"
+            },
+            {
+              "start": 251.5,
+              "end": 329.233,
+              "title": "TypeError"
+            },
+            {
+              "start": 329.233,
+              "end": 397,
+              "title": "ValueError"
+            },
+            {
+              "start": 397,
+              "end": 427.533,
+              "title": "ZeroDivisionError"
+            },
+            {
+              "start": 427.533,
+              "end": 544.85,
+              "title": "SyntaxError: nothing runs"
+            },
+            {
+              "start": 544.85,
+              "end": 594.058,
+              "title": "Error cheat sheet"
+            },
+            {
+              "start": 594.058,
+              "end": 666.642,
+              "title": "Bug hunt"
+            },
+            {
+              "start": 666.642,
+              "end": 720.917,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 720.917,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "1.10",
+          "slug": "1-10",
+          "title": "Debugging wrong answers with print",
+          "kind": "debugging",
+          "teaches": "**Logic errors**: the program runs, no error appears, but the answer is wrong. (1) Work out the expected answer by hand, (2) add `print` lines after each step, (3) find the first value that doesn't match, (4) fix it and remove the extra prints. Build a bit, run it, then add more",
+          "buildsOn": "1.9",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 25.633,
+              "title": "Intro"
+            },
+            {
+              "start": 25.633,
+              "end": 90.733,
+              "title": "A wrong answer, no error"
+            },
+            {
+              "start": 90.733,
+              "end": 144.017,
+              "title": "Step 1: the answer by hand"
+            },
+            {
+              "start": 144.017,
+              "end": 206.433,
+              "title": "Step 2: debug prints"
+            },
+            {
+              "start": 206.433,
+              "end": 269.35,
+              "title": "Step 3: find the first mismatch"
+            },
+            {
+              "start": 269.35,
+              "end": 364.667,
+              "title": "Step 4: fix, run again, clean up"
+            },
+            {
+              "start": 364.667,
+              "end": 387.733,
+              "title": "The method"
+            },
+            {
+              "start": 387.733,
+              "end": 476.653,
+              "title": "Build a bit, run it, check it"
+            },
+            {
+              "start": 476.653,
+              "end": 534.52,
+              "title": "Your turn"
+            },
+            {
+              "start": 534.52,
+              "end": 576.77,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 576.77,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "L1.0",
+          "slug": "l1-0",
+          "title": "How to tackle a lab task",
+          "kind": "routine",
+          "teaches": "The six-step routine (Understand, Break it down, Spot the patterns, Plan, Build, Check) on one small task, before any lab guide. Step 3 (Spot the patterns) uses the pattern cards met in 1.4, 1.7 and 1.8",
+          "buildsOn": "1.10",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 21.625,
+              "title": "Intro"
+            },
+            {
+              "start": 21.625,
+              "end": 90.725,
+              "title": "The six-step routine"
+            },
+            {
+              "start": 90.725,
+              "end": 182.155,
+              "title": "Step 1: Understand"
+            },
+            {
+              "start": 182.155,
+              "end": 204.505,
+              "title": "Step 2: Break it down"
+            },
+            {
+              "start": 204.505,
+              "end": 264.322,
+              "title": "Step 3: Spot the patterns"
+            },
+            {
+              "start": 264.322,
+              "end": 291.063,
+              "title": "Step 4: Plan"
+            },
+            {
+              "start": 291.063,
+              "end": 398.979,
+              "title": "Step 5: Build"
+            },
+            {
+              "start": 398.979,
+              "end": 570.534,
+              "title": "Step 6: Check"
+            },
+            {
+              "start": 570.534,
+              "end": 607.218,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 607.218,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "L1a",
+          "slug": "l1a",
+          "title": "Lab 8 T1–T2 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 20.767,
+              "title": "Intro"
+            },
+            {
+              "start": 20.767,
+              "end": 88.733,
+              "title": "Setting up your lab file"
+            },
+            {
+              "start": 88.733,
+              "end": 141.8,
+              "title": "Task 1: Understand the task"
+            },
+            {
+              "start": 141.8,
+              "end": 200.3,
+              "title": "Task 1: Break it down, patterns, plan"
+            },
+            {
+              "start": 200.3,
+              "end": 261.017,
+              "title": "Task 1: Build"
+            },
+            {
+              "start": 261.017,
+              "end": 302.683,
+              "title": "Task 1: Check"
+            },
+            {
+              "start": 302.683,
+              "end": 344.633,
+              "title": "Task 1: Bug hunt (missing spaces)"
+            },
+            {
+              "start": 344.633,
+              "end": 373.05,
+              "title": "Switching Task 1 off with '''"
+            },
+            {
+              "start": 373.05,
+              "end": 514.5,
+              "title": "Task 2: Understand the task"
+            },
+            {
+              "start": 514.5,
+              "end": 550.633,
+              "title": "Task 2: Break it down, patterns, plan"
+            },
+            {
+              "start": 550.633,
+              "end": 626.067,
+              "title": "Task 2: Build"
+            },
+            {
+              "start": 626.067,
+              "end": 691.333,
+              "title": "Task 2: Check"
+            },
+            {
+              "start": 691.333,
+              "end": 777.367,
+              "title": "Task 2: Bug hunt (the 532 bug)"
+            },
+            {
+              "start": 777.367,
+              "end": 822.867,
+              "title": "Wrap-up and submitting"
+            },
+            {
+              "start": 822.867,
+              "end": 863.733,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 863.733,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "L1b",
+          "slug": "l1b",
+          "title": "S2 Lab 9 guide (Concat, Calculator, Invoice)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 38.333,
+              "title": "Intro"
+            },
+            {
+              "start": 38.333,
+              "end": 125.733,
+              "title": "The lab's rules"
+            },
+            {
+              "start": 125.733,
+              "end": 250.267,
+              "title": "Task 1: String Concatenation"
+            },
+            {
+              "start": 250.267,
+              "end": 408.267,
+              "title": "Task 1: build and check"
+            },
+            {
+              "start": 408.267,
+              "end": 485.467,
+              "title": "Task 1 bug hunt: missing spaces"
+            },
+            {
+              "start": 485.467,
+              "end": 619.4,
+              "title": "Task 2: Simple Calculator"
+            },
+            {
+              "start": 619.4,
+              "end": 704.733,
+              "title": "Task 2: build"
+            },
+            {
+              "start": 704.733,
+              "end": 831.267,
+              "title": "Task 2: check"
+            },
+            {
+              "start": 831.267,
+              "end": 902.133,
+              "title": "Task 2 bug hunt: a missing int()"
+            },
+            {
+              "start": 902.133,
+              "end": 1018.333,
+              "title": "Task 3: Invoice Generator"
+            },
+            {
+              "start": 1018.333,
+              "end": 1101.6,
+              "title": "Task 3: build"
+            },
+            {
+              "start": 1101.6,
+              "end": 1271.933,
+              "title": "Task 3: Rs. 8.0 or Rs. 8?"
+            },
+            {
+              "start": 1271.933,
+              "end": 1368.933,
+              "title": "Task 3: check"
+            },
+            {
+              "start": 1368.933,
+              "end": 1460,
+              "title": "Task 3 bug hunt: tax on the wrong amount"
+            },
+            {
+              "start": 1460,
+              "end": 1519.55,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 1519.55,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        },
+        {
+          "id": "L1c",
+          "slug": "l1c",
+          "title": "S2 Lab 9A guide (Age, Currency, Weekdays, Profit)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": true,
+          "chapters": [
+            {
+              "start": 0,
+              "end": 24.5,
+              "title": "Intro"
+            },
+            {
+              "start": 24.5,
+              "end": 97.85,
+              "title": "What's in this lab"
+            },
+            {
+              "start": 97.85,
+              "end": 290.867,
+              "title": "A2: Age is just a number"
+            },
+            {
+              "start": 290.867,
+              "end": 376.383,
+              "title": "A2: build"
+            },
+            {
+              "start": 376.383,
+              "end": 496.983,
+              "title": "A2: check"
+            },
+            {
+              "start": 496.983,
+              "end": 562.317,
+              "title": "A2 bug hunt: a missing str()"
+            },
+            {
+              "start": 562.317,
+              "end": 722.067,
+              "title": "A4: Currency converter"
+            },
+            {
+              "start": 722.067,
+              "end": 762.983,
+              "title": "A4 bug hunt: int() or float()?"
+            },
+            {
+              "start": 762.983,
+              "end": 923.417,
+              "title": "A5: Weekdays"
+            },
+            {
+              "start": 923.417,
+              "end": 1103.833,
+              "title": "A5 bug hunt: day zero"
+            },
+            {
+              "start": 1103.833,
+              "end": 1255.633,
+              "title": "Profit margin analyzer"
+            },
+            {
+              "start": 1255.633,
+              "end": 1331.017,
+              "title": "Profit margin bug hunt"
+            },
+            {
+              "start": 1331.017,
+              "end": 1389.067,
+              "title": "Recap"
+            }
+          ],
+          "captions": true,
+          "duration": 1389.067,
+          "checkins": [],
+          "draft": false,
+          "quality": "final"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Making Decisions",
+      "book": "Book Ch 2, first half",
+      "prepares": "Lab 8 T3–T5, S2 Lab 9A A1, S2 Lab 10 T1–T2, Lab 9 T3",
+      "videos": [
+        {
+          "id": "2.1",
+          "slug": "2-1",
+          "title": "Comparisons, if and else",
+          "kind": "concept",
+          "teaches": "`== != < > <= >=` give True or False: the bool type from 1.2, now in use (`type(5 > 3)`); `=` stores, `==` compares. A block is the indented lines after a colon; it runs only when the condition is True. IndentationError",
+          "buildsOn": "Unit 1",
+          "available": false
+        },
+        {
+          "id": "2.2",
+          "slug": "2-2",
+          "title": "elif chains and menus",
+          "kind": "concept",
+          "teaches": "The first True condition wins and the rest are skipped, so order matters. Menus with numbered choices and `else` for anything unexpected (weekday names, stock menu). **Segment: choices typed as words**: `'Lahore' == 'lahore'` is False; what a method is (the dot); `.lower()` on the user's input (Konnichiwa)",
+          "buildsOn": "2.1",
+          "available": false
+        },
+        {
+          "id": "2.3",
+          "slug": "2-3",
+          "title": "Turning ranges into conditions",
+          "kind": "pattern",
+          "teaches": "\"Between 5,000 and 9,999\", \"80 and above\", \"less than 50\": inclusive vs exclusive, on a number line (Lab 8 T3, T5)",
+          "buildsOn": "2.2",
+          "available": false
+        },
+        {
+          "id": "2.4",
+          "slug": "2-4",
+          "title": "and, or, not",
+          "kind": "concept",
+          "teaches": "Combining conditions (discount eligibility: age AND amount)",
+          "buildsOn": "2.2",
+          "available": false
+        },
+        {
+          "id": "2.5",
+          "slug": "2-5",
+          "title": "Nested ifs",
+          "kind": "concept",
+          "teaches": "A decision inside a decision; when to nest and when to use `and` (Lab 9 T3)",
+          "buildsOn": "2.4",
+          "available": false
+        },
+        {
+          "id": "2.D",
+          "slug": "2-d",
+          "title": "Testing the boundaries",
+          "kind": "debugging",
+          "teaches": "Pick test values on and around each boundary: 4999, 5000, 9999, 10000",
+          "buildsOn": "2.3",
+          "available": false
+        },
+        {
+          "id": "L2a",
+          "slug": "l2a",
+          "title": "Lab 8 T3–T5 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L2b",
+          "slug": "l2b",
+          "title": "S2 Lab 9A A1 + S2 Lab 10 T1–T2 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L2c",
+          "slug": "l2c",
+          "title": "Lab 9 T3 guide (product approval)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "While Loops",
+      "book": "Book Ch 2, second half",
+      "prepares": "Lab 9 T1, T2, T4, T5, S2 Lab 10 T3 (Guess the Number)",
+      "videos": [
+        {
+          "id": "3.1",
+          "slug": "3-1",
+          "title": "The while loop: repeating with a counter",
+          "kind": "concept",
+          "teaches": "**Opening segment: updating a variable with its own value**: `count = count + 1` uses the old value, then stores the new one. Then the loop: start, condition, update; trace table; the counter in messages (\"Enter score 3\"). **Segment: counting down**, with `import time` and `time.sleep()` (Lab 9 T5)",
+          "buildsOn": "Unit 2",
+          "available": false
+        },
+        {
+          "id": "3.2",
+          "slug": "3-2",
+          "title": "Loops that stop on a condition",
+          "kind": "concept",
+          "teaches": "Repeat until something happens, not a fixed count (ask until the PIN is right). Infinite loops and Ctrl+C",
+          "buildsOn": "3.1",
+          "available": false
+        },
+        {
+          "id": "3.3",
+          "slug": "3-3",
+          "title": "Accumulator & counter",
+          "kind": "pattern",
+          "teaches": "A running total that starts at 0 (total campaign budget). **Segment: counting** is the same pattern, adding 1 each time something is true (how many high-volume orders)",
+          "buildsOn": "3.1",
+          "available": false
+        },
+        {
+          "id": "3.4",
+          "slug": "3-4",
+          "title": "Running max",
+          "kind": "pattern",
+          "teaches": "Remember the best value and its name as you go (highest budget campaign)",
+          "buildsOn": "3.3",
+          "available": false
+        },
+        {
+          "id": "3.5",
+          "slug": "3-5",
+          "title": "Decisions inside loops & break",
+          "kind": "concept",
+          "teaches": "if inside while; stopping early (guess the number)",
+          "buildsOn": "3.2",
+          "available": false
+        },
+        {
+          "id": "3.D",
+          "slug": "3-d",
+          "title": "Debugging loops",
+          "kind": "debugging",
+          "teaches": "Print the variables on every pass; a loop that never ends; a loop that runs one time too few or too many",
+          "buildsOn": "3.5",
+          "available": false
+        },
+        {
+          "id": "L3a",
+          "slug": "l3a",
+          "title": "Lab 9 T1–T2 guide (Lead scoring, Campaign budget)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L3b",
+          "slug": "l3b",
+          "title": "Lab 9 T4–T5 guide (Regional bonus, Countdown)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L3c",
+          "slug": "l3c",
+          "title": "S2 Lab 10 T3 guide (Guess the Number)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "For Loops, range & random",
+      "book": "Book Ch 2",
+      "prepares": "Lab 10, S2 Lab 10 T4, S2 Lab 9A A3",
+      "videos": [
+        {
+          "id": "4.1",
+          "slug": "4-1",
+          "title": "for loops and range()",
+          "kind": "concept",
+          "teaches": "Repeat once for each value. range's start, stop and step; it stops *before* the stop value; counting down; times tables (S2 Lab 9A A3). **Segment: for or while?** Known number of repeats → for; repeat until something happens → while",
+          "buildsOn": "Unit 3",
+          "available": false
+        },
+        {
+          "id": "4.2",
+          "slug": "4-2",
+          "title": "Random numbers",
+          "kind": "concept",
+          "teaches": "`import random`, `randint(a, b)`; unlike range, it includes both ends (order and sales simulations)",
+          "buildsOn": "4.1",
+          "available": false
+        },
+        {
+          "id": "4.3",
+          "slug": "4-3",
+          "title": "Sentinel loop",
+          "kind": "pattern",
+          "teaches": "Keep going until the user types \"Quit\" (Lab 10 T2)",
+          "buildsOn": "4.1",
+          "available": false
+        },
+        {
+          "id": "4.4",
+          "slug": "4-4",
+          "title": "Looping over text, and loops inside loops",
+          "kind": "concept",
+          "teaches": "`for ch in text` gives one character at a time. Then nested loops: the inner loop finishes completely for each pass of the outer one (digit counting)",
+          "buildsOn": "4.1",
+          "available": false
+        },
+        {
+          "id": "4.5",
+          "slug": "4-5",
+          "title": "First look at lists",
+          "kind": "concept",
+          "teaches": "The list type from 1.2, now in use: `[]`, `.append()`, printing a list (odd and even lists). Where the box picture stops working: `b = a` doesn't copy a list",
+          "buildsOn": "4.1",
+          "available": false
+        },
+        {
+          "id": "L4a",
+          "slug": "l4a",
+          "title": "Lab 10 T1–T3 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L4b",
+          "slug": "l4b",
+          "title": "Lab 10 T4–T6 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L4c",
+          "slug": "l4c",
+          "title": "S2 Lab 10 T4 + S2 Lab 9A A3 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Functions",
+      "book": "Book Ch 3",
+      "prepares": "Lab 11, S2 Lab 11",
+      "videos": [
+        {
+          "id": "5.1",
+          "slug": "5-1",
+          "title": "Why functions? def and calling",
+          "kind": "concept",
+          "teaches": "Name a block of code and reuse it; defining a function does not run it",
+          "buildsOn": "Unit 4",
+          "available": false
+        },
+        {
+          "id": "5.2",
+          "slug": "5-2",
+          "title": "Parameters & arguments",
+          "kind": "concept",
+          "teaches": "Values passed in fill the parameters in order",
+          "buildsOn": "5.1",
+          "available": false
+        },
+        {
+          "id": "5.3",
+          "slug": "5-3",
+          "title": "return vs print",
+          "kind": "concept",
+          "teaches": "`return` hands a value back to the caller; `print` only shows it. The `None` trap. **Segment: returning different answers**: `return` inside if/elif (ageBracket, AQI); returning early (prime)",
+          "buildsOn": "5.2",
+          "available": false
+        },
+        {
+          "id": "5.4",
+          "slug": "5-4",
+          "title": "Functions calling functions",
+          "kind": "concept",
+          "teaches": "Passing one function's result into the next (process_order)",
+          "buildsOn": "5.3",
+          "available": false
+        },
+        {
+          "id": "5.5",
+          "slug": "5-5",
+          "title": "Scope: local vs global",
+          "kind": "concept",
+          "teaches": "Variables made inside a function don't exist outside it (Lab 11 T6)",
+          "buildsOn": "5.4",
+          "available": false
+        },
+        {
+          "id": "5.6",
+          "slug": "5-6",
+          "title": "Testing your functions & the lab file layout",
+          "kind": "concept",
+          "teaches": "Definitions at the top, test calls below, `'''` around old calls; exact names and argument order for automated checking",
+          "buildsOn": "5.3",
+          "available": false
+        },
+        {
+          "id": "5.P",
+          "slug": "5-p",
+          "title": "Loops inside functions",
+          "kind": "pattern",
+          "teaches": "Three patterns already known, now wrapped in functions: **running product** (factorial: like the accumulator, but starts at 1 and multiplies), **search for a counter-example** (prime: try every divisor, return False on the first one that divides with `%`, True if none did), running max (highest of five)",
+          "buildsOn": "5.3",
+          "available": false
+        },
+        {
+          "id": "5.D",
+          "slug": "5-d",
+          "title": "Debugging functions",
+          "kind": "debugging",
+          "teaches": "Print what goes in and what comes out; test each function alone; IDLE's Debugger (Step, Over)",
+          "buildsOn": "5.6",
+          "available": false
+        },
+        {
+          "id": "L5a",
+          "slug": "l5a",
+          "title": "Lab 11 T1–T4 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L5b",
+          "slug": "l5b",
+          "title": "Lab 11 T5–T7 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L5c",
+          "slug": "l5c",
+          "title": "S2 Lab 11 T1–T7 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L5d",
+          "slug": "l5d",
+          "title": "S2 Lab 11 T8 guide (ATM)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Lists",
+      "book": "Book Ch 4",
+      "prepares": "Lab 12, Lab 13 Python Q1",
+      "videos": [
+        {
+          "id": "6.1",
+          "slug": "6-1",
+          "title": "Lists & indexing",
+          "kind": "concept",
+          "teaches": "Index 0, negative indexes, `len()`",
+          "buildsOn": "Unit 5",
+          "available": false
+        },
+        {
+          "id": "6.2",
+          "slug": "6-2",
+          "title": "Looping over a list",
+          "kind": "concept",
+          "teaches": "`for order in orders`; total and average. **Segment: returning more than one value**: `return total, average` and receiving both (Lab 12 T2)",
+          "buildsOn": "6.1",
+          "available": false
+        },
+        {
+          "id": "6.3",
+          "slug": "6-3",
+          "title": "Building lists",
+          "kind": "concept",
+          "teaches": "Ask how many, loop, append, return the list (Lab 12 T1). **Segment: filtering**: sorting values into two lists (high and low value orders)",
+          "buildsOn": "6.2",
+          "available": false
+        },
+        {
+          "id": "6.4",
+          "slug": "6-4",
+          "title": "Sorting & finding largest/smallest",
+          "kind": "concept",
+          "teaches": "`sort()`, `sort(reverse=True)`, then `[0]` and `[-1]`",
+          "buildsOn": "6.1",
+          "available": false
+        },
+        {
+          "id": "6.5",
+          "slug": "6-5",
+          "title": "Searching and changing a list",
+          "kind": "concept",
+          "teaches": "`in`, `append`, `remove`; asking y/n first. **Segment: two more tools**: `enumerate()` for index and value together; `random.shuffle()`",
+          "buildsOn": "6.4",
+          "available": false
+        },
+        {
+          "id": "6.6",
+          "slug": "6-6",
+          "title": "Parallel lists & printing a report",
+          "kind": "pattern",
+          "teaches": "The same index means the same product; a neat report (Nutrition Q1)",
+          "buildsOn": "6.3",
+          "available": false
+        },
+        {
+          "id": "6.7",
+          "slug": "6-7",
+          "title": "Repeating strings & patterns",
+          "kind": "concept",
+          "teaches": "`'*' * 5`; building rows; storing rows in a list (Lab 12 T5)",
+          "buildsOn": "6.3",
+          "available": false
+        },
+        {
+          "id": "6.8",
+          "slug": "6-8",
+          "title": "Lists of lists",
+          "kind": "concept",
+          "teaches": "A list inside a list; totals per category with nested loops (Lab 12 T6)",
+          "buildsOn": "6.7",
+          "available": false
+        },
+        {
+          "id": "6.D",
+          "slug": "6-d",
+          "title": "Debugging lists",
+          "kind": "debugging",
+          "teaches": "Print the list after every change; print the index and the value inside loops",
+          "buildsOn": "6.8",
+          "available": false
+        },
+        {
+          "id": "L6a",
+          "slug": "l6a",
+          "title": "Lab 12 T1–T3 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L6b",
+          "slug": "l6b",
+          "title": "Lab 12 T4 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L6c",
+          "slug": "l6c",
+          "title": "Lab 12 T5–T6 guide",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        },
+        {
+          "id": "L6d",
+          "slug": "l6d",
+          "title": "Lab 13 Python Q1 guide (Nutrition label)",
+          "kind": "lab",
+          "teaches": "",
+          "buildsOn": "",
+          "available": false
+        }
+      ]
+    }
+  ]
+}

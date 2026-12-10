@@ -1,0 +1,643 @@
+1
+00:00:00,000 --> 00:00:01,442
+Welcome to the course.
+
+2
+00:00:01,442 --> 00:00:06,225
+In this first video, you'll write and run your very first Python program.
+
+3
+00:00:06,483 --> 00:00:09,555
+You'll meet IDLE, the program we use in every lab.
+
+4
+00:00:09,555 --> 00:00:12,197
+You'll learn your first instruction, print.
+
+5
+00:00:12,197 --> 00:00:19,508
+And at the end, you'll learn how to leave notes in your code, and how to set up a lab file the way your lab sheets ask.
+
+6
+00:00:20,767 --> 00:00:22,277
+So, what is a program?
+
+7
+00:00:22,277 --> 00:00:25,917
+A program is a list of instructions for the computer.
+
+8
+00:00:26,183 --> 00:00:27,827
+It's a lot like a recipe.
+
+9
+00:00:27,827 --> 00:00:30,063
+A cook follows the steps in order.
+
+10
+00:00:30,063 --> 00:00:32,233
+First this, then this, then this.
+
+11
+00:00:32,500 --> 00:00:34,162
+The computer does the same.
+
+12
+00:00:34,162 --> 00:00:39,950
+It carries out your instructions one at a time, starting at the top, and working its way down.
+
+13
+00:00:41,217 --> 00:00:43,196
+But there's one big difference.
+
+14
+00:00:43,196 --> 00:00:47,347
+If a recipe has a mistake, a human cook can guess what you meant.
+
+15
+00:00:47,347 --> 00:00:48,944
+A computer never guesses.
+
+16
+00:00:48,944 --> 00:00:50,987
+It does exactly what is written.
+
+17
+00:00:50,987 --> 00:00:52,967
+Nothing more, and nothing less.
+
+18
+00:00:54,233 --> 00:00:57,538
+We write the instructions in a programming language.
+
+19
+00:00:57,538 --> 00:00:58,936
+Ours is called Python.
+
+20
+00:00:58,936 --> 00:01:04,783
+It's one of the most popular languages in the world, and it was designed to be easy to read.
+
+21
+00:01:06,050 --> 00:01:09,112
+To write Python, we need somewhere to type it.
+
+22
+00:01:09,112 --> 00:01:13,306
+In this course, and in every lab, we use a program called IDLE.
+
+23
+00:01:13,306 --> 00:01:17,500
+IDLE comes with Python when you install it from python dot org.
+
+24
+00:01:18,767 --> 00:01:22,070
+When you open IDLE, this is the first window you see.
+
+25
+00:01:22,070 --> 00:01:23,442
+It's called the shell.
+
+26
+00:01:23,700 --> 00:01:26,193
+These three arrows are called the prompt.
+
+27
+00:01:26,193 --> 00:01:30,450
+They mean Python is ready, and waiting for you to type an instruction.
+
+28
+00:01:30,717 --> 00:01:31,876
+Let's give it one.
+
+29
+00:01:31,876 --> 00:01:38,379
+We type the word print, an open bracket, a quote, the word Hello, another quote, and a close bracket.
+
+30
+00:01:38,379 --> 00:01:39,667
+Then we press Enter.
+
+31
+00:01:39,933 --> 00:01:44,676
+Python carried out the instruction straight away, and showed the word Hello.
+
+32
+00:01:44,676 --> 00:01:48,608
+In the shell, blue text is output: it's what the program shows.
+
+33
+00:01:51,867 --> 00:01:54,254
+Let's look closely at what we typed.
+
+34
+00:01:54,254 --> 00:01:55,912
+print is the instruction.
+
+35
+00:01:55,912 --> 00:01:58,167
+It means: show this on the screen.
+
+36
+00:01:58,433 --> 00:02:01,408
+The brackets hold whatever we're giving to print.
+
+37
+00:02:01,667 --> 00:02:05,325
+And the quotes mark where our text starts, and where it ends.
+
+38
+00:02:05,325 --> 00:02:08,683
+Everything between them is shown exactly as we typed it.
+
+39
+00:02:08,683 --> 00:02:12,342
+Notice that the quotes themselves don't appear in the output.
+
+40
+00:02:12,600 --> 00:02:15,230
+You can use single quotes or double quotes.
+
+41
+00:02:15,230 --> 00:02:15,841
+Both work.
+
+42
+00:02:15,841 --> 00:02:20,000
+In this course we'll use single quotes, the same as your lab sheets.
+
+43
+00:02:22,250 --> 00:02:23,550
+Let's try one more.
+
+44
+00:02:23,550 --> 00:02:29,025
+Any text works, including spaces and numbers, as long as it's inside the quotes.
+
+45
+00:02:32,367 --> 00:02:36,225
+The shell is great for trying out one instruction at a time.
+
+46
+00:02:36,225 --> 00:02:41,755
+But a real program has many lines, and the shell forgets everything when you close it.
+
+47
+00:02:41,755 --> 00:02:45,292
+For a program, we use IDLE's second window: the editor.
+
+48
+00:02:45,550 --> 00:02:49,000
+To open it, click the File menu, then New File.
+
+49
+00:02:49,650 --> 00:02:50,895
+This is the editor.
+
+50
+00:02:50,895 --> 00:02:53,843
+Think of it as a blank page for your program.
+
+51
+00:02:53,843 --> 00:02:55,350
+Let's type three lines.
+
+52
+00:03:04,050 --> 00:03:06,144
+Notice that nothing has happened.
+
+53
+00:03:06,144 --> 00:03:08,810
+Typing in the editor doesn't run anything.
+
+54
+00:03:08,810 --> 00:03:16,425
+The editor just holds your instructions, the way a recipe card holds the steps, until you tell Python to carry them out.
+
+55
+00:03:16,683 --> 00:03:19,483
+Before we can run it, we have to save it.
+
+56
+00:03:19,483 --> 00:03:20,986
+Click File, then Save.
+
+57
+00:03:20,986 --> 00:03:22,283
+Or press Control S.
+
+58
+00:03:22,533 --> 00:03:27,648
+Your lab sheets ask you to keep your work in its own folder, inside Documents.
+
+59
+00:03:27,648 --> 00:03:31,255
+Give the file a name, and make sure it ends in dot p y.
+
+60
+00:03:31,255 --> 00:03:34,533
+That ending tells the computer it's a Python file.
+
+61
+00:03:34,783 --> 00:03:38,762
+In a lab, use exactly the file name your lab sheet gives you.
+
+62
+00:03:38,762 --> 00:03:41,958
+It's usually the lab number and your roll number.
+
+63
+00:03:44,117 --> 00:03:45,185
+Now we run it.
+
+64
+00:03:45,185 --> 00:03:47,932
+Click the Run menu, then Run Module.
+
+65
+00:03:47,932 --> 00:03:49,230
+Or just press F5.
+
+66
+00:03:49,230 --> 00:03:51,367
+You'll be pressing F5 a lot.
+
+67
+00:03:53,617 --> 00:03:55,677
+IDLE switches back to the shell.
+
+68
+00:03:55,677 --> 00:03:59,735
+The first thing it shows is RESTART, and the name of your file.
+
+69
+00:03:59,735 --> 00:04:03,792
+That just means Python is starting a fresh run of your program.
+
+70
+00:04:04,050 --> 00:04:07,915
+In real life, the whole program runs in the blink of an eye.
+
+71
+00:04:07,915 --> 00:04:09,719
+So let's slow it right down.
+
+72
+00:04:09,719 --> 00:04:14,550
+The yellow bar on the left shows the line Python is running at that moment.
+
+73
+00:04:14,550 --> 00:04:16,225
+Python starts at line one.
+
+74
+00:04:16,483 --> 00:04:17,190
+Line one.
+
+75
+00:04:17,190 --> 00:04:19,783
+print shows: Welcome to the shop.
+
+76
+00:04:20,050 --> 00:04:24,425
+Then Python moves down to line two, and shows the second message.
+
+77
+00:04:24,683 --> 00:04:26,433
+Then line three.
+
+78
+00:04:27,933 --> 00:04:31,171
+There are no more lines, so the program is finished.
+
+79
+00:04:31,171 --> 00:04:34,533
+The prompt comes back, ready for the next instruction.
+
+80
+00:04:35,400 --> 00:04:38,758
+Remember, the computer does exactly what is written.
+
+81
+00:04:38,758 --> 00:04:41,600
+Let's prove it with three small experiments.
+
+82
+00:04:41,850 --> 00:04:42,865
+Experiment one.
+
+83
+00:04:42,865 --> 00:04:46,925
+We move the last line to the top, and run the program again.
+
+84
+00:04:52,150 --> 00:04:54,755
+Now Thank you for visiting comes first.
+
+85
+00:04:54,755 --> 00:04:58,295
+Python has no idea that a goodbye belongs at the end.
+
+86
+00:04:58,295 --> 00:05:00,700
+It just follows the order you wrote.
+
+87
+00:05:03,467 --> 00:05:05,465
+Experiment two, in the shell.
+
+88
+00:05:05,465 --> 00:05:09,392
+Whatever is inside the quotes comes out exactly as typed.
+
+89
+00:05:09,650 --> 00:05:11,154
+The extra spaces stay.
+
+90
+00:05:11,154 --> 00:05:14,777
+Small letters stay small, and capitals stay capitals.
+
+91
+00:05:14,777 --> 00:05:16,964
+Python doesn't tidy anything up.
+
+92
+00:05:16,964 --> 00:05:22,775
+This matters in the labs, where your output often has to match the lab sheet exactly.
+
+93
+00:05:23,033 --> 00:05:24,299
+Experiment three.
+
+94
+00:05:24,299 --> 00:05:26,608
+We type print with a capital P.
+
+95
+00:05:26,867 --> 00:05:29,381
+Python stops, and shows a message in red.
+
+96
+00:05:29,381 --> 00:05:35,267
+To Python, Print with a capital P is a completely different word, and it doesn't know that word.
+
+97
+00:05:35,267 --> 00:05:39,007
+It even suggests what you might have meant, on the last line.
+
+98
+00:05:39,007 --> 00:05:41,092
+But it still won't run it for you.
+
+99
+00:05:41,350 --> 00:05:44,135
+Red text like this is called an error message.
+
+100
+00:05:44,135 --> 00:05:47,284
+We'll learn to read these properly in a later video.
+
+101
+00:05:47,284 --> 00:05:52,975
+For now, when you see red, check your spelling, your capitals, your brackets, and your quotes.
+
+102
+00:05:55,033 --> 00:05:57,690
+So far, every line has been an instruction.
+
+103
+00:05:57,690 --> 00:06:02,942
+But sometimes you want to write a note: for yourself, or for whoever marks your work.
+
+104
+00:06:02,942 --> 00:06:04,733
+That's what comments are for.
+
+105
+00:06:05,500 --> 00:06:07,743
+A comment starts with a hash sign.
+
+106
+00:06:07,743 --> 00:06:12,296
+When Python sees a hash, it ignores everything after it on that line.
+
+107
+00:06:12,296 --> 00:06:16,650
+In the editor, IDLE colours comments red, so they're easy to spot.
+
+108
+00:06:16,917 --> 00:06:23,097
+Your lab sheets ask for this at the very top of every file: comments with your name, and your ID.
+
+109
+00:06:23,097 --> 00:06:27,367
+And before each task, a comment with the task number, as a heading.
+
+110
+00:06:29,633 --> 00:06:32,108
+Watch the yellow bar when we run it.
+
+111
+00:06:32,367 --> 00:06:34,197
+It goes straight to line six.
+
+112
+00:06:34,197 --> 00:06:39,942
+The comment lines, and the empty line, are skipped completely, because Python ignores them.
+
+113
+00:06:40,200 --> 00:06:41,261
+Then line seven.
+
+114
+00:06:41,261 --> 00:06:44,775
+Two lines of output, and none of the comments appear.
+
+115
+00:06:47,933 --> 00:06:50,325
+One more trick from your lab sheets.
+
+116
+00:06:50,325 --> 00:06:54,245
+In a lab you'll often write several tasks in the same file.
+
+117
+00:06:54,245 --> 00:06:57,633
+Here, Task 1 is finished, and we've started Task 2.
+
+118
+00:06:57,883 --> 00:07:01,134
+Every time we press F5, Task 1 runs again too.
+
+119
+00:07:01,134 --> 00:07:04,315
+That gets in the way while we work on Task 2.
+
+120
+00:07:04,315 --> 00:07:07,283
+But we don't want to delete Task 1 either.
+
+121
+00:07:08,550 --> 00:07:14,100
+The answer: put three single quotes on a line before the task, and three more after it.
+
+122
+00:07:14,367 --> 00:07:15,629
+Look at the colours.
+
+123
+00:07:15,629 --> 00:07:19,353
+Everything between the two sets of quotes has turned green.
+
+124
+00:07:19,353 --> 00:07:24,592
+Python now treats the whole block as one piece of text, instead of as instructions.
+
+125
+00:07:24,592 --> 00:07:25,792
+So none of it runs.
+
+126
+00:07:27,050 --> 00:07:27,897
+Let's run it.
+
+127
+00:07:27,897 --> 00:07:34,475
+Python reaches the block on line five, sees that it's just text, and moves on without doing anything.
+
+128
+00:07:34,733 --> 00:07:38,181
+The next instruction it runs is on line eleven.
+
+129
+00:07:38,181 --> 00:07:40,308
+Only Task 2's output appears.
+
+130
+00:07:41,867 --> 00:07:45,391
+When you want Task 1 back, delete the two sets of quotes.
+
+131
+00:07:45,391 --> 00:07:47,617
+Your code is still there, unchanged.
+
+132
+00:07:47,867 --> 00:07:48,714
+Two warnings.
+
+133
+00:07:48,714 --> 00:07:51,387
+Use exactly three quotes, not one or two.
+
+134
+00:07:51,387 --> 00:07:55,690
+And always use a pair: one set before the block, and one after it.
+
+135
+00:07:55,690 --> 00:08:01,167
+If you forget the closing set, everything below it turns green, and none of it runs.
+
+136
+00:08:03,233 --> 00:08:04,394
+Now it's your turn.
+
+137
+00:08:04,394 --> 00:08:08,489
+Throughout this course, you'll see this screen: predict the output.
+
+138
+00:08:08,489 --> 00:08:10,506
+When it appears, pause the video.
+
+139
+00:08:10,506 --> 00:08:14,233
+Read the code, and work out exactly what the shell will show.
+
+140
+00:08:14,233 --> 00:08:15,883
+Then press play, and check.
+
+141
+00:08:16,133 --> 00:08:20,508
+Guessing first and then checking sticks far better than just watching.
+
+142
+00:08:20,508 --> 00:08:21,133
+Pause now.
+
+143
+00:08:27,533 --> 00:08:28,305
+Let's check.
+
+144
+00:08:28,305 --> 00:08:30,814
+Line one is a comment, so it's skipped.
+
+145
+00:08:30,814 --> 00:08:32,808
+Line two prints Order received.
+
+146
+00:08:33,067 --> 00:08:38,842
+Lines three to five are a block inside triple quotes, so Packing your order never runs.
+
+147
+00:08:39,100 --> 00:08:40,932
+Line six starts with a hash.
+
+148
+00:08:40,932 --> 00:08:44,008
+It's a comment, even though it looks like code.
+
+149
+00:08:44,008 --> 00:08:45,447
+So that's skipped too.
+
+150
+00:08:45,447 --> 00:08:47,541
+And line seven prints Thank you.
+
+151
+00:08:47,541 --> 00:08:48,850
+Two lines of output.
+
+152
+00:08:51,717 --> 00:08:52,585
+Let's recap.
+
+153
+00:08:52,585 --> 00:08:55,189
+A program is a list of instructions.
+
+154
+00:08:55,189 --> 00:08:59,167
+Python runs them from the top down, exactly as written.
+
+155
+00:08:59,417 --> 00:09:02,265
+The shell is for trying one instruction.
+
+156
+00:09:02,265 --> 00:09:05,257
+The editor is for writing a whole program.
+
+157
+00:09:05,257 --> 00:09:07,892
+Save with Control S, and run with F5.
+
+158
+00:09:08,150 --> 00:09:13,200
+print, with your text inside brackets and quotes, shows that text on the screen.
+
+159
+00:09:13,450 --> 00:09:16,359
+A hash starts a comment, which Python ignores.
+
+160
+00:09:16,359 --> 00:09:19,900
+And three quotes before and after a block switch it off.
+
+161
+00:09:20,150 --> 00:09:25,525
+In the next video, you'll learn how a program can remember things, using variables.
