@@ -5,6 +5,7 @@ import { useOnboarding, useProgress } from '../lib/progress';
 import { findLab, labsForUnit } from '../lib/labs';
 import { START_STEPS } from '../lib/onboarding';
 import Icon from './Icon';
+import { startTour } from '../lib/tour';
 import './Sidebar.css';
 
 // Which unit the current page belongs to (to open it in the tree).
@@ -122,6 +123,7 @@ export default function Sidebar({ onNavigate, onCollapse }) {
               <NavLink to="/" end className="sb-link" onClick={go}><Icon name="home" size={17} /> Home</NavLink>
               <NavLink to="/folder" className="sb-link" onClick={go}><Icon name="folder" size={17} /> My lab folder</NavLink>
               <NavLink to="/device" className="sb-link" onClick={go}><Icon name="device" size={17} /> This device</NavLink>
+              <button className="sb-link sb-link--button" onClick={() => { go(); startTour(); }}><Icon name="list" size={17} /> Site tour</button>
             </div>
 
             <h2 className="sb-heading">Units</h2>

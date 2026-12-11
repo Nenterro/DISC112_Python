@@ -124,6 +124,7 @@ function cut(root, parts) {
     const { n, sec } = nodes[j];
     const el = document.createElement('div');
     el.className = 'sheet-gap';
+    el.dataset.part = keyOf(o); // 'intro' or the part's key (the site tour points at a task's block)
     const cs = getComputedStyle(sec);
     el.style.marginLeft = `-${cs.paddingLeft}`;
     el.style.marginRight = `-${cs.paddingRight}`;

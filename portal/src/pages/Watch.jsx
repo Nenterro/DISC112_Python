@@ -6,6 +6,7 @@ import CheckinCard from '../components/CheckinCard';
 import TutorSlot from '../components/TutorSlot';
 import NextStepChoice, { conceptsDone } from '../components/NextStepChoice';
 import Icon from '../components/Icon';
+import { TourOffer } from '../components/Tour';
 import Md from '../lib/Md';
 import { allVideos, captionsSrc, findUnit, findVideo, KIND_LABEL, sectionOf, SECTIONS, videoSrc } from '../lib/course';
 import { getProgress, markWatched, saveCheckin, savePrefs, saveProgress, useCheckins, usePrefs, useProgress } from '../lib/progress';
@@ -115,6 +116,7 @@ export default function Watch() {
     <div className="page page--watch">
       <div className="watch">
         <div className="watch-main">
+          {video.slug === allVideos.find((v) => v.available)?.slug && <TourOffer lead="Before you start: a 2-minute tour of the site" />}
           <VideoPlayer
             key={slug}
             ref={player}

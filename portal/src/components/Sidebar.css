@@ -25,6 +25,7 @@
 .sb-link:hover { color: var(--text-primary); background: rgba(255,255,255,.04); }
 .sb-link.active { color: var(--text-primary); background: rgba(var(--accent-rgb), .1); }
 .sb-link.active svg { color: var(--accent-color); }
+.sb-link--button { width: 100%; background: none; border: 0; cursor: pointer; font-family: inherit; text-align: left; }
 
 .sb-heading { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); padding: 10px 10px 6px; }
 

@@ -1,0 +1,38 @@
+/* Site tour: above everything, including the tutor dock (70) and question cards (60). */
+.tour { position: fixed; inset: 0; z-index: 200; }
+.tour-dim { position: absolute; inset: 0; background: rgba(5, 7, 12, 0.66); }
+/* The lit-up part: a clear box whose huge shadow dims everything else. */
+.tour-hole {
+  position: fixed; border-radius: 12px; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--accent-color), 0 0 0 9999px rgba(5, 7, 12, 0.66);
+  transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+}
+/* Clicks on the dimmed page do nothing while the tour is on (the hole too). */
+.tour::after { content: ''; position: absolute; inset: 0; }
+
+.tour-card {
+  position: fixed; z-index: 1; width: min(360px, calc(100vw - 24px));
+  background: #1f1f23; color: var(--text-primary); /* solid: the page must not show through */
+  border: 1px solid var(--border-color); border-radius: 14px; padding: 16px 18px 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5); outline: none;
+  transition: left .25s ease, top .25s ease;
+}
+.tour-card--middle { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 24px)); }
+.tour-count { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--accent-color); }
+.tour-card h2 { margin: 0 0 8px; font-size: 18px; }
+.tour-body { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.tour-progress { height: 3px; border-radius: 2px; background: var(--border-color); margin: 14px 0 12px; overflow: hidden; }
+.tour-progress span { display: block; height: 100%; background: var(--accent-color); transition: width .25s ease; }
+.tour-actions { display: flex; align-items: center; gap: 8px; }
+.tour-spacer { flex: 1; }
+.tour-skip { background: none; border: 0; padding: 4px 0; color: var(--text-muted); font-size: 13px; cursor: pointer; }
+.tour-skip:hover { color: var(--text-primary); text-decoration: underline; }
+
+/* An invitation to take the tour (Home, and the first video's page). */
+.tour-offer { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin: 0 0 18px; flex-wrap: wrap; }
+.tour-offer > div { flex: 1; min-width: 220px; }
+.tour-offer strong { display: block; }
+.tour-offer span { color: var(--text-secondary); font-size: 13.5px; }
+.tour-offer-actions { display: flex; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-progress span { transition: none; } }

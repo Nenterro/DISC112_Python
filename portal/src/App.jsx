@@ -9,6 +9,7 @@ import Start from './pages/Start';
 import Lab from './pages/Lab';
 import Sidebar from './components/Sidebar';
 import TutorDock from './components/TutorDock';
+import Tour from './components/Tour';
 import { TUTOR_ON } from './lib/tutor';
 import Icon from './components/Icon';
 import { allVideos, findUnit, findVideo, sectionOf, SECTIONS } from './lib/course';
@@ -116,6 +117,7 @@ export default function App() {
         </main>
       </div>
       <TutorDock open={dock} setOpen={setDock} />
+      <Tour />
     </div>
   );
 }

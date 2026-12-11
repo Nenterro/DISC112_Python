@@ -7,6 +7,7 @@ import '../pages/Start.css';
 import { minutes } from '../lib/format';
 import Icon from '../components/Icon';
 import NextStepChoice from '../components/NextStepChoice';
+import { TourOffer } from '../components/Tour';
 
 export default function Home() {
   const progress = useProgress();
@@ -55,6 +56,7 @@ export default function Home() {
         )}
       </section>
 
+      <TourOffer />
       {step?.choice && <NextStepChoice unit={step.choice} />}
 
       {setupDone < START_STEPS.length && !onboarding.skipped && (

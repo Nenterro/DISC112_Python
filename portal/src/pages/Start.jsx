@@ -6,6 +6,7 @@ import { allVideos, units } from '../lib/course';
 import { markOnboarding, setStepDone, useOnboarding } from '../lib/progress';
 import { useFolderMode, useLiveFolder, useSnapshotFolder } from '../lib/useFolder';
 import { START_STEPS } from '../lib/onboarding';
+import { startTour } from '../lib/tour';
 import './Start.css';
 
 const DOWNLOADS = 'https://www.python.org/downloads/';
@@ -64,11 +65,12 @@ export default function Start() {
           {step > 0 && <button className="btn" onClick={() => setStep(step - 1)}><Icon name="back" size={16} /> Back</button>}
           {step < START_STEPS.length - 1 ? (
             <button className="btn btn--primary" onClick={next}>Done, next step <Icon name="chevron" size={16} /></button>
-          ) : first && (
-            <Link className="btn btn--primary" to={`/watch/${first.slug}`} onClick={() => !done[current.key] && setStepDone(current.key, true)}>
+          ) : first && (<>
+            {!onboarding.tour && <button className="btn btn--primary" onClick={() => { if (!done[current.key]) setStepDone(current.key, true); startTour(); }}>Take the site tour <Icon name="chevron" size={16} /></button>}
+            <Link className={`btn ${onboarding.tour ? 'btn--primary' : ''}`} to={`/watch/${first.slug}`} onClick={() => !done[current.key] && setStepDone(current.key, true)}>
               Start video {first.id}: {first.title} <Icon name="chevron" size={16} />
             </Link>
-          )}
+          </>)}
         </div>
       </section>
 
