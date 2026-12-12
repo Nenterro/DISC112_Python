@@ -60,3 +60,8 @@
   .stepper { grid-template-columns: 1fr; }
   .stepper-step { flex-direction: row; align-items: center; }
 }
+
+/* A real screenshot of a step: shown at its own size or smaller, never stretched. */
+.start-shot { margin: 12px 0 6px; }
+.start-shot img { display: block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color); box-shadow: 0 6px 22px rgba(0, 0, 0, .35); }
+.start-shot figcaption { margin-top: 6px; font-size: 13px; color: var(--text-secondary); }

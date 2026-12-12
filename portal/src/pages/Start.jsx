@@ -97,6 +97,17 @@ function OsSwitch({ os, setOs }) {
   );
 }
 
+// A screenshot of the step (public/start/). Red outlines mark what to click; other
+// people's file names in them are blurred.
+function Shot2({ src, alt, caption }) {
+  return (
+    <figure className="start-shot">
+      <img src={`/start/${src}`} alt={alt} loading="lazy" />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 // A clearly marked gap for a screenshot the instructor will add later.
 function Shot({ children }) {
   return <div className="shot" role="img" aria-label={`Screenshot to come: ${children}`}><Icon name="device" size={18} /> <span><strong>Screenshot to come:</strong> {children}</span></div>;
@@ -150,7 +161,9 @@ function Install({ os, setOs, onSkip }) {
         </ol>
       )}
       <p>When IDLE opens, read the first line of its window. It starts with <strong>Python</strong> and a version number, for example <code>Python 3.12.10</code>. The number after <code>3.</code> must be <strong>12 or more</strong>: 3.12, 3.13, 3.14 and anything higher are all fine; 3.11 or lower is too old.</p>
-      <Shot>the first line of the IDLE shell, with the version number circled</Shot>
+      {os === 'windows'
+        ? <Shot2 src="win-idle-version.png" alt="The IDLE shell. Its first line starts with Python 3.15.3; the version number is circled." caption="The version is the number right after Python on the first line (here 3.15.3)." />
+        : <Shot>the first line of the IDLE shell, with the version number circled</Shot>}
       <div className="start-inline">
         <button className="btn" onClick={onSkip}><Icon name="check" size={16} /> I have Python 3.12 or newer: skip to the next step</button>
       </div>
@@ -161,15 +174,15 @@ function Install({ os, setOs, onSkip }) {
         <ol className="start-steps">
           <li>Open the official download page: <a href={DOWNLOADS} target="_blank" rel="noreferrer" className="text-link">python.org/downloads</a></li>
           <li>Find the part of the page for <strong>Windows</strong>. python.org offers two ways to install. For this course, use the <strong>standalone installer</strong>: click the link to it (the file it downloads ends in <code>.exe</code>, for example <code>python-3.15.3-amd64.exe</code>, though the numbers change with each new version). The other option, the "install manager", is aimed at people who use the command line.
-            <Shot>the Windows part of python.org/downloads, with the standalone installer link highlighted</Shot>
+            <Shot2 src="pyorg-windows.png" alt="python.org/downloads on Windows: a yellow Download Python install manager button, and under it the line Or get the standalone installer for Python 3.15.3, with that link outlined." caption="Click the link after “Or get the standalone installer for”, not the yellow button." />
           </li>
           <li>Open the file you downloaded. It's in your <strong>Downloads</strong> folder, and most browsers also show it in a list at the top or bottom of the window.</li>
           <li>On the installer's first screen, tick the box <strong>Add python.exe to PATH</strong> at the bottom. Then click <strong>Install Now</strong>. Install Now includes IDLE.
-            <Shot>the installer's first screen, with "Add python.exe to PATH" ticked and "Install Now" highlighted</Shot>
+            <Shot2 src="win-installer.png" alt="The installer's first screen, Install Python 3.15.3 (64-bit), with Add python.exe to PATH ticked at the bottom and Install Now outlined." caption="Tick “Add python.exe to PATH” first, then click Install Now." />
           </li>
           <li>If Windows asks <em>"Do you want to allow this app to make changes to your device?"</em>, click <strong>Yes</strong>.</li>
           <li>Wait for the bar to fill. When it says <strong>Setup was successful</strong>, click <strong>Close</strong>.
-            <Shot>"Setup was successful"</Shot>
+            <Shot2 src="win-success.png" alt="The installer showing Setup was successful, with the Close button outlined." />
           </li>
           <li>Now find IDLE: click <strong>Start</strong>, type <strong>IDLE</strong>, and click the result that says IDLE and Python with your new version number.</li>
         </ol>
@@ -177,7 +190,7 @@ function Install({ os, setOs, onSkip }) {
         <ol className="start-steps">
           <li>Open the official download page: <a href={DOWNLOADS} target="_blank" rel="noreferrer" className="text-link">python.org/downloads</a></li>
           <li>Find the part of the page for <strong>macOS</strong> and click its download link. A file ending in <code>.pkg</code> downloads. It works on Macs with an Intel chip and with an Apple chip.
-            <Shot>the macOS part of python.org/downloads, with the download link highlighted</Shot>
+            <Shot2 src="pyorg-macos.png" alt="python.org/downloads on a Mac: a yellow Download Python 3.15.3 button, outlined." />
           </li>
           <li>Open your <strong>Downloads</strong> folder and double-click that file.</li>
           <li>Click <strong>Continue</strong> on each screen. When the licence appears, click <strong>Continue</strong> and then <strong>Agree</strong>. Then click <strong>Install</strong>.
@@ -225,7 +238,7 @@ function OpenIdle({ os, setOs }) {
         <ol className="start-steps">
           <li>Click the <strong>Start</strong> button (the Windows logo) and type <strong>IDLE</strong>.</li>
           <li>Click the result that says <strong>IDLE</strong> and your Python version, for example <strong>IDLE (Python 3.12 64-bit)</strong>.
-            <Shot>the Start menu search showing IDLE</Shot>
+            <Shot2 src="win-start-idle.png" alt="The Start menu after typing IDLE: the best match is IDLE, an App, outlined." caption="Your version number may be different; any 3.12 or higher is fine." />
           </li>
           <li>Tip: while IDLE is open, right-click its icon on the taskbar and choose <strong>Pin to taskbar</strong>. Next time you can open it with one click.</li>
         </ol>
@@ -243,7 +256,9 @@ function OpenIdle({ os, setOs }) {
         <li>The window that opens is called the <strong>shell</strong>. Its first line starts with <strong>Python</strong> and the version: it should be 3.12 or higher. If it's lower, see Step 2.</li>
         <li>Click after the <code>&gt;&gt;&gt;</code> at the bottom, type <code>print('Hello')</code> and press Enter.</li>
         <li>The word <strong>Hello</strong> appears on the next line, in blue. That's your first Python instruction. Video 1.1 explains what each part of it means.
-          <Shot>the IDLE shell after print('Hello')</Shot>
+          {os === 'windows'
+            ? <Shot2 src="win-idle-hello.png" alt="The IDLE shell: after the >>> prompt, print('Hello') was typed, and the next line shows Hello in blue." />
+            : <Shot>the IDLE shell after print('Hello')</Shot>}
         </li>
       </ol>
     </div>
@@ -261,7 +276,7 @@ function MakeFolder({ os, setOs }) {
           <li>Click <strong>Documents</strong> in the list on the left.</li>
           <li>Right-click an empty part of the window, then choose <strong>New</strong>, then <strong>Folder</strong>.</li>
           <li>Type <strong>DISC112 Labs</strong> as the name and press Enter.
-            <Shot>Documents with the new DISC112 Labs folder</Shot>
+            <Shot2 src="win-documents.png" alt="File Explorer in Documents, with the new DISC112 Labs folder outlined among the other folders." caption="Other folder names are blurred: yours will be different." />
           </li>
         </ol>
       ) : (
@@ -316,11 +331,11 @@ function Connect({ onConnected }) {
       <p>Connecting the folder lets this site show your lab files beside each lab task, update them every time you save in IDLE, and create a new lab file for you with the header already in it. Your files stay on your computer: nothing is uploaded.</p>
       <ol className="start-steps">
         <li>Click <strong>Choose folder</strong> below.</li>
-        <li>In the window that opens, go to <strong>Documents</strong>, click <strong>DISC112 Labs</strong> once, and click <strong>Select folder</strong>.
-          <Shot>the folder picker with DISC112 Labs selected</Shot>
+        <li>In the window that opens, go to <strong>Documents</strong>, click <strong>DISC112 Labs</strong> once, and click <strong>Select Folder</strong>.
+          <Shot2 src="win-picker.png" alt="Chrome's window Select where this site can save changes, open at Documents, with DISC112 Labs selected and the Select Folder button outlined." caption="Chrome on Windows. Other folder names are blurred." />
         </li>
-        <li>Your browser asks whether this site may see the files in the folder, and whether it may save files there. Allow both. The site only ever saves a file when you click a Create button.
-          <Shot>the browser's permission questions</Shot>
+        <li>Your browser asks <strong>Allow this site to edit files?</strong> Click <strong>Allow</strong>. This lets the site see your lab files and save a new one when you ask it to. It only ever saves a file when you click a Create button.
+          <Shot2 src="win-allow.png" alt="Chrome asking Allow this site to edit files? python.huzaifa.page will be able to edit files in DISC112 Labs, with the Allow button outlined." />
         </li>
         <li>On a later visit the browser may ask once more. One click on <strong>Allow access</strong> is enough.</li>
       </ol>
