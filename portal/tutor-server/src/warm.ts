@@ -13,6 +13,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import type { Config } from './config.js';
 import type { Course } from './course.js';
+import { THINKING } from './loop.js';
 import { toolDefinitions } from './tools.js';
 
 export const CACHE_TTL_MS = 60 * 60_000;
@@ -47,9 +48,9 @@ export function warmParams(course: Course, cfg: Config): Anthropic.Beta.Messages
   return {
     model: cfg.model,
     max_tokens: 0,
-    thinking: { type: 'adaptive' },
+    thinking: THINKING,
     output_config: { effort: cfg.effort },
-    betas: [cfg.fallbackBeta],
+    betas: [cfg.fallbackBeta, cfg.bindingBeta],
     fallbacks: 'default',
     system: course.system,
     tools: toolDefinitions(course),

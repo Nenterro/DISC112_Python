@@ -33,11 +33,11 @@ const ask = (text: string, context: object = {}, file?: { path: string; text: st
 // ---- request shape ------------------------------------------------------------------------
 test('request: adaptive thinking, explicit effort, fallback opt-in, no tool_choice, cached system', () => {
   const p = buildParams(course, cfg, [{ role: 'user', content: 'hi' }], DEVICE);
-  assert.equal(p.model, 'claude-opus-5-5');
-  assert.deepEqual(p.thinking, { type: 'adaptive' });
+  assert.equal(p.model, 'claude-sonnet-5-6');
+  assert.deepEqual(p.thinking, { type: 'adaptive', block_binding: { prefix_mismatch_behavior: 'drop_block' } });
   assert.deepEqual(p.output_config, { effort: 'medium' });
   assert.equal(p.fallbacks, 'default');
-  assert.deepEqual(p.betas, ['server-side-fallback-2026-07-01']);
+  assert.deepEqual(p.betas, ['server-side-fallback-2026-07-01', 'thinking-binding-controls-2026-08-01']);
   assert.equal('tool_choice' in p, false);
   const sys = p.system as Anthropic.Beta.Messages.BetaTextBlockParam[];
   assert.equal(sys.length, 2);
@@ -218,6 +218,19 @@ test('max_tokens with a tool call: the cut-off tool input is never run', async (
   assert.equal((r.events[0] as any).code, 'cut_off');
 });
 
+test('schema_enforcement_failed: the reply is discarded, asked again once, and its tool never runs', async () => {
+  const failed = { stop_reason: 'schema_enforcement_failed', content: [{ type: 'tool_use', id: 'toolu_1', name: 'get_lab_task', input: { lab: 'lab8' } } as any] } as unknown as Partial<Message>;
+  const good: Partial<Message> = { stop_reason: 'end_turn', content: [{ type: 'text', text: 'ok' } as any] };
+  let calls = 0;
+  const once: ModelClient = { stream: (p, o) => fixed(calls++ ? good : failed).stream(p, o) };
+  const r = await turn({ messages: [], turn: ask('x') }, once);
+  assert.equal(calls, 2);
+  assert.deepEqual(r.types, ['status', 'commit', 'done']);
+  assert.equal(r.committed.length, 2);
+  const never = await turn({ messages: [], turn: ask('x') }, fixed(failed));
+  assert.deepEqual(never.types, ['status', 'error', 'done'], 'nothing is committed');
+});
+
 test('server tool loop stops after the round limit', async () => {
   const loopy = fixed({ stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 'toolu_x', name: 'get_lab_task', input: { lab: 'lab8', task: '1' } } as any] });
   const r = await turn({ messages: [], turn: ask('x') }, loopy);
@@ -230,7 +243,7 @@ test('echo rules after a mid-reply fallback', () => {
     { type: 'thinking', thinking: '', signature: 's1' },
     { type: 'text', text: 'partial ' },
     { type: 'tool_use', id: 't0', name: 'seek_video', input: {} },
-    { type: 'fallback', from: { model: 'claude-opus-5-5' }, to: { model: 'claude-opus-5' }, trigger: {} },
+    { type: 'fallback', from: { model: 'claude-sonnet-5-6' }, to: { model: 'claude-sonnet-5-5' }, trigger: {} },
     { type: 'thinking', thinking: '', signature: 's2' },
     { type: 'text', text: 'rest' },
   ] as any[];

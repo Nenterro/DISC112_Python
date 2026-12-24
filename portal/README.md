@@ -170,7 +170,7 @@ name/ID, which file is which task); version 1 backups still restore.
 
 A chat panel on the Watch page, My lab folder and the lab pages (`src/components/TutorSlot.jsx`,
 `src/lib/tutor.js`, `src/lib/markdown.jsx`), backed by a small Node service in `tutor-server/`
-that calls the Claude API (`claude-opus-5-5`). **`VITE_TUTOR_URL` unset = no panel**, and the
+that calls the Claude API (`claude-sonnet-5-6`). **`VITE_TUTOR_URL` unset = no panel**, and the
 site works exactly as before. There is no limit on how many questions a student asks. When the
 service is switched off (`TUTOR_ENABLED=0`) or unreachable, the panel says
 "The tutor is resting; try again later" and nothing else on the page changes.
@@ -249,11 +249,16 @@ starts and stops its own servers on 8791/5191/9231). No test makes a real API ca
 - **Class rulings** in the rules: `+=` and `break` are allowed (`break` only once video 3.5 has
   taught it); `max()`, `min()` and `sum()` are not used for now: the tutor explains the loop
   pattern instead and says so.
-- **Model settings** (`src/config.ts`, one place): `claude-opus-5-5`, `thinking: {type:
+- **Model settings** (`src/config.ts`, one place): `claude-sonnet-5-6`, `thinking: {type:
   "adaptive"}`, `output_config.effort` from `TUTOR_EFFORT` (default `medium`), no
   `tool_choice`, server-side refusal fallback (`fallbacks: "default"`, beta
   `server-side-fallback-2026-07-01`). `stop_reason` is checked before content: a refusal drops
-  the partial reply and shows a calm message; a cut-off tool call is never run.
+  the partial reply and shows a calm message; a cut-off tool call is never run; a tool call that
+  never matched its schema (`schema_enforcement_failed`) is discarded and asked again once.
+  Thinking is tied to the rules and course text it was written under, and browsers keep
+  conversations across updates, so requests set `prefix_mismatch_behavior: "drop_block"` (beta
+  `thinking-binding-controls-2026-08-01`): after an update an old conversation carries on without
+  its old thinking instead of failing.
 
 ### Settings (environment of the service)
 
@@ -262,7 +267,7 @@ starts and stops its own servers on 8791/5191/9231). No test makes a real API ca
 | `ANTHROPIC_API_KEY` | – | Read by the SDK (or an `ant auth login` profile). Never in code. |
 | `TUTOR_MOCK` | `0` | `1`: scripted replies, no API calls |
 | `TUTOR_ENABLED` | `1` | `0`: switched off; the site shows "resting" |
-| `TUTOR_MODEL` / `TUTOR_EFFORT` | `claude-opus-5-5` / `medium` | Effort: low, medium, high, xhigh, max. Changing it restarts the cache. |
+| `TUTOR_MODEL` / `TUTOR_EFFORT` | `claude-sonnet-5-6` / `medium` | Effort: low, medium, high, xhigh, max. Changing it restarts the cache. |
 | `TUTOR_MAX_TOKENS` | `16000` | Thinking + reply per round |
 | `TUTOR_MAX_BODY_KB` / `TUTOR_MAX_QUESTION_CHARS` / `TUTOR_MAX_FILE_CHARS` / `TUTOR_MAX_MESSAGES` | `4000` / `10000` / `100000` / `600` | Size guards only (no limit on how many questions) |
 | `TUTOR_WARM` | `0` | `1`: keep the cache warm during TUTOR_WARM_HOURS |
@@ -276,23 +281,23 @@ And for the site: `VITE_TUTOR_URL` (Vercel environment variable), e.g. `https://
 
 ### What it costs (estimates)
 
-Claude Opus 5.5 prices: input $4 / MTok, output $20 / MTok, cache write $8 / MTok (1-hour TTL) or
-$5 (5-minute), cache read $0.20 / MTok. The cached prefix is about 70k tokens (65–80k estimated;
+Claude Sonnet 5.6 prices: input $2 / MTok, output $10 / MTok, cache write $4 / MTok (1-hour TTL) or
+$2.50 (5-minute), cache read $0.10 / MTok (half of Claude Opus 5.5's). The cached prefix is about 70k tokens (65–80k estimated;
 `npm run count-tokens` gives the exact number once there are credentials).
 
 | What | Roughly |
 |---|---|
-| Writing the course context into the cache (cold) | 70k × $8/M ≈ **$0.56** |
-| Reading it from the cache (each request while warm) | 70k × $0.20/M ≈ **$0.014** |
-| A question while warm: cache read + a few thousand new input tokens + thinking and reply (1–3k output tokens) | **≈ $0.04–0.10** |
-| The same question when the cache had gone cold | add ≈ $0.55 |
-| Each extra round (a server tool such as `get_transcript`, or a browser tool's answer) | another cache read + its output, ≈ $0.02–0.06 |
+| Writing the course context into the cache (cold) | 70k × $4/M ≈ **$0.28** |
+| Reading it from the cache (each request while warm) | 70k × $0.10/M ≈ **$0.007** |
+| A question while warm: cache read + a few thousand new input tokens + thinking and reply (1–3k output tokens) | **≈ $0.02–0.05** |
+| The same question when the cache had gone cold | add ≈ $0.27 |
+| Each extra round (a server tool such as `get_transcript`, or a browser tool's answer) | another cache read + its output, ≈ $0.01–0.03 |
 
 **Keep-warm, per month at most:** with no questions at all, 08:00–24:00 is about 17 warms a day:
-one cold write each morning ($0.56) and about 16 cache reads ($0.014 each, ≈ $0.22), so ≈ $0.80 a
-day, **≈ $24 a month**. Real questions refresh the cache themselves and replace warms, so with
+one cold write each morning ($0.28) and about 16 cache reads ($0.007 each, ≈ $0.11), so ≈ $0.40 a
+day, **≈ $12 a month**. Real questions refresh the cache themselves and replace warms, so with
 students using it the extra is lower. Without keep-warm, every first question after an hour of
-quiet would pay the $0.56 write instead. `TUTOR_EFFORT` is the main lever on the per-question
+quiet would pay the $0.28 write instead. `TUTOR_EFFORT` is the main lever on the per-question
 cost (thinking is billed as output).
 
 ### Deploying (not done)

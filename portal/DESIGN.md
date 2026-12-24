@@ -4,7 +4,7 @@ Goal: someone with **no prior knowledge** opens the site and is walked through t
 
 Instructor decisions (2026-12-10):
 - **No login.** Progress lives on the device, with the existing backup and restore.
-- **Tutor model:** Claude Opus 5.5 (`claude-opus-5-5`), billed through an Anthropic API key with a monthly cap. It cannot use the instructor's own Claude subscription.
+- **Tutor model:** Claude Sonnet 5.6 (`claude-sonnet-5-6`; Claude Opus 5.5 until 2026-12-24), billed through an Anthropic API key with a monthly cap. It cannot use the instructor's own Claude subscription.
 - **Help policy:** hints are allowed everywhere. The tutor never writes or fixes code on the first ask. It offers, and does so only once the student confirms. The labs are past labs used as practice material, not graded work.
 - Hosting comes after the site is right (see README / hosting plan).
 

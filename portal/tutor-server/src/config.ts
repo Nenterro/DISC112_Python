@@ -24,13 +24,15 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     mock: bool(env.TUTOR_MOCK),
 
     // ---- model (instructor decisions; change here only) ----
-    model: env.TUTOR_MODEL || 'claude-opus-5-5',
+    model: env.TUTOR_MODEL || 'claude-sonnet-5-6',
     /** The only thinking control on this model. Kept fixed per deployment: changing it
      *  between requests would invalidate the prompt cache. */
     effort,
     maxTokens: num(env.TUTOR_MAX_TOKENS, 16000),
     /** Server-side refusal fallback (beta). */
     fallbackBeta: 'server-side-fallback-2026-07-01',
+    /** Lets a request say what happens to thinking written under an older prompt (beta). */
+    bindingBeta: 'thinking-binding-controls-2026-08-01',
     /** Tool rounds the service runs by itself in one request before it stops. */
     maxServerRounds: num(env.TUTOR_MAX_SERVER_ROUNDS, 6),
 
