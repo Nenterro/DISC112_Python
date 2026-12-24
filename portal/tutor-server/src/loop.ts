@@ -110,6 +110,12 @@ export function buildUserMessage(req: TurnRequest, course: Course, cfg: Config):
   return { role: 'user', content };
 }
 
+/** Thinking blocks are tied to the rules, tools and course text they were written under.
+ *  Browsers keep conversations across deployments, so after a course update an old
+ *  conversation would be refused (400). With drop_block the API leaves out the old
+ *  thinking and answers. warm.ts sends the same setting, so both share one cache entry. */
+export const THINKING = { type: 'adaptive', block_binding: { prefix_mismatch_behavior: 'drop_block' } } as const;
+
 /** The request to the API. Everything before the conversation (tools, rules, course) is
  *  the same on every request; the breakpoint on the last system block caches it, and the
  *  top-level cache_control caches the growing conversation as well. */
@@ -117,9 +123,9 @@ export function buildParams(course: Course, cfg: Config, messages: MessageParam[
   return {
     model: cfg.model,
     max_tokens: cfg.maxTokens,
-    thinking: { type: 'adaptive' },
+    thinking: THINKING,
     output_config: { effort: cfg.effort },
-    betas: [cfg.fallbackBeta],
+    betas: [cfg.fallbackBeta, cfg.bindingBeta],
     fallbacks: 'default',
     system: course.system,
     tools: toolDefinitions(course),
@@ -161,6 +167,7 @@ export async function runTurn(
   const fresh: MessageParam[] = [buildUserMessage(req, course, cfg)];
   const convo = [...req.messages, ...fresh];
   let retries = 0;
+  let schemaRetries = 0;
 
   for (let round = 0; round < cfg.maxServerRounds; round++) {
     let message: Message;
@@ -188,6 +195,17 @@ export async function runTurn(
       // The whole fallback chain declined. Drop the partial reply: nothing is committed.
       emit({ type: 'refusal' });
       emit({ type: 'done', stop: 'refusal', usage });
+      return;
+    }
+    if ((message.stop_reason as string) === 'schema_enforcement_failed') { // newer than this SDK's types
+      // A tool call that never matched its schema: discard the reply and ask once more.
+      if (schemaRetries++ < 1) {
+        emit({ type: 'status', text: 'Trying that again…' });
+        round--;
+        continue;
+      }
+      emit({ type: 'error', code: 'failed', message: 'Something went wrong with the tutor. Try again in a moment.' });
+      emit({ type: 'done', stop: 'schema_enforcement_failed', usage });
       return;
     }
     const content = echoable(message.content);
