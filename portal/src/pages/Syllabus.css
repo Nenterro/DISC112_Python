@@ -33,4 +33,4 @@ a.syl-link:hover .syl-title { text-decoration: underline; }
   .syl-box { border-color: #000 !important; }
   .syl-soon .syl-link, .syl-soon .syl-id, .syl-len { color: #555 !important; }
 }
-.syl-start-title { margin-right: auto; }
+.syl-unit h2 .syl-start-title { margin: 0 auto 0 0; font-size: 19px; font-weight: 700; color: var(--text-primary); }
