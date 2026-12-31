@@ -7,6 +7,7 @@ import LabFolder from './pages/LabFolder';
 import Device from './pages/Device';
 import Start from './pages/Start';
 import Lab from './pages/Lab';
+import Syllabus from './pages/Syllabus';
 import Sidebar from './components/Sidebar';
 import TutorDock from './components/TutorDock';
 import Tour from './components/Tour';
@@ -44,6 +45,7 @@ function crumbsFor(pathname) {
     return [home, { label: `Unit ${u.number}: ${u.title}`, to: `/unit/${u.number}` }, { label: 'Lab guides', to: `/unit/${u.number}/labs` }, { label: `${lab.title}: ${lab.subtitle}` }];
   }
   if (pathname.startsWith('/start')) return [home, { label: 'Start here' }];
+  if (pathname.startsWith('/syllabus')) return [home, { label: 'Syllabus' }];
   if (pathname.startsWith('/folder')) return [home, { label: 'My lab folder' }];
   if (pathname.startsWith('/device')) return [home, { label: 'This device' }];
   return [home];
@@ -109,6 +111,7 @@ export default function App() {
             <Route path="/unit/:n/:section" element={<Unit />} />
             <Route path="/watch/:slug" element={<Watch />} />
             <Route path="/start" element={<Start />} />
+            <Route path="/syllabus" element={<Syllabus />} />
             <Route path="/lab/:key" element={<Lab />} />
             <Route path="/folder" element={<LabFolder />} />
             <Route path="/device" element={<Device />} />

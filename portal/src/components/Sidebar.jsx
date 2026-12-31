@@ -121,6 +121,7 @@ export default function Sidebar({ onNavigate, onCollapse }) {
                 <span className={`sb-link-count ${setupDone === START_STEPS.length ? 'ok' : ''}`}>{setupDone === START_STEPS.length ? <Icon name="check" size={12} /> : `${setupDone}/${START_STEPS.length}`}</span>
               </NavLink>
               <NavLink to="/" end className="sb-link" onClick={go}><Icon name="home" size={17} /> Home</NavLink>
+              <NavLink to="/syllabus" className="sb-link" onClick={go}><Icon name="book" size={17} /> Syllabus</NavLink>
               <NavLink to="/folder" className="sb-link" onClick={go}><Icon name="folder" size={17} /> My lab folder</NavLink>
               <NavLink to="/device" className="sb-link" onClick={go}><Icon name="device" size={17} /> This device</NavLink>
               <button className="sb-link sb-link--button" onClick={() => { go(); startTour(); }}><Icon name="list" size={17} /> Site tour</button>

@@ -122,6 +122,7 @@ h1 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.025em; line-height: 1.
 .hero { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .hero h1 { font-size: clamp(32px, 5.5vw, 52px); }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; color: var(--text-secondary); font-size: 14px; }
+.hero-links { margin-top: 10px; font-size: 14px; color: var(--text-secondary); }
 .hero-stats strong { color: var(--text-primary); font-weight: 600; }
 
 .continue { display: flex; align-items: center; gap: 16px; padding: 18px 22px 18px 18px; max-width: 420px; transition: transform .2s ease, border-color .2s ease; }

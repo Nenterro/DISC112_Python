@@ -30,6 +30,7 @@ export default function Home() {
             <span><strong>{ready.length}</strong> of {allVideos.length} videos ready</span>
             {watched > 0 && <span><strong>{watched}</strong> watched</span>}
           </p>
+          <p className="hero-links"><Link to="/syllabus" className="text-link">See the full syllabus</Link>: every unit, video and lab, in order.</p>
         </div>
         {step?.video && (
           <Link to={`/watch/${step.video.slug}`} className="continue glass-panel">
